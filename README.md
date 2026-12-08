@@ -6,6 +6,22 @@ questions. You get 15 seconds per question and one 50/50 lifeline per game,
 instant right/wrong feedback, an always-visible score, and a final score with
 **Play again**.
 
+**▶ Play it live: https://trivia-app-six-delta.vercel.app**
+
+## Screenshots
+
+| Start | Correct | Wrong |
+| --- | --- | --- |
+| ![First question with timer and 50/50](screenshots/01-start.png) | ![Correct answer with fun fact](screenshots/02-correct.png) | ![Wrong answer showing the right one](screenshots/03-wrong.png) |
+
+| 50/50 + timer | Time's up | Results |
+| --- | --- | --- |
+| ![50/50 used, timer in its last seconds](screenshots/04-fifty-fifty-and-timer.png) | ![Time ran out, right answer shown](screenshots/05-times-up.png) | ![Final score ring and recap](screenshots/06-results.png) |
+
+| Phone | Phone, answered |
+| --- | --- |
+| <img src="screenshots/07-phone-start.png" alt="Quiz on a phone" width="260"> | <img src="screenshots/08-phone-answered.png" alt="Answered question on a phone" width="260"> |
+
 ## Run it
 
 ```powershell
