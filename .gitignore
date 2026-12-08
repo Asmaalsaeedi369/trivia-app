@@ -24,6 +24,9 @@ build/
 out/
 .next/
 coverage/
+next-env.d.ts
+*.tsbuildinfo
+.vercel/
 
 # OS / editor
 .DS_Store

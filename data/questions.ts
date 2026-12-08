@@ -1,6 +1,12 @@
+export type Question = {
+  text: string;
+  answers: string[];
+  /** Index of the right answer in `answers`. */
+  correct: number;
+};
+
 // Dummy questions for the Science & Nature category.
-// `correct` is the index of the right answer in `answers`.
-export const scienceAndNature = [
+export const scienceAndNature: Question[] = [
   {
     text: "What gas do plants absorb from the air to make food?",
     answers: ["Oxygen", "Carbon dioxide", "Nitrogen", "Helium"],
