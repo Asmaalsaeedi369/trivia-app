@@ -1,0 +1,10 @@
+{
+  "name": "trivia-app",
+  "version": "1.0.0",
+  "description": "Science & Nature trivia quiz",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs"
+  }
+}
