@@ -1,8 +1,10 @@
 # Trivia · Science & Nature
 
-A small trivia quiz built with **Next.js** (App Router, React, TypeScript):
-5 Science & Nature questions, 4 answers each, instant right/wrong feedback,
-an always-visible score, and a final score with **Play again**.
+A trivia quiz built with **Next.js** (App Router, React, TypeScript).
+Each game picks 5 random questions from a pool of 10 Science & Nature
+questions. You get 15 seconds per question and one 50/50 lifeline per game,
+instant right/wrong feedback, an always-visible score, and a final score with
+**Play again**.
 
 ## Run it
 
@@ -15,6 +17,15 @@ Then open http://localhost:3000.
 
 For a production build: `npm run build`, then `npm start`.
 
+## How to play
+
+- **5 random questions** from 10. Every game (and every Play again) draws a new set.
+- **15-second timer** on each question. It turns red for the last 5 seconds.
+  If it runs out, the question counts as wrong, the right answer is shown,
+  and the game moves on by itself after a moment.
+- **50/50**, once per game: removes two wrong answers from the current question.
+- Tap an answer, or press **A–D** / **1–4**. Press **Enter** for the next question.
+
 ## How it was built
 
 | Level | What it added |
@@ -24,46 +35,57 @@ For a production build: `npm run build`, then `npm start`.
 | 3 · HOW | Right/wrong feedback, live score, final score, Play again |
 | 4 · DONE | Full check (mouse, keyboard, phone size) and this README |
 | Next.js | The same components rebuilt as React components in a Next.js app |
-| Redesign | Playful game-show look in violet, magenta and gold; enhanced components (below) |
+| Redesign | Playful game-show look in violet, magenta and gold; enhanced components |
+| 5 · EXTRA | 10-question pool with 5 random per game, 15-second timer, 50/50 lifeline |
 
 ## Design
 
-- **Colors:** violet → magenta gradient, gold highlights, soft lavender page. Green/red are kept only for right/wrong.
+- **Colors:** violet → magenta gradient, gold highlights, soft lavender page. Green/red are kept for right/wrong, amber for time-outs.
 - **Hero:** gradient band with a curved bottom edge and soft bubbles; the question panel overlaps it.
 - **Panels:** white cards with a gold pill tab on the top edge ("Question 2 of 5").
 - **Buttons:** chunky, rounded, with a solid bottom edge that presses down on click.
 - **Type:** Fredoka for headings, Nunito for text (via `next/font`).
-- **Motion:** pop, shake and slide-in animations, switched off for people who prefer reduced motion.
+- **Motion:** pop, shake, pulse and slide-in animations, switched off for people who prefer reduced motion.
 
 ## Project layout
 
 ```
 app/
-  layout.tsx      page shell (<html>, <body>, title) and global styles
-  page.tsx        the home page: renders <Quiz> with the Science & Nature questions
-  globals.css     all styling
+  layout.tsx          page shell (<html>, <body>, title, fonts) and global styles
+  page.tsx            the home page: renders <Quiz> with the question pool
+  globals.css         all styling
 components/
-  Quiz.tsx        quiz state; picks which component to show
+  Quiz.tsx            game state; picks which component to show
   QuestionCard.tsx
   AnswerButton.tsx
+  Timer.tsx
+  FiftyFiftyButton.tsx
   ScoreBoard.tsx
   ProgressSteps.tsx
   ResultScreen.tsx
+hooks/
+  useCountdown.ts     the per-question countdown
 data/
-  questions.ts    the 5 questions and the Question type
+  questions.ts        the 10-question pool, the Question type, pickRandom()
 ```
 
 ## Components and where each is used
 
 | Component | File | What it shows | Used in |
 | --- | --- | --- | --- |
-| `Quiz` | `components/Quiz.tsx` | Hero header, score and the current panel; holds the state (current question, chosen answer, right/wrong per question). The only client component | `app/page.tsx` |
-| `QuestionCard` | `components/QuestionCard.tsx` | Gold "Question 2 of 5" tab, a picture tile (emoji + topic), the question, a 2×2 grid of answers, a Correct/Wrong banner with a fun fact, and Next. Keyboard: A–D or 1–4 to answer | `Quiz`, for each question |
-| `AnswerButton` | `components/AnswerButton.tsx` | One answer with a letter badge (A–D). States: `idle`, `correct` (✓ green, pops), `wrong` (✗ red, shakes), `locked` (faded) | `QuestionCard`, 4 times per question |
+| `Quiz` | `components/Quiz.tsx` | Hero header, score and the current panel. Holds the game state: the random round, current question, chosen answer, time-out, 50/50 use, and right/wrong/time-out per question. The only client component | `app/page.tsx` |
+| `QuestionCard` | `components/QuestionCard.tsx` | Gold "Question 2 of 5" tab, timer and 50/50 row, a picture tile (emoji + topic), the question, a 2×2 grid of answers, a Correct / Wrong / Time's up banner with a fun fact, and Next. Keyboard: A–D or 1–4 | `Quiz`, for each question |
+| `AnswerButton` | `components/AnswerButton.tsx` | One answer with a letter badge (A–D). States: `idle`, `correct` (✓ green, pops), `wrong` (✗ red, shakes), `locked` (faded), `removed` (crossed out by 50/50) | `QuestionCard`, 4 times per question |
+| `Timer` | `components/Timer.tsx` | Seconds left and a shrinking bar; red and pulsing for the last 5 seconds | `QuestionCard`, top left |
+| `FiftyFiftyButton` | `components/FiftyFiftyButton.tsx` | The 50/50 lifeline: "1 left", then "Used" for the rest of the game | `QuestionCard`, top right |
 | `ScoreBoard` | `components/ScoreBoard.tsx` | Star + score pill, e.g. `3 / 5`; the number pops when it changes | `Quiz`, pinned to the top corner so it stays visible while scrolling |
-| `ProgressSteps` | `components/ProgressSteps.tsx` | One segment per question: current (white), right (✓ green), wrong (✗ red) | `Quiz`, in the hero |
-| `ResultScreen` | `components/ResultScreen.tsx` | Animated score ring, badge and verdict, a recap of every question with the right answer, and **Play again** | `Quiz`, after the last question |
+| `ProgressSteps` | `components/ProgressSteps.tsx` | One segment per question: current (white), right (✓ green), wrong (✗ red), time-out (⏱ amber) | `Quiz`, in the hero |
+| `ResultScreen` | `components/ResultScreen.tsx` | Animated score ring, badge and verdict, a recap of every question (✓ / ✗ / ⏱) with the right answer, and **Play again** | `Quiz`, after the last question |
+
+| Hook | File | What it does | Used in |
+| --- | --- | --- | --- |
+| `useCountdown` | `hooks/useCountdown.ts` | Counts down while a question is open, restarts for each new question, calls back when time runs out | `Quiz` |
 
 To make another category, add an array like `scienceAndNature` to
-`data/questions.ts` and render `<Quiz category="..." questions={...} />` on a
-page. The components stay the same.
+`data/questions.ts` and render `<Quiz category="..." pool={...} />` on a page.
+`roundSize` and `timeLimit` are optional props (defaults 5 and 15).

@@ -9,6 +9,12 @@ function verdict(score: number, total: number) {
   return { badge: "🌱", title: "Tough round!", note: "Every scientist starts somewhere." };
 }
 
+const RECAP = {
+  right: { mark: "✓", spoken: "You got it right" },
+  wrong: { mark: "✗", spoken: "You got it wrong" },
+  timeout: { mark: "⏱", spoken: "Time ran out" },
+} as const;
+
 type Props = {
   score: number;
   total: number;
@@ -55,18 +61,21 @@ export function ResultScreen({ score, total, questions, results, onPlayAgain }: 
       <p className="result-note">{note}</p>
 
       <ul className="recap">
-        {questions.map((q, i) => (
-          <li key={q.text} className={`recap-item recap-item--${results[i] ?? "wrong"}`}>
-            <span className="recap-mark" aria-hidden="true">
-              {results[i] === "right" ? "✓" : "✗"}
-            </span>
-            <span className="recap-text">
-              {q.text}
-              <span className="recap-answer">{q.answers[q.correct]}</span>
-            </span>
-            <span className="visually-hidden">{results[i] === "right" ? "You got it right" : "You got it wrong"}</span>
-          </li>
-        ))}
+        {questions.map((q, i) => {
+          const r = results[i] ?? "wrong";
+          return (
+            <li key={q.text} className={`recap-item recap-item--${r}`}>
+              <span className="recap-mark" aria-hidden="true">
+                {RECAP[r].mark}
+              </span>
+              <span className="recap-text">
+                {q.text}
+                <span className="recap-answer">{q.answers[q.correct]}</span>
+              </span>
+              <span className="visually-hidden">{RECAP[r].spoken}</span>
+            </li>
+          );
+        })}
       </ul>
 
       <button ref={playRef} type="button" className="btn btn--primary" onClick={onPlayAgain}>

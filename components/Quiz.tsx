@@ -1,53 +1,114 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import type { Question } from "@/data/questions";
+import { pickRandom, type Question } from "@/data/questions";
+import { useCountdown } from "@/hooks/useCountdown";
 import { QuestionCard } from "./QuestionCard";
 import { ScoreBoard } from "./ScoreBoard";
 import { ResultScreen } from "./ResultScreen";
 import { ProgressSteps, type StepResult } from "./ProgressSteps";
 
-type Props = { category: string; questions: Question[] };
+type Props = {
+  category: string;
+  /** All questions to choose from. */
+  pool: Question[];
+  /** How many questions each game uses. */
+  roundSize?: number;
+  /** Seconds per question. */
+  timeLimit?: number;
+  /** How long the "Time's up" answer stays on screen before moving on (ms). */
+  timeoutPause?: number;
+};
 
-/** Holds the quiz state and picks which component to show. */
-export function Quiz({ category, questions }: Props) {
-  const total = questions.length;
+/** Holds the game state and picks which component to show. */
+export function Quiz({ category, pool, roundSize = 5, timeLimit = 15, timeoutPause = 2500 }: Props) {
+  const total = Math.min(roundSize, pool.length);
+
+  // Picked after the page loads (not on the server), so every game is random.
+  const [round, setRound] = useState<Question[] | null>(null);
+  const [game, setGame] = useState(0); // bumps on Play again so the timer restarts
   const [current, setCurrent] = useState(0);
   const [selected, setSelected] = useState<number | null>(null);
+  const [timedOut, setTimedOut] = useState(false);
+  const [removed, setRemoved] = useState<number[]>([]);
+  const [fiftyAvailable, setFiftyAvailable] = useState(true);
   const [results, setResults] = useState<StepResult[]>(() => Array(total).fill(null));
+
+  useEffect(() => {
+    setRound(pickRandom(pool, total));
+  }, [pool, total]);
 
   const score = results.filter((r) => r === "right").length;
   const finished = current >= total;
+  const answered = selected != null || timedOut;
+  const question = round && !finished ? round[current] : null;
 
-  // After "Next" or "Play again", put keyboard focus on the first answer.
+  const record = useCallback(
+    (result: StepResult) => setResults((rs) => rs.map((r, i) => (i === current ? result : r))),
+    [current]
+  );
+
+  // ── Timer ──
+  const msLeft = useCountdown(timeLimit, question != null && !answered, `${game}-${current}`, () => {
+    if (selected != null) return; // answered in the same instant
+    setTimedOut(true);
+    record("timeout");
+  });
+
+  const next = useCallback(() => {
+    setCurrent((c) => c + 1);
+    setSelected(null);
+    setTimedOut(false);
+    setRemoved([]);
+  }, []);
+
+  // When time runs out, show the right answer briefly, then move on.
+  useEffect(() => {
+    if (!timedOut) return;
+    const id = window.setTimeout(next, timeoutPause);
+    return () => window.clearTimeout(id);
+  }, [timedOut, next, timeoutPause]);
+
+  // ── Focus: after Next / Play again / 50/50, put focus on the first answer still in play ──
   const sectionRef = useRef<HTMLElement>(null);
+  const focusFirstAnswer = () =>
+    sectionRef.current?.querySelector<HTMLButtonElement>(".answer:not(:disabled)")?.focus();
   const isFirstRender = useRef(true);
   useEffect(() => {
     if (isFirstRender.current) {
       isFirstRender.current = false;
       return;
     }
-    if (current < total) sectionRef.current?.querySelector<HTMLButtonElement>(".answer")?.focus();
+    if (current < total) focusFirstAnswer();
   }, [current, total]);
 
+  // ── Actions ──
   const answer = useCallback(
     (index: number) => {
-      if (selected != null) return; // one tap per question
+      if (!question || answered || removed.includes(index)) return; // one tap per question
       setSelected(index);
-      const result: StepResult = index === questions[current].correct ? "right" : "wrong";
-      setResults((rs) => rs.map((r, i) => (i === current ? result : r)));
+      record(index === question.correct ? "right" : "wrong");
     },
-    [selected, questions, current]
+    [question, answered, removed, record]
   );
 
-  function next() {
-    setCurrent((c) => c + 1);
-    setSelected(null);
+  function applyFifty() {
+    if (!question || !fiftyAvailable || answered) return;
+    const wrong = question.answers.map((_, i) => i).filter((i) => i !== question.correct);
+    setRemoved(pickRandom(wrong, 2));
+    setFiftyAvailable(false);
+    // Focus moves after React re-renders the removed buttons as disabled.
+    requestAnimationFrame(focusFirstAnswer);
   }
 
   function playAgain() {
+    setRound(pickRandom(pool, total));
+    setGame((g) => g + 1);
     setCurrent(0);
     setSelected(null);
+    setTimedOut(false);
+    setRemoved([]);
+    setFiftyAvailable(true);
     setResults(Array(total).fill(null));
   }
 
@@ -67,28 +128,41 @@ export function Quiz({ category, questions }: Props) {
             <span aria-hidden="true">🔬</span> {category}
           </p>
           <h1 className="hero-title">Trivia</h1>
-          <p className="hero-sub">{total} questions · tap an answer · see how you score</p>
+          <p className="hero-sub">
+            {total} random questions · {timeLimit} seconds each · one 50/50
+          </p>
           <ProgressSteps results={results} current={finished ? -1 : current} />
         </div>
       </header>
 
       <main ref={sectionRef} className="stage" aria-live="polite">
-        {finished ? (
+        {!round ? (
+          <article className="panel panel--loading" aria-busy="true">
+            <p className="panel-tab">Get ready</p>
+            <p className="loading-text">Shuffling questions…</p>
+          </article>
+        ) : finished ? (
           <ResultScreen
             score={score}
             total={total}
-            questions={questions}
+            questions={round}
             results={results}
             onPlayAgain={playAgain}
           />
         ) : (
           <QuestionCard
-            key={current}
-            question={questions[current]}
+            key={`${current}-${round[current].text}`}
+            question={round[current]}
             number={current + 1}
             total={total}
             selected={selected}
+            timedOut={timedOut}
+            msLeft={msLeft}
+            timeLimit={timeLimit}
+            removed={removed}
+            fiftyAvailable={fiftyAvailable}
             onAnswer={answer}
+            onFifty={applyFifty}
             onNext={next}
           />
         )}

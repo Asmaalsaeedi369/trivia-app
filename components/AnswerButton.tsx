@@ -1,9 +1,10 @@
-export type AnswerState = "idle" | "correct" | "wrong" | "locked";
+export type AnswerState = "idle" | "correct" | "wrong" | "locked" | "removed";
 
-const MARKS: Partial<Record<AnswerState, string>> = { correct: "✓", wrong: "✗" };
+const MARKS: Partial<Record<AnswerState, string>> = { correct: "✓", wrong: "✗", removed: "–" };
 const SPOKEN: Partial<Record<AnswerState, string>> = {
   correct: " (correct answer)",
   wrong: " (your answer, wrong)",
+  removed: " (removed by 50/50)",
 };
 
 type Props = {
@@ -15,6 +16,7 @@ type Props = {
    * correct – the right answer, revealed after a tap
    * wrong   – the answer you picked, and it was wrong
    * locked  – any other answer once the question is answered
+   * removed – taken away by the 50/50 lifeline
    */
   state?: AnswerState;
   onSelect?: () => void;
@@ -22,14 +24,14 @@ type Props = {
 
 /** One tappable answer: a chunky pill with a letter badge. */
 export function AnswerButton({ label, letter, state = "idle", onSelect }: Props) {
-  const answered = state !== "idle";
+  const tappable = state === "idle";
   return (
     <button
       type="button"
       className={`answer answer--${state}`}
-      disabled={answered}
-      onClick={answered ? undefined : onSelect}
-      aria-keyshortcuts={letter}
+      disabled={!tappable}
+      onClick={tappable ? onSelect : undefined}
+      aria-keyshortcuts={tappable ? letter : undefined}
     >
       <span className="answer-badge" aria-hidden="true">
         {MARKS[state] ?? letter}

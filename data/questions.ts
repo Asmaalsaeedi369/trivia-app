@@ -11,7 +11,7 @@ export type Question = {
   fact: string;
 };
 
-// Dummy questions for the Science & Nature category.
+// Science & Nature question pool. Each game picks 5 of these at random.
 export const scienceAndNature: Question[] = [
   {
     text: "What gas do plants absorb from the air to make food?",
@@ -53,4 +53,54 @@ export const scienceAndNature: Question[] = [
     topic: "Chemistry",
     fact: "About 71% of Earth's surface is covered by water.",
   },
+  {
+    text: "Which planet is known as the Red Planet?",
+    answers: ["Venus", "Mars", "Mercury", "Jupiter"],
+    correct: 1,
+    icon: "🚀",
+    topic: "Space",
+    fact: "Mars looks red because its surface is rich in iron oxide — rust.",
+  },
+  {
+    text: "What is the hardest natural substance on Earth?",
+    answers: ["Gold", "Iron", "Quartz", "Diamond"],
+    correct: 3,
+    icon: "💎",
+    topic: "Geology",
+    fact: "Diamonds are pure carbon atoms locked in a very strong crystal lattice.",
+  },
+  {
+    text: "How many legs does a spider have?",
+    answers: ["6", "8", "10", "12"],
+    correct: 1,
+    icon: "🕷️",
+    topic: "Animals",
+    fact: "Spiders aren't insects — they're arachnids, like scorpions and ticks.",
+  },
+  {
+    text: "Which force keeps us on the ground?",
+    answers: ["Magnetism", "Friction", "Gravity", "Inertia"],
+    correct: 2,
+    icon: "🍎",
+    topic: "Physics",
+    fact: "On the Moon, gravity is only about one-sixth as strong as on Earth.",
+  },
+  {
+    text: "What is the closest star to Earth?",
+    answers: ["Polaris", "Sirius", "Alpha Centauri", "The Sun"],
+    correct: 3,
+    icon: "☀️",
+    topic: "Space",
+    fact: "Sunlight takes about 8 minutes to travel from the Sun to Earth.",
+  },
 ];
+
+/** Returns `count` questions picked at random (no repeats). */
+export function pickRandom<T>(pool: T[], count: number): T[] {
+  const copy = [...pool];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy.slice(0, count);
+}

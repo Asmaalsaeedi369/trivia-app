@@ -1,13 +1,13 @@
-export type StepResult = "right" | "wrong" | null;
+export type StepResult = "right" | "wrong" | "timeout" | null;
 
 type Props = {
-  /** One entry per question: right, wrong, or null if not answered yet. */
+  /** One entry per question: right, wrong, timeout, or null if not answered yet. */
   results: StepResult[];
   /** Index of the question being shown, or -1 when the quiz is over. */
   current: number;
 };
 
-const LABEL = { right: "right", wrong: "wrong" } as const;
+const LABEL = { right: "right", wrong: "wrong", timeout: "time ran out" } as const;
 
 /** A row of segments, one per question, coloured by how you did. */
 export function ProgressSteps({ results, current }: Props) {
