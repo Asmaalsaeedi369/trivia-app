@@ -1,30 +1,77 @@
 import { useEffect, useRef } from "react";
+import type { Question } from "@/data/questions";
+import type { StepResult } from "./ProgressSteps";
 
-function message(score: number, total: number) {
-  if (score === total) return "Perfect score — you're a natural scientist!";
-  if (score >= total * 0.6) return "Nice work! You know your science.";
-  if (score > 0) return "Good try — play again to beat your score.";
-  return "Tough round! Give it another go.";
+function verdict(score: number, total: number) {
+  if (score === total) return { badge: "🏆", title: "Perfect score!", note: "You're a natural scientist." };
+  if (score >= total * 0.6) return { badge: "🥈", title: "Nice work!", note: "You know your science." };
+  if (score > 0) return { badge: "🔬", title: "Good try!", note: "Play again to beat your score." };
+  return { badge: "🌱", title: "Tough round!", note: "Every scientist starts somewhere." };
 }
 
-type Props = { score: number; total: number; onPlayAgain: () => void };
+type Props = {
+  score: number;
+  total: number;
+  questions: Question[];
+  results: StepResult[];
+  onPlayAgain: () => void;
+};
 
-/** The end-of-quiz card: final score and a Play again button. */
-export function ResultScreen({ score, total, onPlayAgain }: Props) {
+/** The end-of-quiz panel: score ring, verdict, per-question recap and Play again. */
+export function ResultScreen({ score, total, questions, results, onPlayAgain }: Props) {
   const playRef = useRef<HTMLButtonElement>(null);
   useEffect(() => playRef.current?.focus(), []);
 
+  const { badge, title, note } = verdict(score, total);
+  const radius = 54;
+  const circumference = 2 * Math.PI * radius;
+  const filled = total ? (score / total) * circumference : 0;
+
   return (
-    <div className="card result">
-      <p className="progress">Quiz complete</p>
-      <h2 className="question">Your final score</h2>
-      <p className="result-score">
-        {score} / {total}
+    <article className="panel result">
+      <p className="panel-tab">Quiz complete</p>
+
+      <div className="ring" role="img" aria-label={`Final score: ${score} out of ${total}`}>
+        <svg viewBox="0 0 128 128" aria-hidden="true">
+          <circle className="ring-track" cx="64" cy="64" r={radius} />
+          <circle
+            className="ring-fill"
+            cx="64"
+            cy="64"
+            r={radius}
+            strokeDasharray={`${filled} ${circumference}`}
+          />
+        </svg>
+        <span className="ring-value" aria-hidden="true">
+          {score}
+          <small>/{total}</small>
+        </span>
+      </div>
+
+      <p className="result-badge" aria-hidden="true">
+        {badge}
       </p>
-      <p className="result-message">{message(score, total)}</p>
-      <button ref={playRef} type="button" className="primary" onClick={onPlayAgain}>
-        Play again
+      <h2 className="result-title">{title}</h2>
+      <p className="result-note">{note}</p>
+
+      <ul className="recap">
+        {questions.map((q, i) => (
+          <li key={q.text} className={`recap-item recap-item--${results[i] ?? "wrong"}`}>
+            <span className="recap-mark" aria-hidden="true">
+              {results[i] === "right" ? "✓" : "✗"}
+            </span>
+            <span className="recap-text">
+              {q.text}
+              <span className="recap-answer">{q.answers[q.correct]}</span>
+            </span>
+            <span className="visually-hidden">{results[i] === "right" ? "You got it right" : "You got it wrong"}</span>
+          </li>
+        ))}
+      </ul>
+
+      <button ref={playRef} type="button" className="btn btn--primary" onClick={onPlayAgain}>
+        <span aria-hidden="true">↻</span> Play again
       </button>
-    </div>
+    </article>
   );
 }

@@ -8,6 +8,8 @@ const SPOKEN: Partial<Record<AnswerState, string>> = {
 
 type Props = {
   label: string;
+  /** Letter badge shown at the start, e.g. "A". Also the keyboard shortcut. */
+  letter: string;
   /**
    * idle    – can be tapped
    * correct – the right answer, revealed after a tap
@@ -18,8 +20,8 @@ type Props = {
   onSelect?: () => void;
 };
 
-/** One tappable answer. */
-export function AnswerButton({ label, state = "idle", onSelect }: Props) {
+/** One tappable answer: a chunky pill with a letter badge. */
+export function AnswerButton({ label, letter, state = "idle", onSelect }: Props) {
   const answered = state !== "idle";
   return (
     <button
@@ -27,9 +29,10 @@ export function AnswerButton({ label, state = "idle", onSelect }: Props) {
       className={`answer answer--${state}`}
       disabled={answered}
       onClick={answered ? undefined : onSelect}
+      aria-keyshortcuts={letter}
     >
-      <span className="answer-mark" aria-hidden="true">
-        {MARKS[state] ?? ""}
+      <span className="answer-badge" aria-hidden="true">
+        {MARKS[state] ?? letter}
       </span>
       <span className="answer-label">{label}</span>
       {SPOKEN[state] && <span className="visually-hidden">{SPOKEN[state]}</span>}
