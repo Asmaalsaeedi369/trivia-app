@@ -49,7 +49,7 @@ const en = {
     answerLabel: "Answer:",
     recapSpoken: { right: "You got it right", wrong: "You got it wrong", timeout: "Time ran out" },
     playAgain: "Play again",
-    credit: ["Some questions from", "Open Trivia DB", ", licensed", "."],
+    credit: ["Questions from", "Open Trivia DB", ", licensed", "."],
 };
 
 export type Strings = typeof en;
@@ -97,7 +97,7 @@ const ar: Strings = {
     answerLabel: "الإجابة:",
     recapSpoken: { right: "إجابتك صحيحة", wrong: "إجابتك خاطئة", timeout: "انتهى الوقت" },
     playAgain: "العب مجدداً",
-    credit: ["بعض الأسئلة من", "Open Trivia DB", "، بترخيص", "."],
+    credit: ["الأسئلة من", "Open Trivia DB", "، بترخيص", "."],
 };
 
 const STRINGS: Record<Lang, Strings> = { en, ar };
