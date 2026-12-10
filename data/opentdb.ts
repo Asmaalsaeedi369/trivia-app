@@ -21,9 +21,6 @@ type Saved = {
 const EXCLUDE = new Set([
   // Wrong answer key: ribosomes make proteins, not DNA.
   "What organelle aids in synthesis of DNA in cells?",
-  // Repeats of our own hand-written questions.
-  "How many bones are in the human body?",
-  "What is the largest planet in the Solar System?",
 ]);
 
 const LEVEL = {

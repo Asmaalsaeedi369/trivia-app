@@ -1,9 +1,8 @@
 # Trivia · Science & Nature
 
 A trivia quiz built with **Next.js** (App Router, React, TypeScript).
-Each game picks 5 random questions from a pool of about 240 Science & Nature
-questions: 10 hand-written ones plus a saved set from
-[Open Trivia DB](https://opentdb.com). You get 15 seconds per question and one 50/50 lifeline per game,
+Each game picks 5 random questions from 236 Science & Nature questions from
+[Open Trivia DB](https://opentdb.com), in English and Arabic. You get 15 seconds per question and one 50/50 lifeline per game,
 instant right/wrong feedback, an always-visible score, and a final score with
 **Play again**.
 
@@ -62,18 +61,23 @@ For a production build: `npm run build`, then `npm start`.
 | 5 · EXTRA | 10-question pool with 5 random per game, 15-second timer, 50/50 lifeline |
 | Open Trivia DB | About 230 saved Open Trivia DB questions mixed into the pool (still local-only) |
 | Arabic | English / العربية switch, Arabic questions and interface, right-to-left layout |
+| Open Trivia DB only | Hand-written questions removed; every question now comes from Open Trivia DB |
 
 ## Where the questions come from
 
-- **10 hand-written questions** in `data/questions.ts`, each with an emoji tile and a
-  fun fact, in English and Arabic.
-- **Open Trivia DB:** `data/opentdb-science-ar.json` is a one-time download of every
-  multiple-choice question in its Science & Nature category (250), with Arabic
-  translations alongside the English. `data/opentdb.ts` turns it into game questions
-  (the tile shows the difficulty) and leaves out the 13 flagged in the file
-  (disputed or wrong answers, wordplay), one more with a wrong answer, and two that
-  repeat our own questions.
-- The game never calls the Open Trivia DB API and works offline.
+All questions come from **Open Trivia DB**, through this pipeline:
+
+1. **Fetch:** the Trivia Translator session downloaded every multiple-choice question in
+   Open Trivia DB's Science & Nature category (250).
+2. **Translate:** it translated each question and its 4 answers into Arabic and flagged
+   the ones that don't work (disputed or wrong answers, wordplay).
+3. **Save:** the result is `data/opentdb-science-ar.json`, English and Arabic side by side.
+4. **Use:** `data/opentdb.ts` turns that file into game questions (the tile shows the
+   difficulty) and leaves out the 13 flagged ones plus one more with a wrong answer,
+   so 236 are in play.
+
+The game reads the saved file and never calls the Open Trivia DB API, so it works
+offline. To refresh the questions, run steps 1–3 again and replace the file.
 - All on-screen words for both languages live in `lib/i18n.tsx`. Arabic uses the
   Baloo Bhaijaan 2 and Cairo fonts, which only download when Arabic is chosen.
 - Open Trivia DB questions are licensed [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/);
@@ -107,7 +111,7 @@ components/
 hooks/
   useCountdown.ts     the per-question countdown
 data/
-  questions.ts        the 10 hand-written questions, the Question type, pickRandom()
+  questions.ts        the Question type, localize() and pickRandom()
   opentdb.ts          turns the saved Open Trivia DB file into game questions
   opentdb-science-ar.json  250 saved Open Trivia DB questions, English + Arabic
 ```
@@ -129,6 +133,7 @@ data/
 | --- | --- | --- | --- |
 | `useCountdown` | `hooks/useCountdown.ts` | Counts down while a question is open, restarts for each new question, calls back when time runs out | `Quiz` |
 
-To make another category, add an array like `scienceAndNature` to
-`data/questions.ts` and render `<Quiz category="..." pool={...} />` on a page.
-`roundSize` and `timeLimit` are optional props (defaults 5 and 15).
+To make another category, fetch and translate that Open Trivia DB category into a new
+file the same way, map it like `data/opentdb.ts` does, and render
+`<Quiz pool={...} />` on a page. `roundSize` and `timeLimit` are optional props
+(defaults 5 and 15).

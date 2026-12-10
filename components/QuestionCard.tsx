@@ -47,7 +47,7 @@ type Props = {
 /**
  * A panel showing one question: timer and 50/50 lifeline, picture tile,
  * answer buttons and, once answered (or out of time), a Correct/Wrong/Time's up
- * banner with a fun fact and a Next button.
+ * banner (with a fun fact if the question has one) and a Next button.
  * Keyboard: A–D or 1–4 to answer, Enter for Next.
  */
 export function QuestionCard({
