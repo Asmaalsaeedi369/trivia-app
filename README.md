@@ -36,12 +36,18 @@ For a production build: `npm run build`, then `npm start`.
 
 ## How to play
 
-- **5 random questions** from 10. Every game (and every Play again) draws a new set.
+- **English or العربية:** use the switch at the top. Arabic turns the whole game
+  right-to-left, with Arabic questions, answers, buttons and messages. You can
+  switch mid-game without losing your place. The choice is remembered on that
+  device, and a link ending in `?lang=ar` opens the game in Arabic:
+  https://trivia-app-six-delta.vercel.app/?lang=ar
+- **5 random questions** from the pool. Every game (and every Play again) draws a new set.
 - **15-second timer** on each question. It turns red for the last 5 seconds.
   If it runs out, the question counts as wrong, the right answer is shown,
   and the game moves on by itself after a moment.
 - **50/50**, once per game: removes two wrong answers from the current question.
-- Tap an answer, or press **A–D** / **1–4**. Press **Enter** for the next question.
+- Tap an answer, or press **A–D** / **1–4** (in Arabic the badges read أ ب ج د and
+  1–4 works). Press **Enter** for the next question.
 
 ## How it was built
 
@@ -55,18 +61,21 @@ For a production build: `npm run build`, then `npm start`.
 | Redesign | Playful game-show look in violet, magenta and gold; enhanced components |
 | 5 · EXTRA | 10-question pool with 5 random per game, 15-second timer, 50/50 lifeline |
 | Open Trivia DB | About 230 saved Open Trivia DB questions mixed into the pool (still local-only) |
+| Arabic | English / العربية switch, Arabic questions and interface, right-to-left layout |
 
 ## Where the questions come from
 
-- **10 hand-written questions** in `data/questions.ts`, each with an emoji tile and a fun fact.
+- **10 hand-written questions** in `data/questions.ts`, each with an emoji tile and a
+  fun fact, in English and Arabic.
 - **Open Trivia DB:** `data/opentdb-science-ar.json` is a one-time download of every
   multiple-choice question in its Science & Nature category (250), with Arabic
-  translations alongside the English. `data/opentdb.ts` turns it into game questions:
-  English only, the tile shows the difficulty, and these are left out:
-  the 13 flagged in the file (disputed or wrong answers, wordplay), one more with a
-  wrong answer, and two that repeat our own questions.
-- The game never calls the Open Trivia DB API. It works offline, and the page is
-  built on the server, so the Arabic text isn't sent to players.
+  translations alongside the English. `data/opentdb.ts` turns it into game questions
+  (the tile shows the difficulty) and leaves out the 13 flagged in the file
+  (disputed or wrong answers, wordplay), one more with a wrong answer, and two that
+  repeat our own questions.
+- The game never calls the Open Trivia DB API and works offline.
+- All on-screen words for both languages live in `lib/i18n.tsx`. Arabic uses the
+  Baloo Bhaijaan 2 and Cairo fonts, which only download when Arabic is chosen.
 - Open Trivia DB questions are licensed [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/);
   the credit is shown under the game.
 

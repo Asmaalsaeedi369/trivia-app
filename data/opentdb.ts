@@ -2,21 +2,15 @@ import type { Question } from "./questions";
 import saved from "./opentdb-science-ar.json";
 
 /**
- * Science & Nature questions from Open Trivia DB (opentdb.com), CC BY-SA 4.0.
- * Downloaded once and stored in opentdb-science-ar.json — the game never
- * calls the API. Only the English text is used here; the Arabic stays in the
- * file for later.
+ * Science & Nature questions from Open Trivia DB (opentdb.com), CC BY-SA 4.0,
+ * with Arabic translations. Downloaded once and stored in
+ * opentdb-science-ar.json — the game never calls the API.
  */
-export const OPENTDB_CREDIT = {
-  text: "Some questions from Open Trivia DB",
-  url: "https://opentdb.com",
-  license: "CC BY-SA 4.0",
-  licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
-};
 
 type Saved = {
   questions: {
     en: { text: string; answers: string[] };
+    ar: { text: string; answers: string[] };
     correct: number;
     difficulty: "easy" | "medium" | "hard";
     translationNote?: string;
@@ -32,7 +26,11 @@ const EXCLUDE = new Set([
   "What is the largest planet in the Solar System?",
 ]);
 
-const LABEL = { easy: "Easy", medium: "Medium", hard: "Hard" } as const;
+const LEVEL = {
+  easy: ["Easy", "سهل"],
+  medium: ["Medium", "متوسط"],
+  hard: ["Hard", "صعب"],
+} as const;
 
 export const opentdbScience: Question[] = (saved as Saved).questions
   // Flagged entries have disputed/wrong answers or wordplay that doesn't work.
@@ -42,5 +40,6 @@ export const opentdbScience: Question[] = (saved as Saved).questions
     answers: q.en.answers,
     correct: q.correct,
     icon: "🔬",
-    topic: LABEL[q.difficulty],
+    topic: LEVEL[q.difficulty][0],
+    ar: { text: q.ar.text, answers: q.ar.answers, topic: LEVEL[q.difficulty][1] },
   }));

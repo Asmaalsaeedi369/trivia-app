@@ -1,10 +1,12 @@
 import { useEffect, useRef } from "react";
 import type { Question } from "@/data/questions";
+import { useI18n } from "@/lib/i18n";
 import { AnswerButton, type AnswerState } from "./AnswerButton";
 import { Timer } from "./Timer";
 import { FiftyFiftyButton } from "./FiftyFiftyButton";
 
-export const LETTERS = ["A", "B", "C", "D"];
+/** Keyboard shortcuts work in both languages: A–D or 1–4. */
+const KEYS = ["A", "B", "C", "D"];
 
 function answerState(
   index: number,
@@ -21,6 +23,7 @@ function answerState(
 }
 
 type Props = {
+  /** Already in the chosen language. */
   question: Question;
   number: number;
   total: number;
@@ -61,11 +64,13 @@ export function QuestionCard({
   onFifty,
   onNext,
 }: Props) {
+  const { t } = useI18n();
   const answered = selected != null || timedOut;
   const isRight = selected != null && selected === question.correct;
   const isLast = number === total;
   const rightAnswer = question.answers[question.correct];
   const nextRef = useRef<HTMLButtonElement>(null);
+  const [tabMain, tabRest] = t.questionOf(number, total);
 
   // Move keyboard focus to "Next" once the question is over.
   useEffect(() => {
@@ -78,7 +83,7 @@ export function QuestionCard({
     function onKey(e: KeyboardEvent) {
       if (e.ctrlKey || e.metaKey || e.altKey) return;
       const key = e.key.toUpperCase();
-      let i = LETTERS.indexOf(key);
+      let i = KEYS.indexOf(key);
       if (i === -1 && /^[1-4]$/.test(key)) i = Number(key) - 1;
       if (i >= 0 && i < question.answers.length && !removed.includes(i)) {
         e.preventDefault();
@@ -90,15 +95,17 @@ export function QuestionCard({
   }, [answered, onAnswer, question.answers.length, removed]);
 
   const feedback = timedOut
-    ? { kind: "timeout", icon: "⏱", title: `Time's up — it's ${rightAnswer}` }
+    ? { kind: "timeout", icon: "⏱", title: t.timesUp(rightAnswer) }
     : isRight
-      ? { kind: "right", icon: "✓", title: "Correct!" }
-      : { kind: "wrong", icon: "✗", title: `Wrong — it's ${rightAnswer}` };
+      ? { kind: "right", icon: "✓", title: t.correct }
+      : { kind: "wrong", icon: "✗", title: t.wrong(rightAnswer) };
+
+  const [hintBefore, hintFrom, hintTo, hintAfter] = t.hint;
 
   return (
     <article className="panel">
       <p className="panel-tab">
-        Question {number} <span>of {total}</span>
+        {tabMain} <span>{tabRest}</span>
       </p>
 
       <div className="toolbar">
@@ -117,9 +124,10 @@ export function QuestionCard({
       <div className="answers">
         {question.answers.map((label, i) => (
           <AnswerButton
-            key={label}
+            key={i}
             label={label}
-            letter={LETTERS[i]}
+            letter={t.letters[i]}
+            shortcut={`${KEYS[i]} ${i + 1}`}
             state={answerState(i, selected, answered, question.correct, removed)}
             onSelect={() => onAnswer(i)}
           />
@@ -136,21 +144,25 @@ export function QuestionCard({
           </span>
           <div>
             <p className="feedback-title">{feedback.title}</p>
-            {question.fact && <p className="feedback-fact">{question.fact}</p>}
-            {timedOut && <p className="feedback-moving">Moving on…</p>}
+            {question.fact && (
+              <p className="feedback-fact">
+                <strong>{t.funFact}</strong> {question.fact}
+              </p>
+            )}
+            {timedOut && <p className="feedback-moving">{t.movingOn}</p>}
           </div>
         </div>
       )}
 
       {answered && (
         <button ref={nextRef} type="button" className="btn btn--primary next" onClick={onNext}>
-          {isLast ? "See your score" : "Next question"} <span aria-hidden="true">→</span>
+          {isLast ? t.seeScore : t.next} <span aria-hidden="true">{t.nextArrow}</span>
         </button>
       )}
 
       {!answered && (
         <p className="hint">
-          Tip: press <kbd>A</kbd>–<kbd>D</kbd> to answer
+          {hintBefore} <kbd>{hintFrom}</kbd>–<kbd>{hintTo}</kbd> {hintAfter}
         </p>
       )}
     </article>

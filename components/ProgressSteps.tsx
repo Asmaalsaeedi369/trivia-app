@@ -1,3 +1,5 @@
+import { useI18n } from "@/lib/i18n";
+
 export type StepResult = "right" | "wrong" | "timeout" | null;
 
 type Props = {
@@ -7,12 +9,11 @@ type Props = {
   current: number;
 };
 
-const LABEL = { right: "right", wrong: "wrong", timeout: "time ran out" } as const;
-
 /** A row of segments, one per question, coloured by how you did. */
 export function ProgressSteps({ results, current }: Props) {
+  const { t } = useI18n();
   return (
-    <ol className="steps" aria-label="Your answers so far">
+    <ol className="steps" aria-label={t.progressLabel}>
       {results.map((r, i) => (
         <li
           key={i}
@@ -20,7 +21,7 @@ export function ProgressSteps({ results, current }: Props) {
           aria-current={i === current ? "step" : undefined}
         >
           <span className="visually-hidden">
-            Question {i + 1}: {r ? LABEL[r] : i === current ? "now" : "not answered"}
+            {t.stepSpoken(i + 1, r ?? (i === current ? "now" : "todo"))}
           </span>
         </li>
       ))}

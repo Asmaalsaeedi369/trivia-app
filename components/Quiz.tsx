@@ -1,16 +1,18 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { pickRandom, type Question } from "@/data/questions";
+import { localize, pickRandom, type Question } from "@/data/questions";
+import { OPENTDB_CREDIT } from "@/data/credit";
 import { useCountdown } from "@/hooks/useCountdown";
+import { LangProvider, initialLang, saveLang, stringsFor, type Lang } from "@/lib/i18n";
 import { QuestionCard } from "./QuestionCard";
 import { ScoreBoard } from "./ScoreBoard";
 import { ResultScreen } from "./ResultScreen";
 import { ProgressSteps, type StepResult } from "./ProgressSteps";
+import { LanguageSwitch } from "./LanguageSwitch";
 
 type Props = {
-  category: string;
-  /** All questions to choose from. */
+  /** All questions to choose from (each in English, most with Arabic too). */
   pool: Question[];
   /** How many questions each game uses. */
   roundSize?: number;
@@ -21,8 +23,19 @@ type Props = {
 };
 
 /** Holds the game state and picks which component to show. */
-export function Quiz({ category, pool, roundSize = 5, timeLimit = 15, timeoutPause = 2500 }: Props) {
+export function Quiz({ pool, roundSize = 5, timeLimit = 15, timeoutPause = 2500 }: Props) {
   const total = Math.min(roundSize, pool.length);
+
+  // ── Language: English by default; ?lang=ar or the last choice on this device wins ──
+  const [lang, setLang] = useState<Lang>("en");
+  useEffect(() => {
+    setLang(initialLang());
+  }, []);
+  function changeLang(next: Lang) {
+    setLang(next);
+    saveLang(next);
+  }
+  const t = stringsFor(lang);
 
   // Picked after the page loads (not on the server), so every game is random.
   const [round, setRound] = useState<Question[] | null>(null);
@@ -112,47 +125,52 @@ export function Quiz({ category, pool, roundSize = 5, timeLimit = 15, timeoutPau
     setResults(Array(total).fill(null));
   }
 
+  // The same questions, shown in the chosen language. Switching mid-game keeps
+  // your place, answers and timer: only the words change.
+  const shown = round?.map((q) => localize(q, lang)) ?? null;
+  const [creditBefore, creditName, creditMid, creditEnd] = t.credit;
+
   return (
-    <div className="page">
-      {/* Outside the hero so it floats above everything while scrolling */}
-      <ScoreBoard score={score} total={total} />
+    <LangProvider lang={lang}>
+      <div className="page" lang={lang} dir={t.dir}>
+        {/* Outside the hero so it floats above everything while scrolling */}
+        <ScoreBoard score={score} total={total} />
 
-      <header className="hero">
-        <div className="hero-inner">
-          <div className="hero-top">
-            <span className="brand" aria-hidden="true">
-              <span className="brand-mark">?</span>
-            </span>
+        <header className="hero">
+          <div className="hero-inner">
+            <div className="hero-top">
+              <span className="brand" aria-hidden="true">
+                <span className="brand-mark">?</span>
+              </span>
+              <LanguageSwitch onChange={changeLang} />
+            </div>
+            <p className="category-pill">
+              <span aria-hidden="true">🔬</span> {t.category}
+            </p>
+            <h1 className="hero-title">{t.title}</h1>
+            <p className="hero-sub">{t.subtitle(total, timeLimit)}</p>
+            <ProgressSteps results={results} current={finished ? -1 : current} />
           </div>
-          <p className="category-pill">
-            <span aria-hidden="true">🔬</span> {category}
-          </p>
-          <h1 className="hero-title">Trivia</h1>
-          <p className="hero-sub">
-            {total} random questions · {timeLimit} seconds each · one 50/50
-          </p>
-          <ProgressSteps results={results} current={finished ? -1 : current} />
-        </div>
-      </header>
+        </header>
 
-      <main ref={sectionRef} className="stage" aria-live="polite">
-        {!round ? (
-          <article className="panel panel--loading" aria-busy="true">
-            <p className="panel-tab">Get ready</p>
-            <p className="loading-text">Shuffling questions…</p>
-          </article>
-        ) : finished ? (
-          <ResultScreen
-            score={score}
-            total={total}
-            questions={round}
-            results={results}
-            onPlayAgain={playAgain}
-          />
-        ) : (
-          <QuestionCard
-            key={`${current}-${round[current].text}`}
-            question={round[current]}
+        <main ref={sectionRef} className="stage" aria-live="polite">
+          {!round || !shown ? (
+            <article className="panel panel--loading" aria-busy="true">
+              <p className="panel-tab">{t.getReady}</p>
+              <p className="loading-text">{t.shuffling}</p>
+            </article>
+          ) : finished ? (
+            <ResultScreen
+              score={score}
+              total={total}
+              questions={shown}
+              results={results}
+              onPlayAgain={playAgain}
+            />
+          ) : (
+            <QuestionCard
+              key={`${current}-${round[current].text}`}
+              question={shown[current]}
             number={current + 1}
             total={total}
             selected={selected}
@@ -163,10 +181,23 @@ export function Quiz({ category, pool, roundSize = 5, timeLimit = 15, timeoutPau
             fiftyAvailable={fiftyAvailable}
             onAnswer={answer}
             onFifty={applyFifty}
-            onNext={next}
-          />
-        )}
-      </main>
-    </div>
+              onNext={next}
+            />
+          )}
+        </main>
+
+        <footer className="credit">
+          {creditBefore}{" "}
+          <a href={OPENTDB_CREDIT.url} target="_blank" rel="noopener noreferrer" lang="en" dir="ltr">
+            {creditName}
+          </a>
+          {creditMid}{" "}
+          <a href={OPENTDB_CREDIT.licenseUrl} target="_blank" rel="noopener noreferrer" lang="en" dir="ltr">
+            {OPENTDB_CREDIT.license}
+          </a>
+          {creditEnd}
+        </footer>
+      </div>
+    </LangProvider>
   );
 }

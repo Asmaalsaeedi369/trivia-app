@@ -1,16 +1,15 @@
+import { useI18n } from "@/lib/i18n";
+
 export type AnswerState = "idle" | "correct" | "wrong" | "locked" | "removed";
 
 const MARKS: Partial<Record<AnswerState, string>> = { correct: "✓", wrong: "✗", removed: "–" };
-const SPOKEN: Partial<Record<AnswerState, string>> = {
-  correct: " (correct answer)",
-  wrong: " (your answer, wrong)",
-  removed: " (removed by 50/50)",
-};
 
 type Props = {
   label: string;
-  /** Letter badge shown at the start, e.g. "A". Also the keyboard shortcut. */
+  /** Letter badge shown at the start, e.g. "A" or "أ". */
   letter: string;
+  /** Keyboard shortcut announced to screen readers, e.g. "A 1". */
+  shortcut?: string;
   /**
    * idle    – can be tapped
    * correct – the right answer, revealed after a tap
@@ -23,21 +22,23 @@ type Props = {
 };
 
 /** One tappable answer: a chunky pill with a letter badge. */
-export function AnswerButton({ label, letter, state = "idle", onSelect }: Props) {
+export function AnswerButton({ label, letter, shortcut, state = "idle", onSelect }: Props) {
+  const { t } = useI18n();
   const tappable = state === "idle";
+  const spoken = state === "correct" || state === "wrong" || state === "removed" ? t.answerSpoken[state] : null;
   return (
     <button
       type="button"
       className={`answer answer--${state}`}
       disabled={!tappable}
       onClick={tappable ? onSelect : undefined}
-      aria-keyshortcuts={tappable ? letter : undefined}
+      aria-keyshortcuts={tappable ? shortcut : undefined}
     >
       <span className="answer-badge" aria-hidden="true">
         {MARKS[state] ?? letter}
       </span>
       <span className="answer-label">{label}</span>
-      {SPOKEN[state] && <span className="visually-hidden">{SPOKEN[state]}</span>}
+      {spoken && <span className="visually-hidden">{spoken}</span>}
     </button>
   );
 }
