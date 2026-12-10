@@ -1,0 +1,5519 @@
+{
+  "source": "Open Trivia DB (opentdb.com), category 17, CC BY-SA 4.0",
+  "fetchedAt": "2026-12-10T15:17:05.613Z",
+  "questions": [
+    {
+      "en": {
+        "text": "What is isobutylphenylpropanoic acid more commonly known as?",
+        "answers": [
+          "Morphine",
+          "Ibuprofen",
+          "Ketamine",
+          "Aspirin"
+        ]
+      },
+      "ar": {
+        "text": "ما الاسم الأشهر لحمض الأيزوبيوتيل فينيل بروبانويك؟",
+        "answers": [
+          "مورفين",
+          "إيبوبروفين",
+          "كيتامين",
+          "أسبرين"
+        ]
+      },
+      "correct": 1,
+      "difficulty": "hard"
+    },
+    {
+      "en": {
+        "text": "Which of the following is NOT a word used to describe an earthquake?",
+        "answers": [
+          "Strike-slip",
+          "Drop-slide",
+          "Temblor",
+          "Foreshock"
+        ]
+      },
+      "ar": {
+        "text": "أيٌّ مما يلي ليس مصطلحاً يُستخدم لوصف الزلزال؟",
+        "answers": [
+          "الانزياح الجانبي",
+          "الانزلاق الهابط",
+          "الهزة الأرضية",
+          "الهزة التمهيدية"
+        ]
+      },
+      "correct": 1,
+      "difficulty": "hard",
+      "translationNote": "اللفظ الإنجليزي Drop-slide ليس مصطلحاً معيارياً؛ الترجمة حرفية"
+    },
+    {
+      "en": {
+        "text": "Deionized water is water with which of the following removed?",
+        "answers": [
+          "Uncharged atoms",
+          "Iron",
+          "Oxygen",
+          "Hydrogen"
+        ]
+      },
+      "ar": {
+        "text": "ماذا أُزيل من الماء لينتج الماء المقطر منزوع الأيونات؟",
+        "answers": [
+          "الذرات غير المشحونة",
+          "الحديد",
+          "الأكسجين",
+          "الهيدروجين"
+        ]
+      },
+      "correct": 1,
+      "difficulty": "medium"
+    },
+    {
+      "en": {
+        "text": "Which of these is NOT a part of the structure of a typical neuron?",
+        "answers": [
+          "Islets of Langerhans",
+          "Node of Ranvier",
+          "Schwann cell",
+          "Myelin sheath"
+        ]
+      },
+      "ar": {
+        "text": "أيٌّ مما يلي ليس جزءاً من التركيب النموذجي للخلية العصبية؟",
+        "answers": [
+          "جزر لانغرهانس",
+          "عقدة رانفييه",
+          "خلية شوان",
+          "غمد الميالين"
+        ]
+      },
+      "correct": 0,
+      "difficulty": "medium"
+    },
+    {
+      "en": {
+        "text": "On the periodic table of elements, what is the symbol for Tin?",
+        "answers": [
+          "Na",
+          "Ni",
+          "Ti",
+          "Sn"
+        ]
+      },
+      "ar": {
+        "text": "على الجدول الدوري، ما رمز عنصر القصدير؟",
+        "answers": [
+          "Na",
+          "Ni",
+          "Ti",
+          "Sn"
+        ]
+      },
+      "correct": 3,
+      "difficulty": "medium"
+    },
+    {
+      "en": {
+        "text": "At what temperature does water boil?",
+        "answers": [
+          "181°F",
+          "212°F",
+          "200°F",
+          "178°F"
+        ]
+      },
+      "ar": {
+        "text": "عند أي درجة حرارة يغلي الماء؟",
+        "answers": [
+          "181 درجة فهرنهايت",
+          "212 درجة فهرنهايت",
+          "200 درجة فهرنهايت",
+          "178 درجة فهرنهايت"
+        ]
+      },
+      "correct": 1,
+      "difficulty": "medium"
+    },
+    {
+      "en": {
+        "text": "Where is the Gluteus Maximus muscle located?",
+        "answers": [
+          "Arm",
+          "Torso",
+          "Butt",
+          "Head"
+        ]
+      },
+      "ar": {
+        "text": "أين يقع العضلة الألوية الكبرى (Gluteus Maximus)؟",
+        "answers": [
+          "الذراع",
+          "الجذع",
+          "الأرداف",
+          "الرأس"
+        ]
+      },
+      "correct": 2,
+      "difficulty": "hard"
+    },
+    {
+      "en": {
+        "text": "How many protons are in an oxygen atom?",
+        "answers": [
+          "Six",
+          "Four",
+          "Eight",
+          "Two"
+        ]
+      },
+      "ar": {
+        "text": "كم عدد البروتونات في ذرة الأكسجين؟",
+        "answers": [
+          "ستة",
+          "أربعة",
+          "ثمانية",
+          "اثنان"
+        ]
+      },
+      "correct": 2,
+      "difficulty": "hard"
+    },
+    {
+      "en": {
+        "text": "Which of these animals belongs in class Chondrichthyes?",
+        "answers": [
+          "Killer whale",
+          "Great white shark",
+          "Catfish",
+          "Octopus"
+        ]
+      },
+      "ar": {
+        "text": "أيٌّ من هذه الحيوانات ينتمي إلى صف الأسماك الغضروفية؟",
+        "answers": [
+          "الحوت القاتل",
+          "القرش الأبيض الكبير",
+          "سمك السلور",
+          "الأخطبوط"
+        ]
+      },
+      "correct": 1,
+      "difficulty": "hard"
+    },
+    {
+      "en": {
+        "text": "What is the common name of the chemical compound \"dihydrogen monoxide\"?",
+        "answers": [
+          "Laughing Gas",
+          "Methane",
+          "Ammonia ",
+          "Water"
+        ]
+      },
+      "ar": {
+        "text": "ما الاسم الشائع للمركب الكيميائي «أحادي أكسيد ثنائي الهيدروجين»؟",
+        "answers": [
+          "غاز الضحك",
+          "الميثان",
+          "الأمونيا",
+          "الماء"
+        ]
+      },
+      "correct": 3,
+      "difficulty": "easy",
+      "translationNote": "اسم مزحة شائع (dihydrogen monoxide)، والترجمة تحافظ على المزحة لكنها قد لا تكون واضحة للقارئ العربي"
+    },
+    {
+      "en": {
+        "text": "Alzheimer's disease primarily affects which part of the human body?",
+        "answers": [
+          "Heart",
+          "Lungs",
+          "Brain",
+          "Skin"
+        ]
+      },
+      "ar": {
+        "text": "يصيب مرض الزهايمر بشكل رئيسي أي جزء من جسم الإنسان؟",
+        "answers": [
+          "القلب",
+          "الرئتين",
+          "الدماغ",
+          "الجلد"
+        ]
+      },
+      "correct": 2,
+      "difficulty": "easy"
+    },
+    {
+      "en": {
+        "text": "How many baby/milk teeth does a human child have in total?",
+        "answers": [
+          "20",
+          "25",
+          "10",
+          "15"
+        ]
+      },
+      "ar": {
+        "text": "كم عدد أسنان الطفل اللبنية الكاملة لدى الإنسان؟",
+        "answers": [
+          "20",
+          "25",
+          "10",
+          "15"
+        ]
+      },
+      "correct": 0,
+      "difficulty": "medium"
+    },
+    {
+      "en": {
+        "text": "At what depth should you make a decompression stop, or safety stop, on a typical scuba dive?",
+        "answers": [
+          "25 Feet / 7.5 Meters",
+          "15 Feet / 5 Meters",
+          "75 Feet / 23 Meters",
+          "50 Feet / 15 Meters"
+        ]
+      },
+      "ar": {
+        "text": "على أي عمق ينبغي إجراء توقف لإزالة الضغط (توقف السلامة) في الغوص الترفيهي؟",
+        "answers": [
+          "25 قدماً / 7.5 متر",
+          "15 قدماً / 5 أمتار",
+          "75 قدماً / 23 متراً",
+          "50 قدماً / 15 متراً"
+        ]
+      },
+      "correct": 1,
+      "difficulty": "medium",
+      "translationNote": "الإجابة الصحيحة والمشتتات تخلط القدم والمتر في الخيار نفسه؛ الترجمة تنقل الشكل كما هو"
+    },
+    {
+      "en": {
+        "text": "Coulrophobia is the irrational fear of what?",
+        "answers": [
+          "Tunnels",
+          "Cemeteries",
+          "Needles",
+          "Clowns"
+        ]
+      },
+      "ar": {
+        "text": "رُهاب المهرجين (coulrophobia) هو الخوف غير المنطقي من ماذا؟",
+        "answers": [
+          "الأنفاق",
+          "المقابر",
+          "الإبر",
+          "المهرجين"
+        ]
+      },
+      "correct": 3,
+      "difficulty": "hard"
+    },
+    {
+      "en": {
+        "text": "Muscle fiber is constructed of bundles small long organelles called what?",
+        "answers": [
+          "Epimysium",
+          "Myofibrils",
+          "Myofiaments",
+          "Myocardium"
+        ]
+      },
+      "ar": {
+        "text": "تتكون ليفة العضلة من حزم طويلة من عضيات دقيقة تسمى ماذا؟",
+        "answers": [
+          "الغمد العضلي الخارجي",
+          "الليفات العضلية",
+          "الخيوط العضلية",
+          "عضلة القلب"
+        ]
+      },
+      "correct": 1,
+      "difficulty": "hard"
+    },
+    {
+      "en": {
+        "text": "What animal takes part in Schrödinger's most famous thought experiment?",
+        "answers": [
+          "Cat",
+          "Bat",
+          "Dog",
+          "Butterfly"
+        ]
+      },
+      "ar": {
+        "text": "أي حيوان يدخل في تجربة شرودينغر الفكرية الأشهر؟",
+        "answers": [
+          "القطة",
+          "الخفاش",
+          "الكلب",
+          "الفراشة"
+        ]
+      },
+      "correct": 0,
+      "difficulty": "easy"
+    },
+    {
+      "en": {
+        "text": "What is the largest living organism currently known to man?",
+        "answers": [
+          "Redwood Tree",
+          "Blue Whale",
+          "The Coral Reef",
+          "Honey Fungus"
+        ]
+      },
+      "ar": {
+        "text": "ما أكبر كائن حي معروف حالياً؟",
+        "answers": [
+          "شجرة السيكويا الحمراء",
+          "الحوت الأزرق",
+          "الشعاب المرجانية",
+          "فطر العسل"
+        ]
+      },
+      "correct": 3,
+      "difficulty": "medium",
+      "translationNote": "الإجابة المعتمدة (فطر العسل) محل جدل علمي؛ يُفضّل التحقق منها"
+    },
+    {
+      "en": {
+        "text": "What is the standard SI unit for electric current?",
+        "answers": [
+          "Volt",
+          "Ampere",
+          "Ohm",
+          "Watt"
+        ]
+      },
+      "ar": {
+        "text": "ما الوحدة القياسية للتيار الكهربائي في النظام الدولي؟",
+        "answers": [
+          "الفولت",
+          "الأمبير",
+          "الأوم",
+          "الواط"
+        ]
+      },
+      "correct": 1,
+      "difficulty": "medium"
+    },
+    {
+      "en": {
+        "text": "How many laws of thermodynamics are there?",
+        "answers": [
+          "Four",
+          "Three",
+          "Five",
+          "Two"
+        ]
+      },
+      "ar": {
+        "text": "كم عدد قوانين الديناميكا الحرارية؟",
+        "answers": [
+          "أربعة",
+          "ثلاثة",
+          "خمسة",
+          "اثنان"
+        ]
+      },
+      "correct": 0,
+      "difficulty": "easy"
+    },
+    {
+      "en": {
+        "text": "\"The Big Bang Theory\" was first theorized by a priest of what religious ideology?",
+        "answers": [
+          "Islamic",
+          "Catholic",
+          "Jewish",
+          "Christian"
+        ]
+      },
+      "ar": {
+        "text": "اقترح نظرية «الانفجار الكبير» لأول مرة كاهن من أي مذهب ديني؟",
+        "answers": [
+          "إسلامي",
+          "كاثوليكي",
+          "يهودي",
+          "مسيحي"
+        ]
+      },
+      "correct": 1,
+      "difficulty": "hard"
+    },
+    {
+      "en": {
+        "text": "Deuterium is an isotope of which element?",
+        "answers": [
+          "Helium",
+          "Nitrogen",
+          "Neon",
+          "Hydrogen"
+        ]
+      },
+      "ar": {
+        "text": "الديوتيريوم نظير لأي عنصر؟",
+        "answers": [
+          "الهيليوم",
+          "النيتروجين",
+          "النيون",
+          "الهيدروجين"
+        ]
+      },
+      "correct": 3,
+      "difficulty": "medium"
+    },
+    {
+      "en": {
+        "text": "Which of these is NOT a bone found in the human arm?",
+        "answers": [
+          "Humerus",
+          "Tibia",
+          "Radius",
+          "Ulna"
+        ]
+      },
+      "ar": {
+        "text": "أيٌّ مما يلي ليس عظماً في ذراع الإنسان؟",
+        "answers": [
+          "عظم العضد",
+          "الظنبوب",
+          "عظم الكعبرة",
+          "عظم الزند"
+        ]
+      },
+      "correct": 1,
+      "difficulty": "medium"
+    },
+    {
+      "en": {
+        "text": "Which type of rock is created by intense heat AND pressure?",
+        "answers": [
+          "Sedimentary",
+          "Metamorphic",
+          "Diamond",
+          "Igneous"
+        ]
+      },
+      "ar": {
+        "text": "أي نوع من الصخور يتكوّن بفعل الحرارة الشديدة والضغط معاً؟",
+        "answers": [
+          "الصخور الرسوبية",
+          "الصخور المتحولة",
+          "الماس",
+          "الصخور النارية"
+        ]
+      },
+      "correct": 1,
+      "difficulty": "easy"
+    },
+    {
+      "en": {
+        "text": "About what percentage of the Earth's surface is water? ",
+        "answers": [
+          "30%",
+          "90%",
+          "70%",
+          "50%"
+        ]
+      },
+      "ar": {
+        "text": "نحو كم في المئة من سطح الأرض مغطى بالماء؟",
+        "answers": [
+          "30%",
+          "90%",
+          "70%",
+          "50%"
+        ]
+      },
+      "correct": 2,
+      "difficulty": "easy"
+    },
+    {
+      "en": {
+        "text": "What is the standard SI unit for temperature?",
+        "answers": [
+          "Fahrenheit",
+          "Celsius",
+          "Rankine",
+          "Kelvin"
+        ]
+      },
+      "ar": {
+        "text": "ما الوحدة القياسية لدرجة الحرارة في النظام الدولي؟",
+        "answers": [
+          "فهرنهايت",
+          "سيلسيوس",
+          "رانكين",
+          "الكلفن"
+        ]
+      },
+      "correct": 3,
+      "difficulty": "easy"
+    },
+    {
+      "en": {
+        "text": "What is the unit of electrical inductance?",
+        "answers": [
+          "Mho",
+          "Henry",
+          "Weber",
+          "Coulomb"
+        ]
+      },
+      "ar": {
+        "text": "ما وحدة الحث الكهربائي؟",
+        "answers": [
+          "الموه",
+          "الهنري",
+          "الويبر",
+          "الكولوم"
+        ]
+      },
+      "correct": 1,
+      "difficulty": "hard"
+    },
+    {
+      "en": {
+        "text": "Which of the following is NOT a real element?",
+        "answers": [
+          "Lutetium",
+          "Hassium",
+          "Praseodymium",
+          "Vitrainium"
+        ]
+      },
+      "ar": {
+        "text": "أيٌّ مما يلي ليس عنصراً كيميائياً حقيقياً؟",
+        "answers": [
+          "لوتيتيوم",
+          "هاسيوم",
+          "براسيوديميوم",
+          "فيتراينيوم"
+        ]
+      },
+      "correct": 3,
+      "difficulty": "hard"
+    },
+    {
+      "en": {
+        "text": "What produces the green colour of most plant leaves?",
+        "answers": [
+          "Light refraction",
+          "Natural pigments",
+          "UV radiation",
+          "Chlorophyll"
+        ]
+      },
+      "ar": {
+        "text": "ما الذي يُكسب معظم أوراق النبات لونها الأخضر؟",
+        "answers": [
+          "انكسار الضوء",
+          "الصبغات الطبيعية",
+          "الأشعة فوق البنفسجية",
+          "الكلوروفيل"
+        ]
+      },
+      "correct": 3,
+      "difficulty": "easy"
+    },
+    {
+      "en": {
+        "text": "Which of these stars is the largest?",
+        "answers": [
+          "Betelgeuse",
+          "VY Canis Majoris",
+          "RW Cephei",
+          "UY Scuti"
+        ]
+      },
+      "ar": {
+        "text": "أيٌّ من هذه النجوم هو الأكبر؟",
+        "answers": [
+          "منكب الجوزاء",
+          "VY Canis Majoris",
+          "RW Cephei",
+          "UY Scuti"
+        ]
+      },
+      "correct": 3,
+      "difficulty": "medium",
+      "translationNote": "الإجابة المعتمدة محل نقاش؛ كثيراً ما تُذكر VY Canis Majoris أو منكب الجوزاء كأكبر النجوم"
+    },
+    {
+      "en": {
+        "text": "Which country first successfully farm-hatched and raised bluefin tuna in 1979?",
+        "answers": [
+          "France",
+          "USA",
+          "Japan",
+          "Philippines"
+        ]
+      },
+      "ar": {
+        "text": "أي دولة نجحت أولاً في تفريخ سمك التونة الزعنفية الزرقاء وتربيتها عام 1979؟",
+        "answers": [
+          "فرنسا",
+          "الولايات المتحدة",
+          "اليابان",
+          "الفلبين"
+        ]
+      },
+      "correct": 2,
+      "difficulty": "hard"
+    },
+    {
+      "en": {
+        "text": "What is the first element on the periodic table?",
+        "answers": [
+          "Oxygen",
+          "Hydrogen",
+          "Helium",
+          "Lithium"
+        ]
+      },
+      "ar": {
+        "text": "ما العنصر الأول في الجدول الدوري؟",
+        "answers": [
+          "الأكسجين",
+          "الهيدروجين",
+          "الهيليوم",
+          "الليثيوم"
+        ]
+      },
+      "correct": 1,
+      "difficulty": "easy"
+    },
+    {
+      "en": {
+        "text": "An organic compound is considered an alcohol if it has what functional group?",
+        "answers": [
+          "Alkyl",
+          "Carbonyl",
+          "Aldehyde",
+          "Hydroxyl"
+        ]
+      },
+      "ar": {
+        "text": "تُعد المادة العضوية كحولاً إذا احتوت على أي مجموعة وظيفية؟",
+        "answers": [
+          "الألكيل",
+          "الكربونيل",
+          "الألدهيد",
+          "الهيدروكسيل"
+        ]
+      },
+      "correct": 3,
+      "difficulty": "hard"
+    },
+    {
+      "en": {
+        "text": "71% of the Earth's surface is made up of",
+        "answers": [
+          "Continents",
+          "Deserts",
+          "Forests",
+          "Water"
+        ]
+      },
+      "ar": {
+        "text": "71% من سطح الأرض مكوّن من:",
+        "answers": [
+          "القارات",
+          "الصحاري",
+          "الغابات",
+          "الماء"
+        ]
+      },
+      "correct": 3,
+      "difficulty": "easy"
+    },
+    {
+      "en": {
+        "text": "What is the atomic number of the element Strontium?",
+        "answers": [
+          "38",
+          "73",
+          "11",
+          "47"
+        ]
+      },
+      "ar": {
+        "text": "ما العدد الذري للسترونشيوم؟",
+        "answers": [
+          "38",
+          "73",
+          "11",
+          "47"
+        ]
+      },
+      "correct": 0,
+      "difficulty": "medium"
+    },
+    {
+      "en": {
+        "text": "The \"Tibia\" is found in which part of the body?",
+        "answers": [
+          "Leg",
+          "Hand",
+          "Head",
+          "Arm"
+        ]
+      },
+      "ar": {
+        "text": "يقع عظم الظنبوب في أي جزء من الجسم؟",
+        "answers": [
+          "الساق",
+          "اليد",
+          "الرأس",
+          "الذراع"
+        ]
+      },
+      "correct": 0,
+      "difficulty": "medium"
+    },
+    {
+      "en": {
+        "text": "Which element has the chemical symbol 'Fe'?",
+        "answers": [
+          "Gold",
+          "Tin",
+          "Silver",
+          "Iron"
+        ]
+      },
+      "ar": {
+        "text": "أي عنصر رمزه الكيميائي Fe؟",
+        "answers": [
+          "الذهب",
+          "القصدير",
+          "الفضة",
+          "الحديد"
+        ]
+      },
+      "correct": 3,
+      "difficulty": "easy"
+    },
+    {
+      "en": {
+        "text": "The biggest distinction between a eukaryotic cell and a prokaryotic cell is:",
+        "answers": [
+          "The mode of reproduction",
+          "The presence or absence of a nucleus",
+          "The presence or absence of certain organelles",
+          "The overall size"
+        ]
+      },
+      "ar": {
+        "text": "أكبر فرق بين الخلية حقيقية النواة والخلية بدائية النواة هو:",
+        "answers": [
+          "طريقة التكاثر",
+          "وجود النواة أو غيابها",
+          "وجود بعض العضيات أو غيابها",
+          "الحجم الإجمالي"
+        ]
+      },
+      "correct": 1,
+      "difficulty": "easy"
+    },
+    {
+      "en": {
+        "text": "What is the scientific name of the knee cap?",
+        "answers": [
+          "Foramen Magnum",
+          "Patella",
+          "Scapula",
+          "Femur"
+        ]
+      },
+      "ar": {
+        "text": "ما الاسم العلمي لعظمة الرضفة (الركبة)؟",
+        "answers": [
+          "Foramen Magnum (الثقبة العظمى)",
+          "Patella (الرضفة)",
+          "Scapula (لوح الكتف)",
+          "Femur (عظم الفخذ)"
+        ]
+      },
+      "correct": 1,
+      "difficulty": "hard"
+    },
+    {
+      "en": {
+        "text": "Which of the following is a major muscle of the back?",
+        "answers": [
+          "Trapezoid",
+          "Triquetrum",
+          "Trapezium",
+          "Trapezius"
+        ]
+      },
+      "ar": {
+        "text": "أيٌّ مما يلي عضلة رئيسية في الظهر؟",
+        "answers": [
+          "العظم شبه المنحرف الصغير (Trapezoid)",
+          "العظم الهرمي (Triquetrum)",
+          "العظم شبه المنحرف الكبير (Trapezium)",
+          "العضلة شبه المنحرفة (Trapezius)"
+        ]
+      },
+      "correct": 3,
+      "difficulty": "hard"
+    },
+    {
+      "en": {
+        "text": "What is \"Stenoma\"?",
+        "answers": [
+          "A port city in the carribean",
+          "A type of seasoning",
+          "A combat stimulant from WW2",
+          "A genus of moths"
+        ]
+      },
+      "ar": {
+        "text": "ما هو «ستينوما» (Stenoma)؟",
+        "answers": [
+          "مدينة ميناء في البحر الكاريبي",
+          "نوع من التوابل",
+          "منشط قتالي من الحرب العالمية الثانية",
+          "جنس من فراشات العثّة"
+        ]
+      },
+      "correct": 3,
+      "difficulty": "hard"
+    },
+    {
+      "en": {
+        "text": "How many planets are there in the Solar System?",
+        "answers": [
+          "11",
+          "9",
+          "8",
+          "10"
+        ]
+      },
+      "ar": {
+        "text": "كم عدد كواكب المجموعة الشمسية؟",
+        "answers": [
+          "11",
+          "9",
+          "8",
+          "10"
+        ]
+      },
+      "correct": 2,
+      "difficulty": "easy"
+    },
+    {
+      "en": {
+        "text": "How many legs is it biologically impossible for a centipede to have?",
+        "answers": [
+          "74",
+          "50",
+          "100",
+          "26"
+        ]
+      },
+      "ar": {
+        "text": "كم عدد الأرجل التي يستحيل بيولوجياً أن تمتلكها المئوية؟",
+        "answers": [
+          "74",
+          "50",
+          "100",
+          "26"
+        ]
+      },
+      "correct": 2,
+      "difficulty": "hard"
+    },
+    {
+      "en": {
+        "text": "The medical condition osteoporosis affects which part of the body?",
+        "answers": [
+          "Skin",
+          "Heart",
+          "Brain",
+          "Bones"
+        ]
+      },
+      "ar": {
+        "text": "يصيب مرض هشاشة العظام أي جزء من الجسم؟",
+        "answers": [
+          "الجلد",
+          "القلب",
+          "الدماغ",
+          "العظام"
+        ]
+      },
+      "correct": 3,
+      "difficulty": "medium"
+    },
+    {
+      "en": {
+        "text": "What lies at the center of our galaxy?",
+        "answers": [
+          "A supernova",
+          "A black hole",
+          "A wormhole",
+          "A quasar"
+        ]
+      },
+      "ar": {
+        "text": "ما الذي يقع في مركز مجرتنا؟",
+        "answers": [
+          "مستعر أعظم",
+          "ثقب أسود",
+          "ثقب دودي",
+          "كوازار"
+        ]
+      },
+      "correct": 1,
+      "difficulty": "easy"
+    },
+    {
+      "en": {
+        "text": "Which of these choices is not one of the phases of mitosis?",
+        "answers": [
+          "Metaphase",
+          "Anaphase",
+          "Diplophase",
+          "Telophase"
+        ]
+      },
+      "ar": {
+        "text": "أيٌّ مما يلي ليس من مراحل الانقسام الفتيلي (الميتوزي)؟",
+        "answers": [
+          "الطور الاستوائي (Metaphase)",
+          "الطور الانفصالي (Anaphase)",
+          "الطور الثنائي (Diplophase)",
+          "الطور النهائي (Telophase)"
+        ]
+      },
+      "correct": 2,
+      "difficulty": "medium"
+    },
+    {
+      "en": {
+        "text": "Which psychological term refers to the stress of holding contrasting beliefs?",
+        "answers": [
+          "Blind Sight",
+          "Flip-Flop Syndrome",
+          "Cognitive Dissonance",
+          "Split-Brain"
+        ]
+      },
+      "ar": {
+        "text": "ما المصطلح النفسي الذي يشير إلى الضغط الناتج عن الاحتفاظ بمعتقدات متناقضة؟",
+        "answers": [
+          "البصر الأعمى",
+          "متلازمة التقلّب",
+          "التنافر المعرفي",
+          "الدماغ المنقسم"
+        ]
+      },
+      "correct": 2,
+      "difficulty": "medium"
+    },
+    {
+      "en": {
+        "text": "Autosomal-dominant Compelling Helio-Ophthalmic Outburst syndrome is the need to do what when seeing the Sun?",
+        "answers": [
+          "Yawn",
+          "Sneeze",
+          "Cough",
+          "Hiccup"
+        ]
+      },
+      "ar": {
+        "text": "متلازمة «التعطّس الحسّي الضوئي» (ACHOO) هي حاجة إلى فعل ماذا عند رؤية الشمس؟",
+        "answers": [
+          "التثاؤب",
+          "العطس",
+          "السعال",
+          "الفواق"
+        ]
+      },
+      "correct": 1,
+      "difficulty": "hard",
+      "translationNote": "تلاعب بالألفاظ على اختصار بالإنجليزية (ACHOO تشبه صوت العطس)؛ الترجمة تعرض المعنى دون المزحة"
+    },
+    {
+      "en": {
+        "text": "Myopia is the scientific term for which condition?",
+        "answers": [
+          "Double Vision",
+          "Farsightedness",
+          "Shortsightedness",
+          "Clouded Vision"
+        ]
+      },
+      "ar": {
+        "text": "قصر النظر (Myopia) هو الاسم العلمي لأي حالة؟",
+        "answers": [
+          "الرؤية المزدوجة",
+          "طول النظر",
+          "قصر النظر",
+          "تشوّش الرؤية"
+        ]
+      },
+      "correct": 2,
+      "difficulty": "medium"
+    },
+    {
+      "en": {
+        "text": "Which chemical element has the lowest boiling point?",
+        "answers": [
+          "Nitrogen",
+          "Neon",
+          "Helium",
+          "Hydrogen"
+        ]
+      },
+      "ar": {
+        "text": "أيُّ عنصر كيميائي له أدنى درجة غليان؟",
+        "answers": [
+          "النيتروجين",
+          "النيون",
+          "الهيليوم",
+          "الهيدروجين"
+        ]
+      },
+      "correct": 2,
+      "difficulty": "medium"
+    },
+    {
+      "en": {
+        "text": "What is the half-life of Uranium-235?",
+        "answers": [
+          "Uranium-235 is a stable isotope",
+          "703,800,000 years",
+          "1,260,900,000 years",
+          "4,300,400,000 years"
+        ]
+      },
+      "ar": {
+        "text": "ما عمر النصف لليورانيوم-235؟",
+        "answers": [
+          "اليورانيوم-235 نظير مستقر",
+          "703,800,000 سنة",
+          "1,260,900,000 سنة",
+          "4,300,400,000 سنة"
+        ]
+      },
+      "correct": 1,
+      "difficulty": "medium"
+    },
+    {
+      "en": {
+        "text": "What was the first organic compound to be synthesized from inorganic compounds?",
+        "answers": [
+          "Formaldehyde",
+          "Ethanol",
+          "Propane",
+          "Urea"
+        ]
+      },
+      "ar": {
+        "text": "ما أول مركب عضوي تم تصنيعه من مركبات غير عضوية؟",
+        "answers": [
+          "الفورمالدهيد",
+          "الإيثانول",
+          "البروبان",
+          "اليوريا"
+        ]
+      },
+      "correct": 3,
+      "difficulty": "hard"
+    },
+    {
+      "en": {
+        "text": "The word \"science\" stems from the word \"scire\" meaning what?",
+        "answers": [
+          "To know",
+          "To count",
+          "To measure",
+          "To live"
+        ]
+      },
+      "ar": {
+        "text": "كلمة «science» مشتقة من الكلمة اللاتينية «scire» التي تعني ماذا؟",
+        "answers": [
+          "أن تعرف",
+          "أن تعدّ",
+          "أن تقيس",
+          "أن تعيش"
+        ]
+      },
+      "correct": 0,
+      "difficulty": "hard"
+    },
+    {
+      "en": {
+        "text": "Which is the chemical name of H2O?",
+        "answers": [
+          "Dihydrogen Monoxide",
+          "Manganese dioxide",
+          "Ammonium chloride",
+          "Anhydrous Sodium Carbonate"
+        ]
+      },
+      "ar": {
+        "text": "ما الاسم الكيميائي للمركب H₂O؟",
+        "answers": [
+          "أحادي أكسيد ثنائي الهيدروجين",
+          "ثاني أكسيد المنغنيز",
+          "كلوريد الأمونيوم",
+          "كربونات الصوديوم اللامائية"
+        ]
+      },
+      "correct": 0,
+      "difficulty": "hard"
+    },
+    {
+      "en": {
+        "text": "If you planted the seeds of Quercus robur what would grow?",
+        "answers": [
+          "Trees",
+          "Flowers",
+          "Grains",
+          "Vegtables"
+        ]
+      },
+      "ar": {
+        "text": "لو زرعت بذور البلوط الإنجليزي (Quercus robur)، فماذا سينمو؟",
+        "answers": [
+          "أشجار",
+          "أزهار",
+          "حبوب",
+          "خضروات"
+        ]
+      },
+      "correct": 0,
+      "difficulty": "hard"
+    },
+    {
+      "en": {
+        "text": "Which element has the atomic number of 7?",
+        "answers": [
+          "Nitrogen",
+          "Neon",
+          "Oxygen",
+          "Hydrogen"
+        ]
+      },
+      "ar": {
+        "text": "أي عنصر عدده الذري 7؟",
+        "answers": [
+          "النيتروجين",
+          "النيون",
+          "الأكسجين",
+          "الهيدروجين"
+        ]
+      },
+      "correct": 0,
+      "difficulty": "medium"
+    },
+    {
+      "en": {
+        "text": "What is the chemical makeup of water?",
+        "answers": [
+          "H20",
+          "CO2",
+          "C12H6O2",
+          "H"
+        ]
+      },
+      "ar": {
+        "text": "ما التركيب الكيميائي للماء؟",
+        "answers": [
+          "H₂O",
+          "CO₂",
+          "C₁₂H₆O₂",
+          "H"
+        ]
+      },
+      "correct": 0,
+      "difficulty": "easy",
+      "translationNote": "في نص الإجابة الإنجليزي كُتبت H20 (صفر بدل O)؛ الترجمة تعرض الصيغة الصحيحة H₂O"
+    },
+    {
+      "en": {
+        "text": "Which major extinction event was caused by an asteroid collision and eliminated the majority of non-avian dinosaurs?",
+        "answers": [
+          "Ordovician–Silurian",
+          "Cretaceous-Paleogene",
+          "Triassic–Jurassic",
+          "Permian–Triassic"
+        ]
+      },
+      "ar": {
+        "text": "أي حدث انقراض جماعي تسبب فيه اصطدام كويكب وأدى إلى القضاء على معظم الديناصورات غير الطيور؟",
+        "answers": [
+          "الأوردوفيشي–السيلوري",
+          "الكريتاسي–الباليوجين",
+          "الترياسي–الجوراسي",
+          "البرمي–الترياسي"
+        ]
+      },
+      "correct": 1,
+      "difficulty": "hard"
+    },
+    {
+      "en": {
+        "text": "Which of the following plastic is commonly used for window frames, gutters and drain pipes?",
+        "answers": [
+          "Polystyrene (PS)",
+          "Polypropylene (PP)",
+          "Polyvinylchloride (PVC) ",
+          "Polyethylene (PE)"
+        ]
+      },
+      "ar": {
+        "text": "أيٌّ من هذه البلاستيكات يُستخدم عادة في إطارات النوافذ والمزاريب وأنابيب الصرف؟",
+        "answers": [
+          "بوليسترين (PS)",
+          "بولي بروبيلين (PP)",
+          "كلوريد البولي فينيل (PVC)",
+          "بولي إيثيلين (PE)"
+        ]
+      },
+      "correct": 2,
+      "difficulty": "hard"
+    },
+    {
+      "en": {
+        "text": "What is the standard SI unit for mass?",
+        "answers": [
+          "Gram",
+          "Pound",
+          "Kilogram",
+          "Tonne"
+        ]
+      },
+      "ar": {
+        "text": "ما الوحدة القياسية للكتلة في النظام الدولي؟",
+        "answers": [
+          "الغرام",
+          "الرطل",
+          "الكيلوغرام",
+          "الطن"
+        ]
+      },
+      "correct": 2,
+      "difficulty": "easy"
+    },
+    {
+      "en": {
+        "text": "Which is not a type of neuron?",
+        "answers": [
+          "Perceptual Neuron",
+          "Sensory Neuron",
+          "Motor Neuron",
+          "Interneuron"
+        ]
+      },
+      "ar": {
+        "text": "أيٌّ مما يلي ليس نوعاً من الخلايا العصبية؟",
+        "answers": [
+          "العصبون الإدراكي",
+          "العصبون الحسي",
+          "العصبون الحركي",
+          "العصبون البيني"
+        ]
+      },
+      "correct": 0,
+      "difficulty": "hard"
+    },
+    {
+      "en": {
+        "text": "What is the unit of electrical capacitance?",
+        "answers": [
+          "Farad",
+          "Watt",
+          "Gauss",
+          "Henry"
+        ]
+      },
+      "ar": {
+        "text": "ما وحدة السعة الكهربائية؟",
+        "answers": [
+          "الفاراد",
+          "الواط",
+          "الغاوس",
+          "الهنري"
+        ]
+      },
+      "correct": 0,
+      "difficulty": "medium"
+    },
+    {
+      "en": {
+        "text": "Botanically speaking, which of these fruits is NOT a berry?",
+        "answers": [
+          "Blueberry",
+          "Concord Grape",
+          "Strawberry",
+          "Banana"
+        ]
+      },
+      "ar": {
+        "text": "من الناحية النباتية، أيٌّ من هذه الفواكه ليس توتاً؟",
+        "answers": [
+          "التوت الأزرق",
+          "عنب كونكورد",
+          "الفراولة",
+          "الموز"
+        ]
+      },
+      "correct": 2,
+      "difficulty": "hard"
+    },
+    {
+      "en": {
+        "text": "What is the most potent toxin known?",
+        "answers": [
+          "Asbestos",
+          "Cyanide",
+          "Botulinum toxin",
+          "Ricin"
+        ]
+      },
+      "ar": {
+        "text": "ما أقوى سم معروف؟",
+        "answers": [
+          "الأسبستوس",
+          "السيانيد",
+          "سم البوتيولينوم",
+          "الريسين"
+        ]
+      },
+      "correct": 2,
+      "difficulty": "hard"
+    },
+    {
+      "en": {
+        "text": "What organelle aids in synthesis of DNA in cells?",
+        "answers": [
+          "Lysosomes",
+          "Ribosomes",
+          "Mitochondria",
+          "Nuclei"
+        ]
+      },
+      "ar": {
+        "text": "أي عضية خلوية تساعد في تخليق الحمض النووي (DNA) داخل الخلايا؟",
+        "answers": [
+          "الجسيمات الحالّة",
+          "الريبوسومات",
+          "الميتوكوندريا",
+          "النوى"
+        ]
+      },
+      "correct": 1,
+      "difficulty": "easy"
+    },
+    {
+      "en": {
+        "text": "What common name is given to the medial condition, tibial stress syndrome (MTSS)?",
+        "answers": [
+          "Shin Splints",
+          "Carpal Tunnel",
+          "Tennis Elbow",
+          "Housemaid's Knee"
+        ]
+      },
+      "ar": {
+        "text": "ما الاسم الشائع لمتلازمة الإجهاد الظنبوبي الإنسي (MTSS)؟",
+        "answers": [
+          "التهاب الظنبوب (Shin Splints)",
+          "متلازمة النفق الرسغي",
+          "كوع التنس",
+          "ركبة الخادمة (Housemaid's Knee)"
+        ]
+      },
+      "correct": 0,
+      "difficulty": "hard"
+    },
+    {
+      "en": {
+        "text": "In Psychology, which need appears highest in the \"Maslow's hierarchy of needs\" pyramid?",
+        "answers": [
+          "Physiological",
+          "Esteem",
+          "Love",
+          "Safety"
+        ]
+      },
+      "ar": {
+        "text": "في علم النفس، أي حاجة تقع في أعلى هرم ماسلو للحاجات؟",
+        "answers": [
+          "الحاجات الفسيولوجية",
+          "التقدير",
+          "الحب",
+          "الأمان"
+        ]
+      },
+      "correct": 1,
+      "difficulty": "medium",
+      "translationNote": "في النموذج المعروف، تقع «تحقيق الذات» في القمة وليس «التقدير»؛ الإجابة المعتمدة قد تكون خاطئة"
+    },
+    {
+      "en": {
+        "text": "What is the standard SI unit for luminous intensity?",
+        "answers": [
+          "Coulomb",
+          "Candela",
+          "Faraday",
+          "Lumen"
+        ]
+      },
+      "ar": {
+        "text": "ما الوحدة القياسية لشدة الإضاءة في النظام الدولي؟",
+        "answers": [
+          "الكولوم",
+          "الكانديلا",
+          "الفاراداي",
+          "اللومن"
+        ]
+      },
+      "correct": 1,
+      "difficulty": "hard"
+    },
+    {
+      "en": {
+        "text": "The Sun consists of mostly which two elements?",
+        "answers": [
+          "Hydrogen & Helium",
+          "Carbon & Helium",
+          "Hydrogen & Nitrogen",
+          "Carbon & Nitrogen"
+        ]
+      },
+      "ar": {
+        "text": "تتكون الشمس بشكل أساسي من أي عنصرين؟",
+        "answers": [
+          "الهيدروجين والهيليوم",
+          "الكربون والهيليوم",
+          "الهيدروجين والنيتروجين",
+          "الكربون والنيتروجين"
+        ]
+      },
+      "correct": 0,
+      "difficulty": "medium"
+    },
+    {
+      "en": {
+        "text": "What physics principle relates the net electric flux out of a closed surface to the charge enclosed by that surface?",
+        "answers": [
+          "Ampere's Law",
+          "Gauss's Law",
+          "Faraday's Law",
+          "Biot-Savart Law"
+        ]
+      },
+      "ar": {
+        "text": "أي مبدأ فيزيائي يربط صافي التدفق الكهربائي الخارج من سطح مغلق بالشحنة المحصورة داخله؟",
+        "answers": [
+          "قانون أمبير",
+          "قانون غاوس",
+          "قانون فاراداي",
+          "قانون بيو–سافار"
+        ]
+      },
+      "correct": 1,
+      "difficulty": "hard"
+    },
+    {
+      "en": {
+        "text": "Which of the following is not one of the groups on the periodic table?",
+        "answers": [
+          "Alkali Metals",
+          "Halogens",
+          "Noble Gases",
+          "Fluorines"
+        ]
+      },
+      "ar": {
+        "text": "أيٌّ مما يلي ليس من مجموعات الجدول الدوري؟",
+        "answers": [
+          "الفلزات القلوية",
+          "الهالوجينات",
+          "الغازات النبيلة",
+          "الفلورينات"
+        ]
+      },
+      "correct": 3,
+      "difficulty": "easy"
+    },
+    {
+      "en": {
+        "text": "Who developed the first successful polio vaccine in the 1950s?",
+        "answers": [
+          "John F. Enders",
+          "Jonas Salk",
+          "Frederick Robbins",
+          "Thomas Weller"
+        ]
+      },
+      "ar": {
+        "text": "من طوّر أول لقاح ناجح ضد شلل الأطفال في خمسينيات القرن العشرين؟",
+        "answers": [
+          "جون إف. إندرز",
+          "جوناس سولك",
+          "فريدريك روبينز",
+          "توماس ويلر"
+        ]
+      },
+      "correct": 1,
+      "difficulty": "medium"
+    },
+    {
+      "en": {
+        "text": "What is the hottest planet in the Solar System?",
+        "answers": [
+          "Mars",
+          "Venus",
+          "Jupiter",
+          "Mercury"
+        ]
+      },
+      "ar": {
+        "text": "ما أحر كواكب المجموعة الشمسية؟",
+        "answers": [
+          "المريخ",
+          "الزهرة",
+          "المشتري",
+          "عطارد"
+        ]
+      },
+      "correct": 1,
+      "difficulty": "easy"
+    },
+    {
+      "en": {
+        "text": "Stars consist mainly of hydrogen and which other gas?",
+        "answers": [
+          "Nitrogen",
+          "Argon",
+          "Helium",
+          "Oxygen"
+        ]
+      },
+      "ar": {
+        "text": "تتكون النجوم بشكل أساسي من الهيدروجين وأي غاز آخر؟",
+        "answers": [
+          "النيتروجين",
+          "الأرغون",
+          "الهيليوم",
+          "الأكسجين"
+        ]
+      },
+      "correct": 2,
+      "difficulty": "easy"
+    },
+    {
+      "en": {
+        "text": "Which Apollo mission was the first one to land on the Moon?",
+        "answers": [
+          "Apollo 9",
+          "Apollo 13",
+          "Apollo 11",
+          "Apollo 10"
+        ]
+      },
+      "ar": {
+        "text": "أيّ مهمة من مهمات أبولو كانت الأولى التي هبطت على القمر؟",
+        "answers": [
+          "أبولو 9",
+          "أبولو 13",
+          "أبولو 11",
+          "أبولو 10"
+        ]
+      },
+      "correct": 2,
+      "difficulty": "easy"
+    },
+    {
+      "en": {
+        "text": "What is the standard SI unit for distance?",
+        "answers": [
+          "Foot",
+          "Metre",
+          "Angstrom",
+          "Fathom"
+        ]
+      },
+      "ar": {
+        "text": "ما الوحدة القياسية للمسافة في النظام الدولي؟",
+        "answers": [
+          "القدم",
+          "المتر",
+          "أنغستروم",
+          "الفاثوم"
+        ]
+      },
+      "correct": 1,
+      "difficulty": "easy"
+    },
+    {
+      "en": {
+        "text": "What is the molecular formula of Ozone?",
+        "answers": [
+          "N2O",
+          "C6H2O6",
+          "SO4",
+          "O3"
+        ]
+      },
+      "ar": {
+        "text": "ما الصيغة الجزيئية للأوزون؟",
+        "answers": [
+          "N₂O",
+          "C₆H₂O₆",
+          "SO₄",
+          "O₃"
+        ]
+      },
+      "correct": 3,
+      "difficulty": "hard"
+    },
+    {
+      "en": {
+        "text": "Which planet did the \"Viking 1\" spacecraft send surface images of, starting in 1976?",
+        "answers": [
+          "Saturn",
+          "Venus",
+          "Mars",
+          "Jupiter"
+        ]
+      },
+      "ar": {
+        "text": "أي كوكب أرسلت عنه المركبة الفضائية «فايكنغ 1» صوراً للسطح بدءاً من عام 1976؟",
+        "answers": [
+          "زحل",
+          "الزهرة",
+          "المريخ",
+          "المشتري"
+        ]
+      },
+      "correct": 2,
+      "difficulty": "medium"
+    },
+    {
+      "en": {
+        "text": "Which of these is a type of stretch/deep tendon reflex?",
+        "answers": [
+          "Pupillary light reflex",
+          "Ankle jerk reflex",
+          "Scratch reflex",
+          "Gag reflex"
+        ]
+      },
+      "ar": {
+        "text": "أيٌّ مما يلي منعكس وتري عميق؟",
+        "answers": [
+          "منعكس الحدقة للضوء",
+          "منعكس الكاحل",
+          "منعكس الحك",
+          "منعكس التقيؤ"
+        ]
+      },
+      "correct": 1,
+      "difficulty": "medium"
+    },
+    {
+      "en": {
+        "text": "What is the atomic number of Uranium ",
+        "answers": [
+          "17",
+          "167",
+          "92",
+          "235"
+        ]
+      },
+      "ar": {
+        "text": "ما العدد الذري لليورانيوم؟",
+        "answers": [
+          "17",
+          "167",
+          "92",
+          "235"
+        ]
+      },
+      "correct": 2,
+      "difficulty": "medium"
+    },
+    {
+      "en": {
+        "text": "About how old is Earth?",
+        "answers": [
+          "2.5 Billion Years",
+          "3.5 Billion Years",
+          "5.5 Billion Years",
+          "4.5 Billion Years"
+        ]
+      },
+      "ar": {
+        "text": "كم يبلغ عمر الأرض تقريباً؟",
+        "answers": [
+          "2.5 مليار سنة",
+          "3.5 مليار سنة",
+          "5.5 مليار سنة",
+          "4.5 مليار سنة"
+        ]
+      },
+      "correct": 3,
+      "difficulty": "medium"
+    },
+    {
+      "en": {
+        "text": "After which Danish city is the 72th element on the periodic table named?",
+        "answers": [
+          "Herning",
+          "Skagen",
+          "Odense",
+          "Copenhagen"
+        ]
+      },
+      "ar": {
+        "text": "على اسم أي مدينة دنماركية سُمّي العنصر رقم 72 في الجدول الدوري؟",
+        "answers": [
+          "هيرنينغ",
+          "سكاغن",
+          "أودينسي",
+          "كوبنهاغن"
+        ]
+      },
+      "correct": 3,
+      "difficulty": "medium"
+    },
+    {
+      "en": {
+        "text": "How many bones are in the human body?",
+        "answers": [
+          "206",
+          "200",
+          "203",
+          "209"
+        ]
+      },
+      "ar": {
+        "text": "كم عدد العظام في جسم الإنسان؟",
+        "answers": [
+          "206",
+          "200",
+          "203",
+          "209"
+        ]
+      },
+      "correct": 0,
+      "difficulty": "easy"
+    },
+    {
+      "en": {
+        "text": "To the nearest minute, how long does it take for light to travel from the Sun to the Earth?",
+        "answers": [
+          "6 Minutes",
+          "12 Minutes",
+          "8 Minutes",
+          "2 Minutes"
+        ]
+      },
+      "ar": {
+        "text": "بأقرب دقيقة، كم يستغرق الضوء ليقطع المسافة من الشمس إلى الأرض؟",
+        "answers": [
+          "6 دقائق",
+          "12 دقيقة",
+          "8 دقائق",
+          "دقيقتان"
+        ]
+      },
+      "correct": 2,
+      "difficulty": "medium"
+    },
+    {
+      "en": {
+        "text": "A comet's gaseous envelope (which creates the tail) is called what?",
+        "answers": [
+          "The wake",
+          "The coma",
+          "The ablative",
+          "The backwash"
+        ]
+      },
+      "ar": {
+        "text": "ما اسم الغلاف الغازي للمذنب الذي يكوّن الذيل؟",
+        "answers": [
+          "الأثر",
+          "الهالة (Coma)",
+          "المادة الاستئصالية",
+          "الارتداد"
+        ]
+      },
+      "correct": 1,
+      "difficulty": "hard"
+    },
+    {
+      "en": {
+        "text": "Which of these Elements is a metalloid?",
+        "answers": [
+          "Tin",
+          "Antimony",
+          "Rubidium",
+          "Bromine"
+        ]
+      },
+      "ar": {
+        "text": "أيٌّ من هذه العناصر شبه فلز (Metalloid)؟",
+        "answers": [
+          "القصدير",
+          "الأنتيمون",
+          "الروبيديوم",
+          "البروم"
+        ]
+      },
+      "correct": 1,
+      "difficulty": "easy"
+    },
+    {
+      "en": {
+        "text": "Which desert is the only desert in the world where the \"Saguaro\" cactus grows indigenously?",
+        "answers": [
+          "The Gobi Desert",
+          "The Arabian Desert",
+          "The Sonoran Desert",
+          "The Yuma Desert"
+        ]
+      },
+      "ar": {
+        "text": "أي صحراء هي الوحيدة في العالم التي ينمو فيها نبات الصبار «السواروا» بشكل أصلي؟",
+        "answers": [
+          "صحراء غوبي",
+          "الصحراء العربية",
+          "صحراء سونورا",
+          "صحراء يوما"
+        ]
+      },
+      "correct": 2,
+      "difficulty": "medium"
+    },
+    {
+      "en": {
+        "text": "Along with Oxygen, which element is primarily responsible for the sky appearing blue?",
+        "answers": [
+          "Hydrogen",
+          "Nitrogen",
+          "Carbon",
+          "Helium"
+        ]
+      },
+      "ar": {
+        "text": "إلى جانب الأكسجين، أي عنصر مسؤول بشكل أساسي عن زرقة السماء؟",
+        "answers": [
+          "الهيدروجين",
+          "النيتروجين",
+          "الكربون",
+          "الهيليوم"
+        ]
+      },
+      "correct": 1,
+      "difficulty": "medium"
+    },
+    {
+      "en": {
+        "text": "Which moon is the only satellite in our solar system to possess a dense atmosphere?",
+        "answers": [
+          "Miranda",
+          "Europa",
+          "Titan",
+          "Callisto"
+        ]
+      },
+      "ar": {
+        "text": "أي قمر هو الوحيد في المجموعة الشمسية الذي يمتلك غلافاً جوياً كثيفاً؟",
+        "answers": [
+          "ميراندا",
+          "أوروبا",
+          "تيتان",
+          "كاليستو"
+        ]
+      },
+      "correct": 2,
+      "difficulty": "hard"
+    },
+    {
+      "en": {
+        "text": "How much radiation does a banana emit?",
+        "answers": [
+          "0.7 Microsievert",
+          "0.1 Microsievert",
+          "0.3 Microsievert",
+          "0.5 Microsievert"
+        ]
+      },
+      "ar": {
+        "text": "كم كمية الإشعاع التي يطلقها الموز؟",
+        "answers": [
+          "0.7 ميكروسيفرت",
+          "0.1 ميكروسيفرت",
+          "0.3 ميكروسيفرت",
+          "0.5 ميكروسيفرت"
+        ]
+      },
+      "correct": 1,
+      "difficulty": "hard"
+    },
+    {
+      "en": {
+        "text": "What does the letter 'S' stand for in 'NASA'?",
+        "answers": [
+          "Star",
+          "Space",
+          "Society",
+          "Science"
+        ]
+      },
+      "ar": {
+        "text": "ماذا يرمز حرف «S» في كلمة «NASA»؟",
+        "answers": [
+          "النجم",
+          "الفضاء",
+          "المجتمع",
+          "العلوم"
+        ]
+      },
+      "correct": 1,
+      "difficulty": "easy"
+    },
+    {
+      "en": {
+        "text": "A positron is an antiparticle of a what?",
+        "answers": [
+          "Electron",
+          "Neutron",
+          "Proton",
+          "Photon"
+        ]
+      },
+      "ar": {
+        "text": "البوزيترون هو الجسيم المضاد لأي جسيم؟",
+        "answers": [
+          "الإلكترون",
+          "النيوترون",
+          "البروتون",
+          "الفوتون"
+        ]
+      },
+      "correct": 0,
+      "difficulty": "medium"
+    },
+    {
+      "en": {
+        "text": "When the Falcon Heavy was launched on it's test flight, what was the only part of the operation that failed?",
+        "answers": [
+          "Center Core Landing",
+          "Side Booster Landing",
+          "Deployment of Starman",
+          "Ignition and Liftoff"
+        ]
+      },
+      "ar": {
+        "text": "عند الإطلاق التجريبي لصاروخ «فالكون هيفي»، ما الجزء الوحيد من العملية الذي فشل؟",
+        "answers": [
+          "هبوط النواة المركزية",
+          "هبوط المعزز الجانبي",
+          "نشر ستارمان",
+          "الإشعال والإقلاع"
+        ]
+      },
+      "correct": 0,
+      "difficulty": "medium"
+    },
+    {
+      "en": {
+        "text": "Which of the following blood vessels carries deoxygenated blood?",
+        "answers": [
+          "Pulmonary Vein",
+          "Aorta",
+          "Coronary Artery",
+          "Pulmonary Artery"
+        ]
+      },
+      "ar": {
+        "text": "أيٌّ من الأوعية الدموية التالية ينقل الدم غير المؤكسج؟",
+        "answers": [
+          "الوريد الرئوي",
+          "الأبهر",
+          "الشريان التاجي",
+          "الشريان الرئوي"
+        ]
+      },
+      "correct": 3,
+      "difficulty": "easy"
+    },
+    {
+      "en": {
+        "text": "What does the yellow diamond on the NFPA 704 fire diamond represent?",
+        "answers": [
+          "Flammability",
+          "Radioactivity",
+          "Health",
+          "Reactivity"
+        ]
+      },
+      "ar": {
+        "text": "ماذا تمثل المعينة الصفراء في رمز الحريق NFPA 704؟",
+        "answers": [
+          "القابلية للاشتعال",
+          "النشاط الإشعاعي",
+          "الصحة",
+          "التفاعلية"
+        ]
+      },
+      "correct": 3,
+      "difficulty": "medium"
+    },
+    {
+      "en": {
+        "text": "How many objects are equivalent to one mole?",
+        "answers": [
+          "6.002 x 10^23",
+          "6.002 x 10^22",
+          "6.022 x 10^22",
+          "6.022 x 10^23"
+        ]
+      },
+      "ar": {
+        "text": "كم عدد الجسيمات المكافئة لمول واحد؟",
+        "answers": [
+          "6.002 × 10^23",
+          "6.002 × 10^22",
+          "6.022 × 10^22",
+          "6.022 × 10^23"
+        ]
+      },
+      "correct": 3,
+      "difficulty": "hard"
+    },
+    {
+      "en": {
+        "text": " What is the chemical symbol for Helium?",
+        "answers": [
+          "H",
+          "He",
+          "Hg",
+          "Hs"
+        ]
+      },
+      "ar": {
+        "text": "ما الرمز الكيميائي للهيليوم؟",
+        "answers": [
+          "H",
+          "He",
+          "Hg",
+          "Hs"
+        ]
+      },
+      "correct": 1,
+      "difficulty": "easy"
+    },
+    {
+      "en": {
+        "text": "The Axiom of Preventive Medicine states that people with ___ risk for a disease should be screened and we should treat ___ of those people.",
+        "answers": [
+          "high, some",
+          "high, all",
+          "low, some",
+          "low, all"
+        ]
+      },
+      "ar": {
+        "text": "ينص مبدأ الوقاية الطبية على أن الأشخاص ذوي الخطورة ___ للإصابة بمرض ما يجب فحصهم، ويجب علاج ___ من هؤلاء الأشخاص.",
+        "answers": [
+          "مرتفعة، بعض",
+          "مرتفعة، الجميع",
+          "منخفضة، بعض",
+          "منخفضة، الجميع"
+        ]
+      },
+      "correct": 3,
+      "difficulty": "medium",
+      "translationNote": "الجملة مبنية على صياغة إنجليزية خاصة بالمصطلح؛ الترجمة قد لا تكون واضحة تماماً"
+    },
+    {
+      "en": {
+        "text": "What is the scientific name of the red fox?",
+        "answers": [
+          "Vulpes Vulpes",
+          "Vulpes Vulpie",
+          "Red Fox",
+          "Vulpes Redus"
+        ]
+      },
+      "ar": {
+        "text": "ما الاسم العلمي للثعلب الأحمر؟",
+        "answers": [
+          "Vulpes vulpes",
+          "Vulpes vulpie",
+          "Red Fox",
+          "Vulpes redus"
+        ]
+      },
+      "correct": 0,
+      "difficulty": "hard"
+    },
+    {
+      "en": {
+        "text": "Which of the following is the term for \"surgical complications resulting from surgical sponges left inside the patient's body?",
+        "answers": [
+          "Jentacular",
+          "Gossypiboma",
+          "Gongoozler",
+          "Meupareunia"
+        ]
+      },
+      "ar": {
+        "text": "ما المصطلح الطبي لمضاعفات جراحية ناتجة عن ترك إسفنجات جراحية داخل جسم المريض؟",
+        "answers": [
+          "Jentacular",
+          "الورم القطني (Gossypiboma)",
+          "Gongoozler",
+          "Meupareunia"
+        ]
+      },
+      "correct": 1,
+      "difficulty": "hard"
+    },
+    {
+      "en": {
+        "text": "How many teeth does the average adult mouth have (except for wisdom teeth)?",
+        "answers": [
+          "36",
+          "28",
+          "32",
+          "20"
+        ]
+      },
+      "ar": {
+        "text": "كم عدد أسنان البالغ المتوسط (باستثناء أضراس العقل)؟",
+        "answers": [
+          "36",
+          "28",
+          "32",
+          "20"
+        ]
+      },
+      "correct": 2,
+      "difficulty": "medium"
+    },
+    {
+      "en": {
+        "text": "What is the lowest layer of the Earth's atmosphere named?",
+        "answers": [
+          "Troposphere",
+          "Mesosphere",
+          "Stratosphere",
+          "Thermosphere"
+        ]
+      },
+      "ar": {
+        "text": "ما اسم أدنى طبقة في الغلاف الجوي للأرض؟",
+        "answers": [
+          "التروبوسفير",
+          "الميزوسفير",
+          "الستراتوسفير",
+          "الثيرموسفير"
+        ]
+      },
+      "correct": 0,
+      "difficulty": "medium"
+    },
+    {
+      "en": {
+        "text": "What is the hottest planet in the solar system",
+        "answers": [
+          "Jupiter",
+          "Mars",
+          "Mercury ",
+          "Venus"
+        ]
+      },
+      "ar": {
+        "text": "ما أحر كواكب المجموعة الشمسية؟",
+        "answers": [
+          "المشتري",
+          "المريخ",
+          "عطارد",
+          "الزهرة"
+        ]
+      },
+      "correct": 3,
+      "difficulty": "easy"
+    },
+    {
+      "en": {
+        "text": "How old is the universe?",
+        "answers": [
+          "16.2 Billion Years",
+          "13.8 Billion Years",
+          "7.9 Billion Years",
+          "4.5 Billion Years"
+        ]
+      },
+      "ar": {
+        "text": "كم عمر الكون؟",
+        "answers": [
+          "16.2 مليار سنة",
+          "13.8 مليار سنة",
+          "7.9 مليار سنة",
+          "4.5 مليار سنة"
+        ]
+      },
+      "correct": 1,
+      "difficulty": "medium"
+    },
+    {
+      "en": {
+        "text": "What mineral has the lowest number on the Mohs scale?",
+        "answers": [
+          "Quartz",
+          "Gypsum",
+          "Talc",
+          "Diamond"
+        ]
+      },
+      "ar": {
+        "text": "أي معدن يحمل أدنى رقم على مقياس موس للصلادة؟",
+        "answers": [
+          "الكوارتز",
+          "الجبس",
+          "التلك",
+          "الماس"
+        ]
+      },
+      "correct": 2,
+      "difficulty": "medium"
+    },
+    {
+      "en": {
+        "text": "The medial meniscus forms which part of what joint in the human body?",
+        "answers": [
+          "Knee",
+          "Elbow",
+          "Shoulder",
+          "Ankle"
+        ]
+      },
+      "ar": {
+        "text": "يشكّل الهلال الإنسي (Medial meniscus) جزءاً من أي مفصل في جسم الإنسان؟",
+        "answers": [
+          "الركبة",
+          "الكوع",
+          "الكتف",
+          "الكاحل"
+        ]
+      },
+      "correct": 0,
+      "difficulty": "medium"
+    },
+    {
+      "en": {
+        "text": "Which one of these is scientific term for \"Brain Freeze\"?",
+        "answers": [
+          "Amaranthus Retroflexus",
+          "Sphenopalatine Ganglioneuralgia",
+          "Amblyomma Americanum",
+          "Hyacinthoides Italica"
+        ]
+      },
+      "ar": {
+        "text": "ما المصطلح العلمي لـ«تجمّد الدماغ» (Brain freeze)؟",
+        "answers": [
+          "Amaranthus Retroflexus",
+          "Sphenopalatine Ganglioneuralgia",
+          "Amblyomma Americanum",
+          "Hyacinthoides Italica"
+        ]
+      },
+      "correct": 1,
+      "difficulty": "hard"
+    },
+    {
+      "en": {
+        "text": "What does DNA stand for?",
+        "answers": [
+          "Deoxyribogenetic Atoms",
+          "Deoxyribogenetic Acid",
+          "Deoxyribonucleic Acid",
+          "Detoxic Acid"
+        ]
+      },
+      "ar": {
+        "text": "ماذا تعني اختصار DNA؟",
+        "answers": [
+          "ذرات ديوكسي ريبوجينية",
+          "حمض ديوكسي ريبوجيني",
+          "حمض ديوكسي ريبونيوكليك",
+          "حمض ديتوكسيك"
+        ]
+      },
+      "correct": 2,
+      "difficulty": "easy"
+    },
+    {
+      "en": {
+        "text": "The asteroid belt is located between which two planets?",
+        "answers": [
+          "Earth and Mars",
+          "Jupiter and Saturn",
+          "Mars and Jupiter",
+          "Mercury and Venus"
+        ]
+      },
+      "ar": {
+        "text": "بين أي كوكبين يقع حزام الكويكبات؟",
+        "answers": [
+          "الأرض والمريخ",
+          "المشتري وزحل",
+          "المريخ والمشتري",
+          "عطارد والزهرة"
+        ]
+      },
+      "correct": 2,
+      "difficulty": "easy"
+    },
+    {
+      "en": {
+        "text": "Which of the following men does not have a chemical element named after him?",
+        "answers": [
+          "Sir Isaac Newton",
+          "Enrico Fermi",
+          "Albert Einstein",
+          "Niels Bohr"
+        ]
+      },
+      "ar": {
+        "text": "أيٌّ من هؤلاء الرجال لم يُطلق اسمه على عنصر كيميائي؟",
+        "answers": [
+          "السير إسحاق نيوتن",
+          "إنريكو فيرمي",
+          "ألبرت أينشتاين",
+          "نيلز بور"
+        ]
+      },
+      "correct": 0,
+      "difficulty": "medium"
+    },
+    {
+      "en": {
+        "text": "What causes the sound of a heartbeat?",
+        "answers": [
+          "Closure of the heart valves",
+          "Contraction of the heart chambers",
+          "Blood exiting the heart",
+          "Relaxation of the heart chambers"
+        ]
+      },
+      "ar": {
+        "text": "ما الذي يُحدث صوت نبضات القلب؟",
+        "answers": [
+          "إغلاق الصمامات القلبية",
+          "انقباض حجرات القلب",
+          "خروج الدم من القلب",
+          "استرخاء حجرات القلب"
+        ]
+      },
+      "correct": 0,
+      "difficulty": "hard"
+    },
+    {
+      "en": {
+        "text": "What is the name for the auditory illusion of a note that seems to be rising infinitely?",
+        "answers": [
+          "Glissandro Illusion",
+          "McGurck Effect",
+          "Fransen Effect",
+          "Shepard Tone"
+        ]
+      },
+      "ar": {
+        "text": "ما اسم الوهم السمعي لنغمة تبدو وكأنها ترتفع إلى ما لا نهاية؟",
+        "answers": [
+          "وهم غليساندرو",
+          "تأثير ماكغورك",
+          "تأثير فرانسن",
+          "نغمة شيبارد"
+        ]
+      },
+      "correct": 3,
+      "difficulty": "hard"
+    },
+    {
+      "en": {
+        "text": "What do you study if you are studying entomology?",
+        "answers": [
+          "Fish",
+          "Humans",
+          "the Brain",
+          "Insects"
+        ]
+      },
+      "ar": {
+        "text": "ماذا تدرس إذا كنت تدرس علم الحشرات؟",
+        "answers": [
+          "الأسماك",
+          "البشر",
+          "الدماغ",
+          "الحشرات"
+        ]
+      },
+      "correct": 3,
+      "difficulty": "medium"
+    },
+    {
+      "en": {
+        "text": "What cell organelle is known as \"the powerhouse of the cell?\"",
+        "answers": [
+          "Endoplasmic reticulum",
+          "Golgi apparatus",
+          "Mitochondria",
+          "Nucleus"
+        ]
+      },
+      "ar": {
+        "text": "ما العضية الخلوية المعروفة باسم «محطة توليد طاقة الخلية»؟",
+        "answers": [
+          "الشبكة الإندوبلازمية",
+          "جهاز غولجي",
+          "الميتوكوندريا",
+          "النواة"
+        ]
+      },
+      "correct": 2,
+      "difficulty": "medium"
+    },
+    {
+      "en": {
+        "text": "What is the thin, outermost layer of the Earth?",
+        "answers": [
+          "Mantle",
+          "Crust",
+          "Outer Core",
+          "Exosphere"
+        ]
+      },
+      "ar": {
+        "text": "ما الطبقة الرقيقة الخارجية للأرض؟",
+        "answers": [
+          "الوشاح",
+          "القشرة",
+          "النواة الخارجية",
+          "الإكسوسفير"
+        ]
+      },
+      "correct": 1,
+      "difficulty": "easy"
+    },
+    {
+      "en": {
+        "text": "What genetic disease is caused by having an extra Y chromosome (XYY)?",
+        "answers": [
+          "Turner's Syndrome",
+          "Down Syndrome",
+          "Klinefelter's Syndrome",
+          "Jacob's Syndrome"
+        ]
+      },
+      "ar": {
+        "text": "ما الاضطراب الوراثي الناتج عن وجود كروموسوم Y زائد (XYY)؟",
+        "answers": [
+          "متلازمة تيرنر",
+          "متلازمة داون",
+          "متلازمة كلاينفلتر",
+          "متلازمة جاكوب"
+        ]
+      },
+      "correct": 3,
+      "difficulty": "hard"
+    },
+    {
+      "en": {
+        "text": "The core of the Sun can reach which temperature?",
+        "answers": [
+          "27° Million F (15° Million C)",
+          "8° Billion F (°4.4 Billion C)",
+          "938,000° F (521093.3° C)",
+          "Absolute Zero (Both F and C)"
+        ]
+      },
+      "ar": {
+        "text": "ما درجة الحرارة التي يمكن أن يبلغها قلب الشمس؟",
+        "answers": [
+          "27 مليون درجة فهرنهايت (15 مليون درجة مئوية)",
+          "8 مليارات درجة فهرنهايت (4.4 مليار درجة مئوية)",
+          "938,000 درجة فهرنهايت (521,093.3 درجة مئوية)",
+          "الصفر المطلق (فهرنهايت ومئوية)"
+        ]
+      },
+      "correct": 0,
+      "difficulty": "hard",
+      "translationNote": "صياغة الخيارات الرقمية غير متسقة؛ يُفضّل مراجعتها"
+    },
+    {
+      "en": {
+        "text": "How many planets are in our Solar System?",
+        "answers": [
+          "Nine",
+          "Seven",
+          "Ten",
+          "Eight"
+        ]
+      },
+      "ar": {
+        "text": "كم عدد الكواكب في المجموعة الشمسية؟",
+        "answers": [
+          "تسعة",
+          "سبعة",
+          "عشرة",
+          "ثمانية"
+        ]
+      },
+      "correct": 3,
+      "difficulty": "easy"
+    },
+    {
+      "en": {
+        "text": "Which one of these scientists conducted the Gold Foil Experiment which concluded that atoms are mostly made of empty space?",
+        "answers": [
+          "Niels Henrik David Bohr",
+          "Archimedes",
+          "Joseph John Thomson",
+          "Ernest Rutherford"
+        ]
+      },
+      "ar": {
+        "text": "أيٌّ من هؤلاء العلماء أجرى تجربة الصفيحة الذهبية التي خلصت إلى أن الذرات مكوّنة في معظمها من فراغ؟",
+        "answers": [
+          "نيلز هنريك ديفيد بور",
+          "أرخميدس",
+          "جوزيف جون طومسون",
+          "إرنست رذرفورد"
+        ]
+      },
+      "correct": 3,
+      "difficulty": "medium"
+    },
+    {
+      "en": {
+        "text": "Which continent do sweet potatoes originally come from?",
+        "answers": [
+          "Asia",
+          "Africa",
+          "Europe",
+          "South America"
+        ]
+      },
+      "ar": {
+        "text": "من أي قارة تنحدر البطاطا الحلوة أصلاً؟",
+        "answers": [
+          "آسيا",
+          "أفريقيا",
+          "أوروبا",
+          "أمريكا الجنوبية"
+        ]
+      },
+      "correct": 3,
+      "difficulty": "medium"
+    },
+    {
+      "en": {
+        "text": "How many hearts does an octopus have?",
+        "answers": [
+          "Four",
+          "One",
+          "Two",
+          "Three"
+        ]
+      },
+      "ar": {
+        "text": "كم قلباً لدى الأخطبوط؟",
+        "answers": [
+          "أربعة",
+          "واحد",
+          "اثنان",
+          "ثلاثة"
+        ]
+      },
+      "correct": 3,
+      "difficulty": "medium"
+    },
+    {
+      "en": {
+        "text": "Which of the following are cells of the adaptive immune system?",
+        "answers": [
+          "Natural killer cells",
+          "Cytotoxic T cells",
+          "Dendritic cells",
+          "White blood cells"
+        ]
+      },
+      "ar": {
+        "text": "أيٌّ مما يلي من خلايا الجهاز المناعي المكتسب؟",
+        "answers": [
+          "الخلايا القاتلة الطبيعية",
+          "الخلايا التائية السامة",
+          "الخلايا المتغصنة",
+          "كريات الدم البيضاء"
+        ]
+      },
+      "correct": 1,
+      "difficulty": "hard"
+    },
+    {
+      "en": {
+        "text": "Tetsuya Fujita was a scientist that developed the scale for which natural disaster?",
+        "answers": [
+          "Hurricanes",
+          "Volcanoes",
+          "Earthquakes",
+          "Tornadoes"
+        ]
+      },
+      "ar": {
+        "text": "طوّر تيتسويا فوجيتا مقياساً لأي كارثة طبيعية؟",
+        "answers": [
+          "الأعاصير المدارية",
+          "البراكين",
+          "الزلازل",
+          "الأعاصير الحلزونية (التورنادو)"
+        ]
+      },
+      "correct": 3,
+      "difficulty": "medium"
+    },
+    {
+      "en": {
+        "text": "What is the Linnean name of the domestic apple tree?",
+        "answers": [
+          "Malus pumila",
+          "Malus americana",
+          "Pomus domestica",
+          "Appelus delectica"
+        ]
+      },
+      "ar": {
+        "text": "ما الاسم اللاتيني لشجرة التفاح المنزلية؟",
+        "answers": [
+          "Malus pumila",
+          "Malus americana",
+          "Pomus domestica",
+          "Appelus delectica"
+        ]
+      },
+      "correct": 0,
+      "difficulty": "medium"
+    },
+    {
+      "en": {
+        "text": "Folic acid is the synthetic form of which vitamin?",
+        "answers": [
+          "Vitamin C",
+          "Vitamin D",
+          "Vitamin B",
+          "Vitamin A"
+        ]
+      },
+      "ar": {
+        "text": "حمض الفوليك هو الشكل الاصطناعي لأي فيتامين؟",
+        "answers": [
+          "فيتامين ج",
+          "فيتامين د",
+          "فيتامين ب",
+          "فيتامين أ"
+        ]
+      },
+      "correct": 2,
+      "difficulty": "hard"
+    },
+    {
+      "en": {
+        "text": "How many moons does the Earth have?",
+        "answers": [
+          "3",
+          "2",
+          "0",
+          "1"
+        ]
+      },
+      "ar": {
+        "text": "كم عدد أقمار الأرض؟",
+        "answers": [
+          "3",
+          "2",
+          "0",
+          "1"
+        ]
+      },
+      "correct": 3,
+      "difficulty": "easy"
+    },
+    {
+      "en": {
+        "text": "What is the chemical symbol for lead?",
+        "answers": [
+          "Ld",
+          "Pb",
+          "Le",
+          "Pm"
+        ]
+      },
+      "ar": {
+        "text": "ما الرمز الكيميائي للرصاص؟",
+        "answers": [
+          "Ld",
+          "Pb",
+          "Le",
+          "Pm"
+        ]
+      },
+      "correct": 1,
+      "difficulty": "medium"
+    },
+    {
+      "en": {
+        "text": "Which part of the body does glaucoma affect?",
+        "answers": [
+          "Throat",
+          "Blood",
+          "Eyes",
+          "Stomach"
+        ]
+      },
+      "ar": {
+        "text": "أي جزء من الجسم يصيبه الزرق (الجلوكوما)؟",
+        "answers": [
+          "الحلق",
+          "الدم",
+          "العينان",
+          "المعدة"
+        ]
+      },
+      "correct": 2,
+      "difficulty": "medium"
+    },
+    {
+      "en": {
+        "text": "What is the standard atomic weight of a Plutonium nucleus?",
+        "answers": [
+          "244",
+          "128",
+          "94",
+          "481"
+        ]
+      },
+      "ar": {
+        "text": "ما الوزن الذري القياسي لنواة البلوتونيوم؟",
+        "answers": [
+          "244",
+          "128",
+          "94",
+          "481"
+        ]
+      },
+      "correct": 0,
+      "difficulty": "easy"
+    },
+    {
+      "en": {
+        "text": "In human biology, a circadium rhythm relates to a period of roughly how many hours?",
+        "answers": [
+          "16",
+          "24",
+          "8",
+          "32"
+        ]
+      },
+      "ar": {
+        "text": "في علم الأحياء البشري، يرتبط الإيقاع اليومي (Circadian rhythm) بفترة تقارب كم ساعة؟",
+        "answers": [
+          "16",
+          "24",
+          "8",
+          "32"
+        ]
+      },
+      "correct": 1,
+      "difficulty": "medium"
+    },
+    {
+      "en": {
+        "text": "What is the atomic mass of Carbon?",
+        "answers": [
+          "14",
+          "10",
+          "16",
+          "12"
+        ]
+      },
+      "ar": {
+        "text": "ما الكتلة الذرية للكربون؟",
+        "answers": [
+          "14",
+          "10",
+          "16",
+          "12"
+        ]
+      },
+      "correct": 3,
+      "difficulty": "easy"
+    },
+    {
+      "en": {
+        "text": "Burning which of these metals will produce a bright white flame?",
+        "answers": [
+          "Copper",
+          "Lead",
+          "Magnesium",
+          "Lithium"
+        ]
+      },
+      "ar": {
+        "text": "احتراق أي من هذه المعادن ينتج لهباً أبيض ساطعاً؟",
+        "answers": [
+          "النحاس",
+          "الرصاص",
+          "المغنيسيوم",
+          "الليثيوم"
+        ]
+      },
+      "correct": 2,
+      "difficulty": "hard"
+    },
+    {
+      "en": {
+        "text": "The 'Islets of Langerhans' is found in which human organ?",
+        "answers": [
+          "Kidney",
+          "Liver",
+          "Pancreas",
+          "Brain"
+        ]
+      },
+      "ar": {
+        "text": "تقع جزر لانغرهانس في أي عضو بشري؟",
+        "answers": [
+          "الكلية",
+          "الكبد",
+          "البنكرياس",
+          "الدماغ"
+        ]
+      },
+      "correct": 2,
+      "difficulty": "hard"
+    },
+    {
+      "en": {
+        "text": "Where in the human body is the Pineal Gland located?",
+        "answers": [
+          "Throat",
+          "Brain",
+          "Groin",
+          "Chest"
+        ]
+      },
+      "ar": {
+        "text": "أين يقع الغدة الصنوبرية في جسم الإنسان؟",
+        "answers": [
+          "الحلق",
+          "الدماغ",
+          "الأربية",
+          "الصدر"
+        ]
+      },
+      "correct": 1,
+      "difficulty": "hard"
+    },
+    {
+      "en": {
+        "text": "What part of the body produces insulin?",
+        "answers": [
+          "Stomach",
+          "Pancreas",
+          "Liver",
+          "Kidney"
+        ]
+      },
+      "ar": {
+        "text": "أي جزء من الجسم ينتج الأنسولين؟",
+        "answers": [
+          "المعدة",
+          "البنكرياس",
+          "الكبد",
+          "الكلية"
+        ]
+      },
+      "correct": 1,
+      "difficulty": "medium"
+    },
+    {
+      "en": {
+        "text": "What does the scientific name of the Cambrian-Period sea creature Anomalocaris mean?",
+        "answers": [
+          "Anomalous Clam",
+          "Deformed Fish",
+          "Strange Crab",
+          "Abnormal Shrimp"
+        ]
+      },
+      "ar": {
+        "text": "ماذا يعني الاسم العلمي للكائن البحري «Anomalocaris» من حقبة الكمبري؟",
+        "answers": [
+          "المحارة الشاذة",
+          "السمكة المشوهة",
+          "السلطعون الغريب",
+          "الجمبري الشاذ"
+        ]
+      },
+      "correct": 3,
+      "difficulty": "hard"
+    },
+    {
+      "en": {
+        "text": "How many degrees Fahrenheit is 100 degrees Celsius? ",
+        "answers": [
+          "212",
+          "326",
+          "100",
+          "451"
+        ]
+      },
+      "ar": {
+        "text": "كم درجة فهرنهايت تساوي 100 درجة مئوية؟",
+        "answers": [
+          "212",
+          "326",
+          "100",
+          "451"
+        ]
+      },
+      "correct": 0,
+      "difficulty": "medium"
+    },
+    {
+      "en": {
+        "text": "What does CPR, the emergency procedure to assist someone who has suffered cardiac arrest, stand for?",
+        "answers": [
+          "Cardiopulmonary resuscitation",
+          "Contraceptive prevalence rate",
+          "Chronic pain relief",
+          "Cancer pain release"
+        ]
+      },
+      "ar": {
+        "text": "ماذا تعني اختصار CPR، الإجراء الطارئ لمساعدة من أصيب بتوقف القلب؟",
+        "answers": [
+          "الإنعاش القلبي الرئوي",
+          "معدل انتشار وسائل منع الحمل",
+          "تخفيف الألم المزمن",
+          "تخفيف ألم السرطان"
+        ]
+      },
+      "correct": 0,
+      "difficulty": "medium"
+    },
+    {
+      "en": {
+        "text": "Which of these two plates are best know for forming earthquakes and tsunami's? ",
+        "answers": [
+          "Convergent Plate Boundaries/Oceanic Crust",
+          "Divergent Plate Boundaries/Convergent/Oceanic Crust",
+          "Transform Plate Boundaries/Divergent Plate Boundaries",
+          "Oceanic & Continental Crust/Transform Plate Boundaries"
+        ]
+      },
+      "ar": {
+        "text": "أي الصفيحتين التكتونيتين تشتهر بتكوين الزلازل وأمواج تسونامي؟",
+        "answers": [
+          "حدود الصفائح المتقاربة / القشرة المحيطية",
+          "حدود الصفائح المتباعدة / المتقاربة / القشرة المحيطية",
+          "حدود الصفائح الانزياحية / المتباعدة",
+          "القشرة المحيطية والقارية / حدود الصفائح الانزياحية"
+        ]
+      },
+      "correct": 0,
+      "difficulty": "medium",
+      "translationNote": "صياغة الخيارات مربكة في النص الأصلي؛ الترجمة تنقلها كما هي"
+    },
+    {
+      "en": {
+        "text": "What is the chemical formula for ammonia?",
+        "answers": [
+          "CH4",
+          "NO3",
+          "CO2",
+          "NH3"
+        ]
+      },
+      "ar": {
+        "text": "ما الصيغة الكيميائية للأمونيا؟",
+        "answers": [
+          "CH₄",
+          "NO₃",
+          "CO₂",
+          "NH₃"
+        ]
+      },
+      "correct": 3,
+      "difficulty": "medium"
+    },
+    {
+      "en": {
+        "text": "Au on the Periodic Table refers to which element?",
+        "answers": [
+          "Gold",
+          "Oxygen",
+          "Nickel",
+          "Silver"
+        ]
+      },
+      "ar": {
+        "text": "ما العنصر الذي يرمز إليه Au في الجدول الدوري؟",
+        "answers": [
+          "الذهب",
+          "الأكسجين",
+          "النيكل",
+          "الفضة"
+        ]
+      },
+      "correct": 0,
+      "difficulty": "medium"
+    },
+    {
+      "en": {
+        "text": "Which constellation contains the center of the Milky Way?",
+        "answers": [
+          "Ophiuchus",
+          "Sagittarius",
+          "Scorpius",
+          "Capricornus"
+        ]
+      },
+      "ar": {
+        "text": "أي كوكبة تحتوي على مركز مجرة درب التبانة؟",
+        "answers": [
+          "الحاوي",
+          "القوس",
+          "العقرب",
+          "الجدي"
+        ]
+      },
+      "correct": 1,
+      "difficulty": "hard"
+    },
+    {
+      "en": {
+        "text": "Which chemical element was originally known as Alabamine?",
+        "answers": [
+          "Antimony",
+          "Molybdenum",
+          "Selenium",
+          "Astatine"
+        ]
+      },
+      "ar": {
+        "text": "أي عنصر كيميائي كان يُعرف في الأصل باسم «ألاباميين»؟",
+        "answers": [
+          "الأنتيمون",
+          "الموليبدينوم",
+          "السيلينيوم",
+          "الأستاتين"
+        ]
+      },
+      "correct": 3,
+      "difficulty": "medium"
+    },
+    {
+      "en": {
+        "text": "What did Gregory Mendel use to test genetic crossovers?",
+        "answers": [
+          "Peas",
+          "Parrots",
+          "Flowers",
+          "Cats"
+        ]
+      },
+      "ar": {
+        "text": "ما الذي استخدمه غريغور مندل لاختبار التزاوج الوراثي؟",
+        "answers": [
+          "البازلاء",
+          "الببغاوات",
+          "الزهور",
+          "القطط"
+        ]
+      },
+      "correct": 0,
+      "difficulty": "easy"
+    },
+    {
+      "en": {
+        "text": "Which Landsat Satellite currently has had the longest operational life?",
+        "answers": [
+          "Landsat 5",
+          "Landsat 8",
+          "Landsat 7",
+          "Landsat 6"
+        ]
+      },
+      "ar": {
+        "text": "أي قمر من أقمار لاندسات حقق أطول عمر تشغيلي؟",
+        "answers": [
+          "لاندسات 5",
+          "لاندسات 8",
+          "لاندسات 7",
+          "لاندسات 6"
+        ]
+      },
+      "correct": 0,
+      "difficulty": "hard"
+    },
+    {
+      "en": {
+        "text": "What stage of development do the majority of eukaryotic cells remain in for most of their life?",
+        "answers": [
+          "Interphase",
+          "Stasis",
+          "Telophase",
+          "Prophase"
+        ]
+      },
+      "ar": {
+        "text": "في أي مرحلة تبقى معظم الخلايا حقيقية النواة لمعظم حياتها؟",
+        "answers": [
+          "الطور البيني",
+          "السكون",
+          "الطور النهائي",
+          "الطور التمهيدي"
+        ]
+      },
+      "correct": 0,
+      "difficulty": "medium"
+    },
+    {
+      "en": {
+        "text": "What part of the brain takes its name from the Greek for seahorse?",
+        "answers": [
+          "Amygdala",
+          "Hippocampus",
+          "Thalamus",
+          "Cerebellum"
+        ]
+      },
+      "ar": {
+        "text": "أي جزء من الدماغ اسمه مشتق من الكلمة اليونانية لحصان البحر؟",
+        "answers": [
+          "اللوزة",
+          "الحُصين",
+          "المهاد",
+          "المخيخ"
+        ]
+      },
+      "correct": 1,
+      "difficulty": "medium"
+    },
+    {
+      "en": {
+        "text": "What was the category of the 2005 hurricane, Hurricane Katrina, in the Saffir-Simpson hurricane wind scale?",
+        "answers": [
+          "Category 1",
+          "Category 5",
+          "Category 2",
+          "Category 4"
+        ]
+      },
+      "ar": {
+        "text": "ما فئة إعصار كاترينا لعام 2005 على مقياس سافير–سمبسون للأعاصير؟",
+        "answers": [
+          "الفئة 1",
+          "الفئة 5",
+          "الفئة 2",
+          "الفئة 4"
+        ]
+      },
+      "correct": 1,
+      "difficulty": "medium"
+    },
+    {
+      "en": {
+        "text": "How long is a light-year?",
+        "answers": [
+          "501.2 Million Miles",
+          "1 AU",
+          "105.40 Earth-years",
+          "9.461 Trillion Kilometres"
+        ]
+      },
+      "ar": {
+        "text": "كم يبلغ طول السنة الضوئية؟",
+        "answers": [
+          "501.2 مليون ميل",
+          "1 وحدة فلكية",
+          "105.40 سنة أرضية",
+          "9.461 تريليون كيلومتر"
+        ]
+      },
+      "correct": 3,
+      "difficulty": "hard"
+    },
+    {
+      "en": {
+        "text": "What is the elemental symbol for mercury?",
+        "answers": [
+          "Hg",
+          "Hy",
+          "Me",
+          "Mc"
+        ]
+      },
+      "ar": {
+        "text": "ما الرمز الكيميائي للزئبق؟",
+        "answers": [
+          "Hg",
+          "Hy",
+          "Me",
+          "Mc"
+        ]
+      },
+      "correct": 0,
+      "difficulty": "easy"
+    },
+    {
+      "en": {
+        "text": "What is the molecular formula of the active component of chili peppers(Capsaicin)?",
+        "answers": [
+          "C13H25NO4",
+          "C21H23NO3",
+          "C6H4Cl2",
+          "C18H27NO3"
+        ]
+      },
+      "ar": {
+        "text": "ما الصيغة الجزيئية للمكوّن النشط في الفلفل الحار (الكابسيسين)؟",
+        "answers": [
+          "C₁₃H₂₅NO₄",
+          "C₂₁H₂₃NO₃",
+          "C₆H₄Cl₂",
+          "C₁₈H₂₇NO₃"
+        ]
+      },
+      "correct": 3,
+      "difficulty": "medium"
+    },
+    {
+      "en": {
+        "text": "On the Beaufort Scale of wind force, what wind name is given to number 8?",
+        "answers": [
+          "Hurricane",
+          "Storm",
+          "Gale",
+          "Breeze"
+        ]
+      },
+      "ar": {
+        "text": "على مقياس بوفورت لقوة الرياح، ما اسم الرياح عند الدرجة 8؟",
+        "answers": [
+          "إعصار (Hurricane)",
+          "عاصفة (Storm)",
+          "ريح عاصفة (Gale)",
+          "نسيم (Breeze)"
+        ]
+      },
+      "correct": 2,
+      "difficulty": "hard"
+    },
+    {
+      "en": {
+        "text": "How many officially recognized dwarf planets in the solar system are named after Polynesian deities?",
+        "answers": [
+          "5",
+          "2",
+          "0",
+          "1"
+        ]
+      },
+      "ar": {
+        "text": "كم عدد الكواكب القزمة المعترف بها رسمياً والمسماة على اسم آلهة بولينيزية؟",
+        "answers": [
+          "5",
+          "2",
+          "0",
+          "1"
+        ]
+      },
+      "correct": 1,
+      "difficulty": "medium"
+    },
+    {
+      "en": {
+        "text": "Which element has the highest melting point?",
+        "answers": [
+          "Carbon",
+          "Tungsten",
+          "Osmium",
+          "Platinum"
+        ]
+      },
+      "ar": {
+        "text": "أي عنصر له أعلى درجة انصهار؟",
+        "answers": [
+          "الكربون",
+          "التنغستن",
+          "الأوزميوم",
+          "البلاتين"
+        ]
+      },
+      "correct": 0,
+      "difficulty": "easy",
+      "translationNote": "الإجابة المعتمدة (الكربون) محل خلاف؛ يُذكر عادةً التنغستن كأعلى العناصر في درجة الانصهار"
+    },
+    {
+      "en": {
+        "text": "Where did the dog breed \"Chihuahua\" originate?",
+        "answers": [
+          "Spain",
+          "France",
+          "Russia",
+          "Mexico"
+        ]
+      },
+      "ar": {
+        "text": "أين نشأت سلالة كلاب «الشيواوا»؟",
+        "answers": [
+          "إسبانيا",
+          "فرنسا",
+          "روسيا",
+          "المكسيك"
+        ]
+      },
+      "correct": 3,
+      "difficulty": "medium"
+    },
+    {
+      "en": {
+        "text": "What was the first living creature in space?",
+        "answers": [
+          "Fruit Flies ",
+          "Mouse",
+          "Dog",
+          "Monkey"
+        ]
+      },
+      "ar": {
+        "text": "ما أول كائن حي أُرسل إلى الفضاء؟",
+        "answers": [
+          "ذباب الفاكهة",
+          "الفأر",
+          "الكلب",
+          "القرد"
+        ]
+      },
+      "correct": 0,
+      "difficulty": "medium"
+    },
+    {
+      "en": {
+        "text": "This element, when overcome with extreme heat and pressure, creates diamonds.",
+        "answers": [
+          "Nitrogen",
+          "Carbon",
+          "Hydrogen",
+          "Oxygen"
+        ]
+      },
+      "ar": {
+        "text": "هذا العنصر، عندما يتعرض لحرارة شديدة وضغط هائل، يشكّل الماس.",
+        "answers": [
+          "النيتروجين",
+          "الكربون",
+          "الهيدروجين",
+          "الأكسجين"
+        ]
+      },
+      "correct": 1,
+      "difficulty": "easy"
+    },
+    {
+      "en": {
+        "text": "In aeronautics, flaps and slats are used to control what on an aircraft?",
+        "answers": [
+          "Weight ",
+          "Drag",
+          "Lift",
+          "Thrust"
+        ]
+      },
+      "ar": {
+        "text": "في الطيران، تُستخدم الشرائح والفتحات (Flaps & Slats) للتحكم في ماذا على الطائرة؟",
+        "answers": [
+          "الوزن",
+          "السحب",
+          "الرفع",
+          "الدفع"
+        ]
+      },
+      "correct": 2,
+      "difficulty": "medium"
+    },
+    {
+      "en": {
+        "text": "Which of these chemical compounds is NOT found in gastric acid?",
+        "answers": [
+          "Sulfuric acid",
+          "Potassium chloride",
+          "Hydrochloric acid",
+          "Sodium chloride"
+        ]
+      },
+      "ar": {
+        "text": "أيٌّ من هذه المركبات الكيميائية لا يوجد في حمض المعدة؟",
+        "answers": [
+          "حمض الكبريتيك",
+          "كلوريد البوتاسيوم",
+          "حمض الهيدروكلوريك",
+          "كلوريد الصوديوم"
+        ]
+      },
+      "correct": 0,
+      "difficulty": "hard"
+    },
+    {
+      "en": {
+        "text": "What name is given to all baby marsupials?",
+        "answers": [
+          "Calf",
+          "Joey",
+          "Pup",
+          "Cub"
+        ]
+      },
+      "ar": {
+        "text": "ما الاسم الذي يُطلق على جميع صغار الكيسيات؟",
+        "answers": [
+          "العجل",
+          "الجوي (Joey)",
+          "الجرو",
+          "الشبل"
+        ]
+      },
+      "correct": 1,
+      "difficulty": "easy"
+    },
+    {
+      "en": {
+        "text": "What is the standard SI unit for time?",
+        "answers": [
+          "Day",
+          "Hour",
+          "Minute",
+          "Second"
+        ]
+      },
+      "ar": {
+        "text": "ما الوحدة القياسية للزمن في النظام الدولي؟",
+        "answers": [
+          "اليوم",
+          "الساعة",
+          "الدقيقة",
+          "الثانية"
+        ]
+      },
+      "correct": 3,
+      "difficulty": "easy"
+    },
+    {
+      "en": {
+        "text": "Which gas forms about 78% of the Earth’s atmosphere?",
+        "answers": [
+          "Carbon Dioxide",
+          "Nitrogen",
+          "Argon",
+          "Oxygen"
+        ]
+      },
+      "ar": {
+        "text": "أي غاز يشكّل نحو 78% من غلاف الأرض الجوي؟",
+        "answers": [
+          "ثاني أكسيد الكربون",
+          "النيتروجين",
+          "الأرغون",
+          "الأكسجين"
+        ]
+      },
+      "correct": 1,
+      "difficulty": "easy"
+    },
+    {
+      "en": {
+        "text": "What is the medical term for low blood sugar?",
+        "answers": [
+          "Hypoglycemia",
+          "Hypothyroidism",
+          "Hypothermia",
+          "Hypoxia"
+        ]
+      },
+      "ar": {
+        "text": "ما المصطلح الطبي لانخفاض سكر الدم؟",
+        "answers": [
+          "نقص السكر في الدم (Hypoglycemia)",
+          "قصور الغدة الدرقية",
+          "انخفاض حرارة الجسم",
+          "نقص الأكسجة"
+        ]
+      },
+      "correct": 0,
+      "difficulty": "medium"
+    },
+    {
+      "en": {
+        "text": "In physics, conservation of energy and conservation of momentum are both consequences of which of the following?",
+        "answers": [
+          "Carnot's Theorem",
+          "Wick's Theorem",
+          "Bell's Theorem",
+          "Noether's Theorem"
+        ]
+      },
+      "ar": {
+        "text": "في الفيزياء، يُعد حفظ الطاقة وحفظ الزخم نتيجتين لأي مما يلي؟",
+        "answers": [
+          "مبرهنة كارنو",
+          "مبرهنة ويك",
+          "مبرهنة بيل",
+          "مبرهنة نويثر"
+        ]
+      },
+      "correct": 3,
+      "difficulty": "hard"
+    },
+    {
+      "en": {
+        "text": "What is the unit of electrical resistance?",
+        "answers": [
+          "Ohm",
+          "Tesla",
+          "Mho",
+          "Joule"
+        ]
+      },
+      "ar": {
+        "text": "ما وحدة المقاومة الكهربائية؟",
+        "answers": [
+          "الأوم",
+          "التسلا",
+          "الموه",
+          "الجول"
+        ]
+      },
+      "correct": 0,
+      "difficulty": "easy"
+    },
+    {
+      "en": {
+        "text": "Which horizon in a soil profile consists of bedrock?",
+        "answers": [
+          "B",
+          "R",
+          "D",
+          "O"
+        ]
+      },
+      "ar": {
+        "text": "أي أفق في مقطع التربة يتكوّن من الصخر الأم؟",
+        "answers": [
+          "B",
+          "R",
+          "D",
+          "O"
+        ]
+      },
+      "correct": 1,
+      "difficulty": "hard"
+    },
+    {
+      "en": {
+        "text": "What does LASER stand for?",
+        "answers": [
+          "Light amplifier by standby energy of radio",
+          "Life antimatter by standing entry of range",
+          "Light amplification by stimulated emission of radiation",
+          "Lite analysing by stereo ecorazer"
+        ]
+      },
+      "ar": {
+        "text": "ماذا تعني كلمة LASER؟",
+        "answers": [
+          "مُضخِّم الضوء بطاقة الانتظار الراديوي",
+          "حياة المادة المضادة بدخول مدى المتوقف",
+          "تضخيم الضوء بالانبعاث المحفَّز للإشعاع",
+          "تحليل الضوء بالراديو الجسمي"
+        ]
+      },
+      "correct": 2,
+      "difficulty": "easy"
+    },
+    {
+      "en": {
+        "text": "What is the scientific term for 'taste'?",
+        "answers": [
+          "Olfaction",
+          "Auditory Perception",
+          "Somatosensation",
+          "Gustatory Perception"
+        ]
+      },
+      "ar": {
+        "text": "ما المصطلح العلمي لحاسة «التذوق»؟",
+        "answers": [
+          "الشم",
+          "الإدراك السمعي",
+          "الإحساس الجسدي",
+          "الإدراك الذوقي"
+        ]
+      },
+      "correct": 3,
+      "difficulty": "medium"
+    },
+    {
+      "en": {
+        "text": "What is the scientific name for the extinct hominin known as \"Lucy\"?",
+        "answers": [
+          "Australopithecus Afarensis",
+          "Australopithecus Africanus",
+          "Australopithecus Architeuthis",
+          "Australopithecus Antaris"
+        ]
+      },
+      "ar": {
+        "text": "ما الاسم العلمي للإنسان الأولي المنقرض المعروف باسم «لوسي»؟",
+        "answers": [
+          "Australopithecus afarensis",
+          "Australopithecus africanus",
+          "Australopithecus architeuthis",
+          "Australopithecus antaris"
+        ]
+      },
+      "correct": 0,
+      "difficulty": "hard"
+    },
+    {
+      "en": {
+        "text": "Who made the discovery of X-rays?",
+        "answers": [
+          "James Watt",
+          "Albert Einstein",
+          "Wilhelm Conrad Röntgen",
+          "Thomas Alva Edison"
+        ]
+      },
+      "ar": {
+        "text": "من اكتشف الأشعة السينية؟",
+        "answers": [
+          "جيمس وات",
+          "ألبرت أينشتاين",
+          "فيلهلم كونراد رونتجن",
+          "توماس إديسون"
+        ]
+      },
+      "correct": 2,
+      "difficulty": "medium"
+    },
+    {
+      "en": {
+        "text": "Approximately how long is a year on Uranus?",
+        "answers": [
+          "62 Earth years",
+          "84 Earth years",
+          "47 Earth years",
+          "109 Earth years"
+        ]
+      },
+      "ar": {
+        "text": "كم تبلغ تقريباً مدة السنة على كوكب أورانوس؟",
+        "answers": [
+          "62 سنة أرضية",
+          "84 سنة أرضية",
+          "47 سنة أرضية",
+          "109 سنة أرضية"
+        ]
+      },
+      "correct": 1,
+      "difficulty": "medium"
+    },
+    {
+      "en": {
+        "text": "What is considered the rarest form of color blindness?",
+        "answers": [
+          "Purple",
+          "Green",
+          "Blue",
+          "Red"
+        ]
+      },
+      "ar": {
+        "text": "ما أندر أشكال عمى الألوان؟",
+        "answers": [
+          "البنفسجي",
+          "الأخضر",
+          "الأزرق",
+          "الأحمر"
+        ]
+      },
+      "correct": 2,
+      "difficulty": "hard"
+    },
+    {
+      "en": {
+        "text": "What is the powerhouse of the cell?",
+        "answers": [
+          "Nucleus",
+          "Redbull",
+          "Mitochondria",
+          "Ribosome"
+        ]
+      },
+      "ar": {
+        "text": "ما هي «محطة توليد الطاقة» في الخلية؟",
+        "answers": [
+          "النواة",
+          "ريد بُل (مشروب الطاقة)",
+          "الميتوكوندريا",
+          "الريبوسوم"
+        ]
+      },
+      "correct": 2,
+      "difficulty": "easy"
+    },
+    {
+      "en": {
+        "text": "Which Swiss psychologist is synonymous with the concepts of introvert and extrovert personalities?",
+        "answers": [
+          "Carl Jung",
+          "Hermann Rorschach",
+          "Alice Miller",
+          "Jean Piaget"
+        ]
+      },
+      "ar": {
+        "text": "أي عالم نفس سويسري يرتبط اسمه بمفهومي الانطوائي والانبساطي؟",
+        "answers": [
+          "كارل يونغ",
+          "هرمان رورشاخ",
+          "أليس ميلر",
+          "جان بياجيه"
+        ]
+      },
+      "correct": 0,
+      "difficulty": "medium"
+    },
+    {
+      "en": {
+        "text": "The moons, Miranda, Ariel, Umbriel, Titania and Oberon orbit which planet?",
+        "answers": [
+          "Uranus",
+          "Venus",
+          "Jupiter",
+          "Neptune"
+        ]
+      },
+      "ar": {
+        "text": "تدور الأقمار ميراندا وأرييل وأمبريال وتيتانيا وأوبيرون حول أي كوكب؟",
+        "answers": [
+          "أورانوس",
+          "الزهرة",
+          "المشتري",
+          "نبتون"
+        ]
+      },
+      "correct": 0,
+      "difficulty": "medium"
+    },
+    {
+      "en": {
+        "text": "What is the colour of unoxidized blood?",
+        "answers": [
+          "Purple",
+          "Red",
+          "Green",
+          "Blue"
+        ]
+      },
+      "ar": {
+        "text": "ما لون الدم غير المؤكسج؟",
+        "answers": [
+          "البنفسجي",
+          "الأحمر",
+          "الأخضر",
+          "الأزرق"
+        ]
+      },
+      "correct": 1,
+      "difficulty": "medium"
+    },
+    {
+      "en": {
+        "text": "What is the name of the Supermassive Black Hole in the centre of the Milky Way?",
+        "answers": [
+          "Alpha Centauri",
+          "Messier 87",
+          "Andromeda",
+          "Sagittarius A*"
+        ]
+      },
+      "ar": {
+        "text": "ما اسم الثقب الأسود الهائل في مركز درب التبانة؟",
+        "answers": [
+          "Alpha Centauri",
+          "Messier 87",
+          "Andromeda",
+          "Sagittarius A*"
+        ]
+      },
+      "correct": 3,
+      "difficulty": "medium"
+    },
+    {
+      "en": {
+        "text": "What is an alternative name for multiple personality disorder?",
+        "answers": [
+          "Schizophrenia",
+          "Dissociative identity disorder",
+          "Body integrity identity disorder",
+          "Identity crisis"
+        ]
+      },
+      "ar": {
+        "text": "ما البديل لاسم اضطراب تعدد الشخصيات؟",
+        "answers": [
+          "الفصام",
+          "اضطراب الهوية التفارقي",
+          "اضطراب هوية سلامة الجسم",
+          "أزمة الهوية"
+        ]
+      },
+      "correct": 1,
+      "difficulty": "medium"
+    },
+    {
+      "en": {
+        "text": "Human cells typically have how many copies of each gene?",
+        "answers": [
+          "3",
+          "2",
+          "1",
+          "4"
+        ]
+      },
+      "ar": {
+        "text": "كم نسخة من كل جين توجد عادة في الخلايا البشرية؟",
+        "answers": [
+          "3",
+          "2",
+          "1",
+          "4"
+        ]
+      },
+      "correct": 1,
+      "difficulty": "easy"
+    },
+    {
+      "en": {
+        "text": "Which of the following is considered classical conditioning?",
+        "answers": [
+          "Pavlov's dog experiments",
+          "Skinner box experiment",
+          "Harlow’s monkey experiments",
+          "Schrödinger's cat experiment"
+        ]
+      },
+      "ar": {
+        "text": "أيٌّ مما يلي يُعد من الاشتراط الكلاسيكي؟",
+        "answers": [
+          "تجارب كلب بافلوف",
+          "تجربة صندوق سكينر",
+          "تجارب القرود لهارلو",
+          "تجربة قطة شرودينغر"
+        ]
+      },
+      "correct": 0,
+      "difficulty": "hard"
+    },
+    {
+      "en": {
+        "text": "Which of these is a semiconductor amplifying device?",
+        "answers": [
+          "P-N junction",
+          "transistor",
+          "diode",
+          "tube"
+        ]
+      },
+      "ar": {
+        "text": "أيٌّ مما يلي جهاز شبه موصل لتضخيم الإشارة؟",
+        "answers": [
+          "وصلة P–N",
+          "الترانزستور",
+          "الصمام الثنائي",
+          "الصمام المفرغ"
+        ]
+      },
+      "correct": 1,
+      "difficulty": "hard"
+    },
+    {
+      "en": {
+        "text": "What is the speed of light in a vacuum?",
+        "answers": [
+          "751,665,014,151 m/s",
+          "308,215,043 m/s",
+          "299,792,458 m/s",
+          "50,461 m/s"
+        ]
+      },
+      "ar": {
+        "text": "ما سرعة الضوء في الفراغ؟",
+        "answers": [
+          "751,665,014,151 م/ث",
+          "308,215,043 م/ث",
+          "299,792,458 م/ث",
+          "50,461 م/ث"
+        ]
+      },
+      "correct": 2,
+      "difficulty": "easy"
+    },
+    {
+      "en": {
+        "text": "Which scientific unit is named after an Italian nobleman?",
+        "answers": [
+          "Ohm",
+          "Pascal",
+          "Hertz",
+          "Volt"
+        ]
+      },
+      "ar": {
+        "text": "أي وحدة علمية سُمّيت على اسم نبيل إيطالي؟",
+        "answers": [
+          "الأوم",
+          "الباسكال",
+          "الهيرتز",
+          "الفولت"
+        ]
+      },
+      "correct": 3,
+      "difficulty": "hard"
+    },
+    {
+      "en": {
+        "text": "Naturally occuring uranium primarily consists of which isotope?",
+        "answers": [
+          "239",
+          "233",
+          "238",
+          "235"
+        ]
+      },
+      "ar": {
+        "text": "يتكون اليورانيوم الطبيعي أساساً من أي نظير؟",
+        "answers": [
+          "239",
+          "233",
+          "238",
+          "235"
+        ]
+      },
+      "correct": 2,
+      "difficulty": "easy"
+    },
+    {
+      "en": {
+        "text": "Approximately what percentage of Earth's atmosphere is Oxygen?",
+        "answers": [
+          "54%",
+          "78%",
+          "7%",
+          "21%"
+        ]
+      },
+      "ar": {
+        "text": "نحو كم في المئة من غلاف الأرض الجوي أكسجين؟",
+        "answers": [
+          "54%",
+          "78%",
+          "7%",
+          "21%"
+        ]
+      },
+      "correct": 3,
+      "difficulty": "medium"
+    },
+    {
+      "en": {
+        "text": "In quantum physics, which of these theorised sub-atomic particles has yet to be observed?",
+        "answers": [
+          "Z boson",
+          "Tau neutrino",
+          "Graviton",
+          "Gluon"
+        ]
+      },
+      "ar": {
+        "text": "في فيزياء الكم، أي جسيم دون ذري نظري لم يُرصد بعد؟",
+        "answers": [
+          "بوزون Z",
+          "نيوترينو التاو",
+          "الغرافيتون",
+          "الغلوون"
+        ]
+      },
+      "correct": 2,
+      "difficulty": "hard"
+    },
+    {
+      "en": {
+        "text": "Which planet in the Solar System is the closest to the Sun?",
+        "answers": [
+          "Venus",
+          "Earth",
+          "Mars",
+          "Mercury"
+        ]
+      },
+      "ar": {
+        "text": "أي كوكب في المجموعة الشمسية هو الأقرب إلى الشمس؟",
+        "answers": [
+          "الزهرة",
+          "الأرض",
+          "المريخ",
+          "عطارد"
+        ]
+      },
+      "correct": 3,
+      "difficulty": "medium"
+    },
+    {
+      "en": {
+        "text": "The medical term for the belly button is which of the following?",
+        "answers": [
+          "Paxillus",
+          "Umbilicus",
+          "Nares",
+          "Nevus"
+        ]
+      },
+      "ar": {
+        "text": "ما المصطلح الطبي لزِرّ البطن؟",
+        "answers": [
+          "باكسيلوس (Paxillus)",
+          "السُّرّة (Umbilicus)",
+          "فتحتا الأنف (Nares)",
+          "الوحمة (Nevus)"
+        ]
+      },
+      "correct": 1,
+      "difficulty": "easy"
+    },
+    {
+      "en": {
+        "text": "What is the official name of the star located closest to the North Celestial Pole?",
+        "answers": [
+          "Eridanus",
+          "Iota Cephei",
+          "Polaris",
+          "Gamma Cephei"
+        ]
+      },
+      "ar": {
+        "text": "ما الاسم الرسمي للنجم الأقرب إلى القطب السماوي الشمالي؟",
+        "answers": [
+          "إريدانوس (Eridanus)",
+          "آيوتا سيفي (Iota Cephei)",
+          "القطبي (Polaris)",
+          "غاما سيفي (Gamma Cephei)"
+        ]
+      },
+      "correct": 2,
+      "difficulty": "easy"
+    },
+    {
+      "en": {
+        "text": "What causes Lyme disease?",
+        "answers": [
+          "An amoeba",
+          "A virus",
+          "A bacteria",
+          "A parasitic worm"
+        ]
+      },
+      "ar": {
+        "text": "ما الذي يسبب مرض لايم؟",
+        "answers": [
+          "أميبا",
+          "فيروس",
+          "بكتيريا",
+          "ديدان طفيلية"
+        ]
+      },
+      "correct": 2,
+      "difficulty": "medium"
+    },
+    {
+      "en": {
+        "text": "The Western Lowland Gorilla is scientifically know as?",
+        "answers": [
+          "Gorilla Gorilla Diehli",
+          "Gorilla Beringei Graueri",
+          "Gorilla Gorilla Gorilla",
+          "Gorilla Beringei Beringei"
+        ]
+      },
+      "ar": {
+        "text": "يُعرف الغوريلا السهلي الغربي علمياً باسم؟",
+        "answers": [
+          "Gorilla gorilla diehli",
+          "Gorilla beringei graueri",
+          "Gorilla gorilla gorilla",
+          "Gorilla beringei beringei"
+        ]
+      },
+      "correct": 2,
+      "difficulty": "hard"
+    },
+    {
+      "en": {
+        "text": "What does the term \"isolation\" refer to in microbiology?",
+        "answers": [
+          "The separation of a strain from a natural, mixed population of living microbes",
+          "Testing effects of certain microorganisms in an isolated enviroments, such as caves",
+          "The nitrogen level in soil",
+          "A lack of nutrition in microenviroments"
+        ]
+      },
+      "ar": {
+        "text": "ماذا يعني مصطلح «العزل» في علم الأحياء الدقيقة؟",
+        "answers": [
+          "فصل سلالة من مجموعة ميكروبية مختلطة في الطبيعة",
+          "اختبار تأثيرات كائنات دقيقة معينة في بيئات معزولة كالكهوف",
+          "مستوى النيتروجين في التربة",
+          "نقص التغذية في البيئات الدقيقة"
+        ]
+      },
+      "correct": 0,
+      "difficulty": "hard"
+    },
+    {
+      "en": {
+        "text": "Which of the following liquids is least viscous? Assume temperature is 25°C.",
+        "answers": [
+          "Mercury",
+          "Acetone",
+          "Water",
+          "Benzene"
+        ]
+      },
+      "ar": {
+        "text": "أي السوائل التالية أقل لزوجة عند 25 درجة مئوية؟",
+        "answers": [
+          "الزئبق",
+          "الأسيتون",
+          "الماء",
+          "البنزين"
+        ]
+      },
+      "correct": 1,
+      "difficulty": "hard"
+    },
+    {
+      "en": {
+        "text": "Rhinoplasty is a surgical procedure on what part of the human body?",
+        "answers": [
+          "Ears",
+          "Neck",
+          "Chin",
+          "Nose"
+        ]
+      },
+      "ar": {
+        "text": "تجميل الأنف (Rhinoplasty) جراحة تتعلق بأي جزء من جسم الإنسان؟",
+        "answers": [
+          "الأذنان",
+          "الرقبة",
+          "الذقن",
+          "الأنف"
+        ]
+      },
+      "correct": 3,
+      "difficulty": "easy"
+    },
+    {
+      "en": {
+        "text": "In the Scoville scale, what is the hottest chemical?",
+        "answers": [
+          "Tinyatoxin",
+          "Dihydrocapsaicin",
+          "Capsaicin",
+          "Resiniferatoxin"
+        ]
+      },
+      "ar": {
+        "text": "على مقياس سكوفيل، ما المادة الكيميائية الأشد حرارة؟",
+        "answers": [
+          "تينياتوكسين",
+          "ديهيدروكابسيسين",
+          "الكابسيسين",
+          "ريزينيفيراتوكسين"
+        ]
+      },
+      "correct": 3,
+      "difficulty": "hard"
+    },
+    {
+      "en": {
+        "text": "Dry ice is the solid form of what substance?",
+        "answers": [
+          "Carbon dioxide",
+          "Oxygen",
+          "Nitrogen",
+          "Ammonia"
+        ]
+      },
+      "ar": {
+        "text": "الثلج الجاف هو الشكل الصلب لأي مادة؟",
+        "answers": [
+          "ثاني أكسيد الكربون",
+          "الأكسجين",
+          "النيتروجين",
+          "الأمونيا"
+        ]
+      },
+      "correct": 0,
+      "difficulty": "easy"
+    },
+    {
+      "en": {
+        "text": "The human heart has how many chambers?",
+        "answers": [
+          "4",
+          "6",
+          "2",
+          "3"
+        ]
+      },
+      "ar": {
+        "text": "كم عدد حجرات القلب البشري؟",
+        "answers": [
+          "4",
+          "6",
+          "2",
+          "3"
+        ]
+      },
+      "correct": 0,
+      "difficulty": "easy"
+    },
+    {
+      "en": {
+        "text": "Who is the chemical element Curium named after?",
+        "answers": [
+          "Curious George",
+          "Marie & Pierre Curie",
+          "The Curiosity Rover",
+          "Stephen Curry"
+        ]
+      },
+      "ar": {
+        "text": "على اسم من سُمّي عنصر الكوريوم؟",
+        "answers": [
+          "القرد الفضولي جورج",
+          "ماري وبيير كوري",
+          "مركبة الكيوريوسيتي",
+          "ستيفن كاري"
+        ]
+      },
+      "correct": 1,
+      "difficulty": "easy"
+    },
+    {
+      "en": {
+        "text": "What are human nails made of?",
+        "answers": [
+          "Calcium",
+          "Keratin",
+          "Bone",
+          "Chitin"
+        ]
+      },
+      "ar": {
+        "text": "مِمَّ تتكون أظافر الإنسان؟",
+        "answers": [
+          "الكالسيوم",
+          "الكيراتين",
+          "العظام",
+          "الكيتين"
+        ]
+      },
+      "correct": 1,
+      "difficulty": "medium"
+    },
+    {
+      "en": {
+        "text": "In Chemistry, how many isomers does Butanol (C4H9OH) have?",
+        "answers": [
+          "3",
+          "6",
+          "5",
+          "4"
+        ]
+      },
+      "ar": {
+        "text": "في الكيمياء، كم عدد الأيزومرات لمادة البيوتانول (C₄H₉OH)؟",
+        "answers": [
+          "3",
+          "6",
+          "5",
+          "4"
+        ]
+      },
+      "correct": 3,
+      "difficulty": "medium"
+    },
+    {
+      "en": {
+        "text": "What is the \"powerhouse\" of the Eukaryotic animal cell?",
+        "answers": [
+          "Nucleus",
+          "Chloroplast",
+          "Endoplasmic Reticulum",
+          "Mitochondria"
+        ]
+      },
+      "ar": {
+        "text": "ما «محطة توليد الطاقة» في خلية حيوانية حقيقية النواة؟",
+        "answers": [
+          "النواة",
+          "البلاستيدة الخضراء",
+          "الشبكة الإندوبلازمية",
+          "الميتوكوندريا"
+        ]
+      },
+      "correct": 3,
+      "difficulty": "easy"
+    },
+    {
+      "en": {
+        "text": "How many types of quarks are there in the standard model of physics?",
+        "answers": [
+          "2",
+          "6",
+          "4",
+          "3"
+        ]
+      },
+      "ar": {
+        "text": "كم عدد أنواع الكواركات في النموذج المعياري للفيزياء؟",
+        "answers": [
+          "2",
+          "6",
+          "4",
+          "3"
+        ]
+      },
+      "correct": 1,
+      "difficulty": "hard"
+    },
+    {
+      "en": {
+        "text": "All of the following human genetic haplogroup names are shared between Y-chromosome and mitochondrial DNA haplogroups EXCEPT:",
+        "answers": [
+          "Haplogroup T",
+          "Haplogroup U",
+          "Haplogroup L",
+          "Haplogroup J"
+        ]
+      },
+      "ar": {
+        "text": "جميع أسماء المجموعات الوراثية البشرية التالية مشتركة بين الكروموسوم Y والحمض النووي للميتوكوندريا، باستثناء:",
+        "answers": [
+          "المجموعة الوراثية T",
+          "المجموعة الوراثية U",
+          "المجموعة الوراثية L",
+          "المجموعة الوراثية J"
+        ]
+      },
+      "correct": 1,
+      "difficulty": "hard"
+    },
+    {
+      "en": {
+        "text": "Gannymede is the largest moon of which planet?",
+        "answers": [
+          "Jupiter",
+          "Neptune",
+          "Mars",
+          "Uranus"
+        ]
+      },
+      "ar": {
+        "text": "غانيميد هو أكبر أقمار أي كوكب؟",
+        "answers": [
+          "المشتري",
+          "نبتون",
+          "المريخ",
+          "أورانوس"
+        ]
+      },
+      "correct": 0,
+      "difficulty": "medium"
+    },
+    {
+      "en": {
+        "text": "What nucleotide pairs with guanine?",
+        "answers": [
+          "Cytosine",
+          "Adenine",
+          "Uracil",
+          "Thymine"
+        ]
+      },
+      "ar": {
+        "text": "أي نيوكليوتيد يزاوج الجوانين؟",
+        "answers": [
+          "السيتوزين",
+          "الأدينين",
+          "اليوراسيل",
+          "الثايمين"
+        ]
+      },
+      "correct": 0,
+      "difficulty": "hard"
+    },
+    {
+      "en": {
+        "text": "The element involved in making human blood red is which of the following?",
+        "answers": [
+          "Iridium",
+          "Iron",
+          "Copper",
+          "Cobalt"
+        ]
+      },
+      "ar": {
+        "text": "العنصر المسؤول عن احمرار الدم البشري هو أي مما يلي؟",
+        "answers": [
+          "الإيريديوم",
+          "الحديد",
+          "النحاس",
+          "الكوبالت"
+        ]
+      },
+      "correct": 1,
+      "difficulty": "easy"
+    },
+    {
+      "en": {
+        "text": "What is radiation measured in?",
+        "answers": [
+          "Kelvin",
+          "Decibel",
+          "Gray ",
+          "Watt"
+        ]
+      },
+      "ar": {
+        "text": "بماذا تُقاس الإشعاعات؟",
+        "answers": [
+          "الكلفن",
+          "الديسيبل",
+          "الغراي",
+          "الواط"
+        ]
+      },
+      "correct": 2,
+      "difficulty": "medium"
+    },
+    {
+      "en": {
+        "text": "Which of the following spacecraft never touched the moon?",
+        "answers": [
+          "SMART-1",
+          "Mariner 4",
+          "Apollo 11",
+          "Luna 2"
+        ]
+      },
+      "ar": {
+        "text": "أي مركبة فضائية لم تلمس القمر أبداً؟",
+        "answers": [
+          "سمارت-1",
+          "مارينر 4",
+          "أبولو 11",
+          "لونا 2"
+        ]
+      },
+      "correct": 1,
+      "difficulty": "medium"
+    },
+    {
+      "en": {
+        "text": "How many planets make up our Solar System?",
+        "answers": [
+          "9",
+          "8",
+          "6",
+          "7"
+        ]
+      },
+      "ar": {
+        "text": "كم عدد الكواكب التي تكوّن المجموعة الشمسية؟",
+        "answers": [
+          "9",
+          "8",
+          "6",
+          "7"
+        ]
+      },
+      "correct": 1,
+      "difficulty": "easy"
+    },
+    {
+      "en": {
+        "text": "Which of these elements on the Periodic Table is a Noble Gas?",
+        "answers": [
+          "Colbalt",
+          "Neon",
+          "Iodine",
+          "Potassium"
+        ]
+      },
+      "ar": {
+        "text": "أي عنصر في الجدول الدوري غاز نبيل؟",
+        "answers": [
+          "الكوبالت",
+          "النيون",
+          "اليود",
+          "البوتاسيوم"
+        ]
+      },
+      "correct": 1,
+      "difficulty": "medium"
+    },
+    {
+      "en": {
+        "text": "What was the name of the first artificial Earth satellite, launched by the Soviet Union in 1957?",
+        "answers": [
+          "Soyuz 7K-OK",
+          "Sputnik 1",
+          "Voskhod 3KV",
+          "Zenit-2"
+        ]
+      },
+      "ar": {
+        "text": "ما اسم أول قمر صناعي للأرض أطلقه الاتحاد السوفيتي عام 1957؟",
+        "answers": [
+          "سويوز 7K-OK",
+          "سبوتنيك 1",
+          "فوسخود 3KV",
+          "زينيت-2"
+        ]
+      },
+      "correct": 1,
+      "difficulty": "easy"
+    },
+    {
+      "en": {
+        "text": "What is the primary addictive substance found in tobacco?",
+        "answers": [
+          "Cathinone",
+          "Glaucine",
+          "Ephedrine",
+          "Nicotine"
+        ]
+      },
+      "ar": {
+        "text": "ما المادة المسببة للإدمان الأساسية في التبغ؟",
+        "answers": [
+          "الكاثينون",
+          "الغلوكين",
+          "الإفيدرين",
+          "النيكوتين"
+        ]
+      },
+      "correct": 3,
+      "difficulty": "easy"
+    },
+    {
+      "en": {
+        "text": "Which of the following is the male pollen-producing reproductive part of a flower?",
+        "answers": [
+          "Sepal",
+          "Pistil",
+          "Stamen",
+          "Petal"
+        ]
+      },
+      "ar": {
+        "text": "أي الأجزاء التالية في الزهرة هو العضو الذكري المنتج لحبوب اللقاح؟",
+        "answers": [
+          "السبلات",
+          "المدقة",
+          "الأسدية",
+          "البتلات"
+        ]
+      },
+      "correct": 2,
+      "difficulty": "medium"
+    },
+    {
+      "en": {
+        "text": "What is the same in Celsius and Fahrenheit?",
+        "answers": [
+          "-39",
+          "32",
+          "-40",
+          "-42"
+        ]
+      },
+      "ar": {
+        "text": "ما الدرجة التي تتساوى عندها قراءة السيلسيوس والفهرنهايت؟",
+        "answers": [
+          "-39",
+          "32",
+          "-40",
+          "-42"
+        ]
+      },
+      "correct": 2,
+      "difficulty": "hard"
+    },
+    {
+      "en": {
+        "text": "An organism described as \"heliotropic\" has a tendancy to move towards which of these things?",
+        "answers": [
+          "Water",
+          "Trees",
+          "Light",
+          "Pollen"
+        ]
+      },
+      "ar": {
+        "text": "كائن موصوف بأنه «يتجه نحو الشمس» (heliotropic) يميل إلى التحرك نحو أي شيء؟",
+        "answers": [
+          "الماء",
+          "الأشجار",
+          "الضوء",
+          "حبوب اللقاح"
+        ]
+      },
+      "correct": 2,
+      "difficulty": "medium"
+    },
+    {
+      "en": {
+        "text": "All the following metal elements are liquids at or near room temperature EXCEPT:",
+        "answers": [
+          "Mercury",
+          "Caesium",
+          "Gallium",
+          "Beryllium"
+        ]
+      },
+      "ar": {
+        "text": "جميع عناصر المعادن التالية سائلة عند درجة حرارة الغرفة أو قريباً منها، باستثناء:",
+        "answers": [
+          "الزئبق",
+          "السيزيوم",
+          "الغاليوم",
+          "البريليوم"
+        ]
+      },
+      "correct": 3,
+      "difficulty": "medium"
+    },
+    {
+      "en": {
+        "text": "What polymer is used to make CDs, safety goggles and riot shields?",
+        "answers": [
+          "Rubber",
+          "Bakelite",
+          "Polycarbonate",
+          "Nylon"
+        ]
+      },
+      "ar": {
+        "text": "ما البوليمر المستخدم في صنع الأقراص المدمجة ونظارات الأمان ودروع مكافحة الشغب؟",
+        "answers": [
+          "المطاط",
+          "الباكيليت",
+          "البولي كربونات",
+          "النايلون"
+        ]
+      },
+      "correct": 2,
+      "difficulty": "medium"
+    },
+    {
+      "en": {
+        "text": "The human right lung has how many lobes?",
+        "answers": [
+          "2",
+          "4",
+          "3",
+          "1"
+        ]
+      },
+      "ar": {
+        "text": "كم فصاً يوجد في الرئة اليمنى للإنسان؟",
+        "answers": [
+          "2",
+          "4",
+          "3",
+          "1"
+        ]
+      },
+      "correct": 2,
+      "difficulty": "medium"
+    },
+    {
+      "en": {
+        "text": "Who discovered the Law of Gravity?",
+        "answers": [
+          "Galileo Galilei",
+          "Sir Isaac Newton",
+          "Albert Einstein",
+          "Charles Darwin"
+        ]
+      },
+      "ar": {
+        "text": "من اكتشف قانون الجاذبية؟",
+        "answers": [
+          "غاليليو غاليلي",
+          "السير إسحاق نيوتن",
+          "ألبرت أينشتاين",
+          "تشارلز داروين"
+        ]
+      },
+      "correct": 1,
+      "difficulty": "easy"
+    },
+    {
+      "en": {
+        "text": "Which of the following elements is typically used in the doping of the semiconductor silicon?",
+        "answers": [
+          "Boron",
+          "Oxygen",
+          "Iron",
+          "Carbon"
+        ]
+      },
+      "ar": {
+        "text": "أي العناصر التالية يُستخدم عادة في تطعيم السيليكون في أشباه الموصلات؟",
+        "answers": [
+          "البورون",
+          "الأكسجين",
+          "الحديد",
+          "الكربون"
+        ]
+      },
+      "correct": 0,
+      "difficulty": "hard"
+    },
+    {
+      "en": {
+        "text": "Which Landsat Satellite failed to reach orbit?",
+        "answers": [
+          "Landsat 4",
+          "Landsat 3",
+          "Landsat 6",
+          "Landsat 5"
+        ]
+      },
+      "ar": {
+        "text": "أي قمر من أقمار لاندسات فشل في الوصول إلى المدار؟",
+        "answers": [
+          "لاندسات 4",
+          "لاندسات 3",
+          "لاندسات 6",
+          "لاندسات 5"
+        ]
+      },
+      "correct": 2,
+      "difficulty": "hard"
+    },
+    {
+      "en": {
+        "text": "Which of these is a stop codon in DNA?",
+        "answers": [
+          "GTA",
+          "ACT",
+          "TAA",
+          "ACA"
+        ]
+      },
+      "ar": {
+        "text": "أيّ مما يلي شفرة إيقاف (Stop codon) في الحمض النووي؟",
+        "answers": [
+          "GTA",
+          "ACT",
+          "TAA",
+          "ACA"
+        ]
+      },
+      "correct": 2,
+      "difficulty": "hard"
+    },
+    {
+      "en": {
+        "text": "Which of the following is NOT a passive electrical component?",
+        "answers": [
+          "Inductor",
+          "Capacitor",
+          "Resistor",
+          "Transistor"
+        ]
+      },
+      "ar": {
+        "text": "أيٌّ مما يلي ليس مكوّناً كهربائياً سلبياً؟",
+        "answers": [
+          "المحاثة",
+          "المكثف",
+          "المقاومة",
+          "الترانزستور"
+        ]
+      },
+      "correct": 3,
+      "difficulty": "medium"
+    },
+    {
+      "en": {
+        "text": "What is the study of the cells and tissues of plants and animals?",
+        "answers": [
+          "Microbiology",
+          "Biochemistry",
+          "Histology",
+          "Anatomy"
+        ]
+      },
+      "ar": {
+        "text": "ما دراسة خلايا وأنسجة النباتات والحيوانات؟",
+        "answers": [
+          "علم الأحياء الدقيقة",
+          "الكيمياء الحيوية",
+          "علم الأنسجة",
+          "علم التشريح"
+        ]
+      },
+      "correct": 2,
+      "difficulty": "medium"
+    },
+    {
+      "en": {
+        "text": "Which of these is used to show that Earth spins on an axis? ",
+        "answers": [
+          "Tectonic Plates ",
+          "Polaris",
+          "Foucault Pendulum ",
+          "Sundial"
+        ]
+      },
+      "ar": {
+        "text": "أيٌّ مما يلي يُستخدم لإثبات أن الأرض تدور حول محورها؟",
+        "answers": [
+          "الصفائح التكتونية",
+          "نجم القطب",
+          "بندول فوكو",
+          "الساعة الشمسية"
+        ]
+      },
+      "correct": 2,
+      "difficulty": "hard"
+    },
+    {
+      "en": {
+        "text": "How many moons does Pluto have?",
+        "answers": [
+          "Two",
+          "Three",
+          "Five",
+          "One"
+        ]
+      },
+      "ar": {
+        "text": "كم عدد أقمار كوكب بلوتو؟",
+        "answers": [
+          "اثنان",
+          "ثلاثة",
+          "خمسة",
+          "واحد"
+        ]
+      },
+      "correct": 2,
+      "difficulty": "easy"
+    },
+    {
+      "en": {
+        "text": "Down Syndrome is usually caused by an extra copy of which chromosome?",
+        "answers": [
+          "21",
+          "15",
+          "23",
+          "24"
+        ]
+      },
+      "ar": {
+        "text": "متلازمة داون تنتج عادة عن نسخة زائدة من أي كروموسوم؟",
+        "answers": [
+          "21",
+          "15",
+          "23",
+          "24"
+        ]
+      },
+      "correct": 0,
+      "difficulty": "medium"
+    },
+    {
+      "en": {
+        "text": "When was the first mammal successfully cloned?",
+        "answers": [
+          "1999",
+          "1996",
+          "1985",
+          "2009"
+        ]
+      },
+      "ar": {
+        "text": "متى نُفّذ أول استنساخ ناجح لأحد الثدييات؟",
+        "answers": [
+          "1999",
+          "1996",
+          "1985",
+          "2009"
+        ]
+      },
+      "correct": 1,
+      "difficulty": "medium"
+    },
+    {
+      "en": {
+        "text": "What is the name of the cognitive bias wherein a person with low ability in a particular skill mistake themselves as being superior?",
+        "answers": [
+          "Müller-Lyer effect",
+          "Freud-Hall effect",
+          "Dunning-Kruger effect",
+          "Meyers-Briggs effect"
+        ]
+      },
+      "ar": {
+        "text": "ما اسم التحيّز المعرفي الذي يعتقد فيه ذو القدرة المنخفضة في مهارة ما أنه متفوق فيها؟",
+        "answers": [
+          "تأثير مولر–لاير",
+          "تأثير فرويد–هول",
+          "تأثير دانينغ–كروغر",
+          "تأثير مايرز–بريغز"
+        ]
+      },
+      "correct": 2,
+      "difficulty": "medium"
+    },
+    {
+      "en": {
+        "text": "What is the molecular formula of Glucose?",
+        "answers": [
+          "K+",
+          "C2H4O2",
+          "C6H12O6",
+          "CH4"
+        ]
+      },
+      "ar": {
+        "text": "ما الصيغة الجزيئية للجلوكوز؟",
+        "answers": [
+          "K⁺",
+          "C₂H₄O₂",
+          "C₆H₁₂O₆",
+          "CH₄"
+        ]
+      },
+      "correct": 2,
+      "difficulty": "hard"
+    },
+    {
+      "en": {
+        "text": "Which is the most abundant element in the universe?",
+        "answers": [
+          "Oxygen",
+          "Helium",
+          "Hydrogen",
+          "Lithium"
+        ]
+      },
+      "ar": {
+        "text": "أي العناصر هو الأكثر وفرة في الكون؟",
+        "answers": [
+          "الأكسجين",
+          "الهيليوم",
+          "الهيدروجين",
+          "الليثيوم"
+        ]
+      },
+      "correct": 2,
+      "difficulty": "easy"
+    },
+    {
+      "en": {
+        "text": "Which of these bones is hardest to break?",
+        "answers": [
+          "Femur",
+          "Humerus",
+          "Tibia",
+          "Cranium"
+        ]
+      },
+      "ar": {
+        "text": "أي هذه العظام هو الأصعب كسراً؟",
+        "answers": [
+          "عظم الفخذ",
+          "العضد",
+          "الظنبوب",
+          "عظم الجمجمة"
+        ]
+      },
+      "correct": 0,
+      "difficulty": "easy"
+    },
+    {
+      "en": {
+        "text": "Which of the following bones is not in the leg?",
+        "answers": [
+          "Patella",
+          "Tibia",
+          "Radius",
+          "Fibula "
+        ]
+      },
+      "ar": {
+        "text": "أي عظم من هذه العظام ليس في الساق؟",
+        "answers": [
+          "الرضفة",
+          "الظنبوب",
+          "الكعبرة",
+          "الشظية"
+        ]
+      },
+      "correct": 2,
+      "difficulty": "easy"
+    },
+    {
+      "en": {
+        "text": "What is the largest planet in the Solar System?",
+        "answers": [
+          "Mars",
+          "Earth",
+          "Saturn",
+          "Jupiter"
+        ]
+      },
+      "ar": {
+        "text": "ما أكبر كواكب المجموعة الشمسية؟",
+        "answers": [
+          "المريخ",
+          "الأرض",
+          "زحل",
+          "المشتري"
+        ]
+      },
+      "correct": 3,
+      "difficulty": "easy"
+    },
+    {
+      "en": {
+        "text": "Which portion of the Marijuana plant produces the psychoactive substance known as THC?",
+        "answers": [
+          "Leaves",
+          "Male Flower",
+          "Root Ball",
+          "Female Flower"
+        ]
+      },
+      "ar": {
+        "text": "أي جزء من نبات القنب (الماريجوانا) ينتج المادة المسببة للهلوسة المعروفة THC؟",
+        "answers": [
+          "الأوراق",
+          "الزهرة الذكرية",
+          "كتلة الجذور",
+          "الزهرة الأنثوية"
+        ]
+      },
+      "correct": 3,
+      "difficulty": "medium"
+    },
+    {
+      "en": {
+        "text": "What medication was once commonly used as rat poison?",
+        "answers": [
+          "Coumadin",
+          "Aspirin",
+          "Tylenol",
+          "Eliquis"
+        ]
+      },
+      "ar": {
+        "text": "ما الدواء الذي كان يُستخدم في الماضي كمبيد للفئران؟",
+        "answers": [
+          "الكومادين",
+          "الأسبرين",
+          "تايلينول",
+          "إليكويس"
+        ]
+      },
+      "correct": 0,
+      "difficulty": "medium"
+    },
+    {
+      "en": {
+        "text": "Where did the Great Storm of 1987 make landfall at, first?",
+        "answers": [
+          "Wales",
+          "The Midlands",
+          "Surrey",
+          "Cornwall"
+        ]
+      },
+      "ar": {
+        "text": "أين وصلت العاصفة الكبرى لعام 1987 إلى اليابسة أولاً؟",
+        "answers": [
+          "ويلز",
+          "ميدلاندز",
+          "ساري",
+          "كورنوال"
+        ]
+      },
+      "correct": 3,
+      "difficulty": "medium"
+    },
+    {
+      "en": {
+        "text": "What element on the periodic table has 92 electrons?",
+        "answers": [
+          "Hydrogen",
+          "Iron",
+          "Sulfur",
+          "Uranium"
+        ]
+      },
+      "ar": {
+        "text": "أي عنصر في الجدول الدوري له 92 إلكتروناً؟",
+        "answers": [
+          "الهيدروجين",
+          "الحديد",
+          "الكبريت",
+          "اليورانيوم"
+        ]
+      },
+      "correct": 3,
+      "difficulty": "hard"
+    },
+    {
+      "en": {
+        "text": "Which color cannot be produced in Roses, even through genetic alteration?",
+        "answers": [
+          "Brown",
+          "Black",
+          "Blue",
+          "Orange"
+        ]
+      },
+      "ar": {
+        "text": "أي لون لا يمكن إنتاجه في الورد، ولو بالتعديل الوراثي؟",
+        "answers": [
+          "البني",
+          "الأسود",
+          "الأزرق",
+          "البرتقالي"
+        ]
+      },
+      "correct": 2,
+      "difficulty": "medium"
+    },
+    {
+      "en": {
+        "text": "What are the smallest blood vessels in the human body?",
+        "answers": [
+          "Capillaries",
+          "Veinules",
+          "Arterioles",
+          "Lymphatics"
+        ]
+      },
+      "ar": {
+        "text": "ما أصغر الأوعية الدموية في جسم الإنسان؟",
+        "answers": [
+          "الشعيرات الدموية",
+          "الوريدات",
+          "الشرينات",
+          "الأوعية اللمفاوية"
+        ]
+      },
+      "correct": 0,
+      "difficulty": "medium"
+    },
+    {
+      "en": {
+        "text": "On which mission did the Space Shuttle Columbia break up upon re-entry?",
+        "answers": [
+          "STS-107",
+          "STS-109",
+          "STS-61-C",
+          "STS-51-L"
+        ]
+      },
+      "ar": {
+        "text": "في أي مهمة تفككت مكوك الفضاء كولومبيا أثناء إعادة الدخول؟",
+        "answers": [
+          "STS-107",
+          "STS-109",
+          "STS-61-C",
+          "STS-51-L"
+        ]
+      },
+      "correct": 0,
+      "difficulty": "medium"
+    },
+    {
+      "en": {
+        "text": "What is Hypernatremia?",
+        "answers": [
+          "Increase in blood glucose",
+          "Decrease in blood potassium",
+          "Decrease in blood iron",
+          "Increase in blood sodium"
+        ]
+      },
+      "ar": {
+        "text": "ما هو فرط صوديوم الدم (Hypernatremia)؟",
+        "answers": [
+          "ارتفاع الغلوكوز في الدم",
+          "انخفاض البوتاسيوم في الدم",
+          "انخفاض الحديد في الدم",
+          "ارتفاع الصوديوم في الدم"
+        ]
+      },
+      "correct": 3,
+      "difficulty": "medium"
+    },
+    {
+      "en": {
+        "text": "Which NASA Space Shuttle broke apart during atmospheric re-entry on February 1, 2003? ",
+        "answers": [
+          "Discovery",
+          "Columbia",
+          "Endeavour",
+          "Challenger"
+        ]
+      },
+      "ar": {
+        "text": "أي مكوك فضاء تابع لناسا تفكك أثناء إعادة الدخول للغلاف الجوي في 1 فبراير 2003؟",
+        "answers": [
+          "ديسكفري",
+          "كولومبيا",
+          "إنديفور",
+          "تشالنجر"
+        ]
+      },
+      "correct": 1,
+      "difficulty": "medium"
+    },
+    {
+      "en": {
+        "text": "What term is best associated with Sigmund Freud?",
+        "answers": [
+          "Cognitive-Behavioral Therapy",
+          "Psychoanalysis",
+          "Theory of Gravity",
+          "Dialectical Behavior Therapy"
+        ]
+      },
+      "ar": {
+        "text": "أي مصطلح يرتبط أكثر بسيغموند فرويد؟",
+        "answers": [
+          "العلاج المعرفي السلوكي",
+          "التحليل النفسي",
+          "نظرية الجاذبية",
+          "العلاج السلوكي الجدلي"
+        ]
+      },
+      "correct": 1,
+      "difficulty": "medium"
+    },
+    {
+      "en": {
+        "text": "How many chromosomes are in your body cells?",
+        "answers": [
+          "22",
+          "21",
+          "24",
+          "23"
+        ]
+      },
+      "ar": {
+        "text": "كم عدد الكروموسومات في خلايا الجسم البشري؟",
+        "answers": [
+          "22",
+          "21",
+          "24",
+          "23"
+        ]
+      },
+      "correct": 3,
+      "difficulty": "easy",
+      "translationNote": "الخلايا الجسدية في الإنسان تحتوي عادة على 46 كروموسوماً (23 زوجاً)؛ الإجابة المعتمدة (23) تشير إلى عدد الأمشاج"
+    },
+    {
+      "en": {
+        "text": "What is the mathematical formula of Ohm's law?",
+        "answers": [
+          "V = I / R",
+          "I = V*R",
+          "R = V*I",
+          "V = I*R"
+        ]
+      },
+      "ar": {
+        "text": "ما الصيغة الرياضية لقانون أوم؟",
+        "answers": [
+          "V = I ÷ R",
+          "I = V × R",
+          "R = V × I",
+          "V = I × R"
+        ]
+      },
+      "correct": 3,
+      "difficulty": "medium"
+    },
+    {
+      "en": {
+        "text": "Which noble gas has the lowest atomic number?",
+        "answers": [
+          "Argon",
+          "Krypton",
+          "Helium",
+          "Neon"
+        ]
+      },
+      "ar": {
+        "text": "أي غاز نبيل له أدنى عدد ذري؟",
+        "answers": [
+          "الأرغون",
+          "الكريبتون",
+          "الهيليوم",
+          "النيون"
+        ]
+      },
+      "correct": 2,
+      "difficulty": "easy"
+    },
+    {
+      "en": {
+        "text": "What is the largest animal currently on Earth?",
+        "answers": [
+          "Blue Whale",
+          "Giraffe",
+          "Orca",
+          "Colossal Squid"
+        ]
+      },
+      "ar": {
+        "text": "ما أكبر حيوان على وجه الأرض حالياً؟",
+        "answers": [
+          "الحوت الأزرق",
+          "الزرافة",
+          "الأوركا",
+          "الحبار العملاق"
+        ]
+      },
+      "correct": 0,
+      "difficulty": "easy"
+    },
+    {
+      "en": {
+        "text": "The humerus, paired radius, and ulna come together to form what joint?",
+        "answers": [
+          "Ankle",
+          "Elbow",
+          "Sholder",
+          "Knee"
+        ]
+      },
+      "ar": {
+        "text": "يتصل عظم العضد مع عظمي الكعبرة والزند لتكوين أي مفصل؟",
+        "answers": [
+          "الكاحل",
+          "الكوع",
+          "الكتف",
+          "الركبة"
+        ]
+      },
+      "correct": 1,
+      "difficulty": "medium"
+    },
+    {
+      "en": {
+        "text": "What is an example of a bacterial pathogen?",
+        "answers": [
+          "AIDS",
+          "Cholera",
+          "Ringworm",
+          "Measles "
+        ]
+      },
+      "ar": {
+        "text": "ما مثال على مُمْرِض بكتيري؟",
+        "answers": [
+          "الإيدز",
+          "الكوليرا",
+          "القوباء",
+          "الحصبة"
+        ]
+      },
+      "correct": 1,
+      "difficulty": "easy"
+    },
+    {
+      "en": {
+        "text": "Which is the longest bone in the human body? ",
+        "answers": [
+          "Scapula",
+          "Fibula",
+          "Femur",
+          "Ulna"
+        ]
+      },
+      "ar": {
+        "text": "ما أطول عظمة في جسم الإنسان؟",
+        "answers": [
+          "لوح الكتف",
+          "الشظية",
+          "عظم الفخذ",
+          "الزند"
+        ]
+      },
+      "correct": 2,
+      "difficulty": "easy"
+    }
+  ]
+}
