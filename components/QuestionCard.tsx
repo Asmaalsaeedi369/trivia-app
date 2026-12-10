@@ -136,7 +136,7 @@ export function QuestionCard({
           </span>
           <div>
             <p className="feedback-title">{feedback.title}</p>
-            <p className="feedback-fact">{question.fact}</p>
+            {question.fact && <p className="feedback-fact">{question.fact}</p>}
             {timedOut && <p className="feedback-moving">Moving on…</p>}
           </div>
         </div>

@@ -548,6 +548,17 @@ kbd {
 .recap-answer { display: block; font-weight: 600; color: var(--muted); font-size: 0.85rem; }
 .recap-answer::before { content: "Answer: "; }
 
+/* ───────────── Credit footer ───────────── */
+.credit {
+  margin: -24px auto 32px;
+  padding: 0 16px;
+  text-align: center;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+.credit a { color: var(--violet-700); }
+
 /* ───────────── Motion ───────────── */
 @keyframes rise  { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
 @keyframes pop   { 0% { transform: scale(0.92); } 60% { transform: scale(1.06); } 100% { transform: scale(1); } }

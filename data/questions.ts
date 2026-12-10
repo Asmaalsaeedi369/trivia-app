@@ -7,8 +7,8 @@ export type Question = {
   icon: string;
   /** Short topic label shown under the picture tile. */
   topic: string;
-  /** A fun fact revealed after answering. */
-  fact: string;
+  /** A fun fact revealed after answering (our own questions have one). */
+  fact?: string;
 };
 
 // Science & Nature question pool. Each game picks 5 of these at random.

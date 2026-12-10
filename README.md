@@ -1,8 +1,9 @@
 # Trivia · Science & Nature
 
 A trivia quiz built with **Next.js** (App Router, React, TypeScript).
-Each game picks 5 random questions from a pool of 10 Science & Nature
-questions. You get 15 seconds per question and one 50/50 lifeline per game,
+Each game picks 5 random questions from a pool of about 240 Science & Nature
+questions: 10 hand-written ones plus a saved set from
+[Open Trivia DB](https://opentdb.com). You get 15 seconds per question and one 50/50 lifeline per game,
 instant right/wrong feedback, an always-visible score, and a final score with
 **Play again**.
 
@@ -53,6 +54,21 @@ For a production build: `npm run build`, then `npm start`.
 | Next.js | The same components rebuilt as React components in a Next.js app |
 | Redesign | Playful game-show look in violet, magenta and gold; enhanced components |
 | 5 · EXTRA | 10-question pool with 5 random per game, 15-second timer, 50/50 lifeline |
+| Open Trivia DB | About 230 saved Open Trivia DB questions mixed into the pool (still local-only) |
+
+## Where the questions come from
+
+- **10 hand-written questions** in `data/questions.ts`, each with an emoji tile and a fun fact.
+- **Open Trivia DB:** `data/opentdb-science-ar.json` is a one-time download of every
+  multiple-choice question in its Science & Nature category (250), with Arabic
+  translations alongside the English. `data/opentdb.ts` turns it into game questions:
+  English only, the tile shows the difficulty, and these are left out:
+  the 13 flagged in the file (disputed or wrong answers, wordplay), one more with a
+  wrong answer, and two that repeat our own questions.
+- The game never calls the Open Trivia DB API. It works offline, and the page is
+  built on the server, so the Arabic text isn't sent to players.
+- Open Trivia DB questions are licensed [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/);
+  the credit is shown under the game.
 
 ## Design
 
@@ -82,7 +98,9 @@ components/
 hooks/
   useCountdown.ts     the per-question countdown
 data/
-  questions.ts        the 10-question pool, the Question type, pickRandom()
+  questions.ts        the 10 hand-written questions, the Question type, pickRandom()
+  opentdb.ts          turns the saved Open Trivia DB file into game questions
+  opentdb-science-ar.json  250 saved Open Trivia DB questions, English + Arabic
 ```
 
 ## Components and where each is used
