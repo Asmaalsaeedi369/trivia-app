@@ -1,0 +1,90 @@
+[
+  {
+    "question_en": "In which year did Jenson Button win his first Formula One World Drivers' Championship?",
+    "question_ar": "في أي عام فاز جنسون باتن بأول بطولة للسائقين في الفورمولا 1؟",
+    "answers_en": ["2007", "2010", "2009", "2006"],
+    "answers_ar": ["2007", "2010", "2009", "2006"],
+    "correct": 2,
+    "difficulty": "easy",
+    "category": "Sports",
+    "possiblyOutdated": false,
+    "note": ""
+  },
+  {
+    "question_en": "Who won the 2017 Formula One World Drivers' Championship?",
+    "question_ar": "من فاز ببطولة العالم للسائقين في الفورمولا 1 عام 2017؟",
+    "answers_en": ["Sebastian Vettel", "Lewis Hamilton", "Max Verstappen", "Nico Rosberg"],
+    "answers_ar": ["سيباستيان فيتيل", "لويس هاميلتون", "ماكس فيرستابن", "نيكو روزبرغ"],
+    "correct": 1,
+    "difficulty": "easy",
+    "category": "Sports",
+    "possiblyOutdated": false,
+    "note": ""
+  },
+  {
+    "question_en": "In 2016, who won the Formula 1 World Constructors' Championship for the third time in a row?",
+    "question_ar": "من فاز ببطولة العالم للمصنّعين في الفورمولا 1 للمرة الثالثة على التوالي في عام 2016؟",
+    "answers_en": ["Red Bull Racing Renault", "Mercedes-AMG Petronas", "Scuderia Ferrari", "McLaren Honda"],
+    "answers_ar": ["ريد بُل ريسينغ رينو", "مرسيدس-AMG بتروناس", "سكوديريا فيراري", "ماكلارين هوندا"],
+    "correct": 1,
+    "difficulty": "medium",
+    "category": "Sports",
+    "possiblyOutdated": false,
+    "note": ""
+  },
+  {
+    "question_en": "At which race was the 2018 Formula 1 Drivers' Championship won?",
+    "question_ar": "في أي سباق حُسمت بطولة السائقين في الفورمولا 1 لعام 2018؟",
+    "answers_en": ["Belgium", "Abu Dhabi", "Mexico", "United States"],
+    "answers_ar": ["بلجيكا", "أبوظبي", "المكسيك", "الولايات المتحدة"],
+    "correct": 2,
+    "difficulty": "hard",
+    "category": "Sports",
+    "possiblyOutdated": false,
+    "note": ""
+  },
+  {
+    "question_en": "In Formula 1, the Virtual Safety Car was introduced following the fatal crash of which driver?",
+    "question_ar": "في الفورمولا 1، أُدخلت «السيارة الآمنة الافتراضية» بعد الحادث المميت لأيّ سائق؟",
+    "answers_en": ["Ayrton Senna", "Gilles Villeneuve", "Jules Bianchi", "Ronald Ratzenberger"],
+    "answers_ar": ["أيرتون سينا", "جيل فيلنوف", "جول بيانكي", "رونالد راتزنبرغر"],
+    "correct": 2,
+    "difficulty": "medium",
+    "category": "Sports",
+    "possiblyOutdated": false,
+    "note": ""
+  },
+  {
+    "question_en": "The F1 season of 1994 is remembered for what tragic event?",
+    "question_ar": "يُذكر موسم الفورمولا 1 لعام 1994 بأي حدث مأساوي؟",
+    "answers_en": ["Schumacher's Ban (Britain)", "The Showdown (Australia)", "Death of Ayrton Senna (San Marino)", "Verstappen on Fire (Germany)"],
+    "answers_ar": ["إيقاف شوماخر (بريطانيا)", "المواجهة الحاسمة (أستراليا)", "وفاة أيرتون سينا (سان مارينو)", "فيرستابن يشتعل (ألمانيا)"],
+    "correct": 2,
+    "difficulty": "medium",
+    "category": "Sports",
+    "possiblyOutdated": false,
+    "note": ""
+  },
+  {
+    "question_en": "Who won the 2016 Formula One World Drivers' Championship?",
+    "question_ar": "من فاز ببطولة العالم للسائقين في الفورمولا 1 عام 2016؟",
+    "answers_en": ["Max Verstappen", "Nico Rosberg", "Kimi Raikkonen", "Lewis Hamilton"],
+    "answers_ar": ["ماكس فيرستابن", "نيكو روزبرغ", "كيمي رايكونين", "لويس هاميلتون"],
+    "correct": 1,
+    "difficulty": "easy",
+    "category": "Sports",
+    "possiblyOutdated": false,
+    "note": ""
+  },
+  {
+    "question_en": "Which driver has been the Formula 1 world champion for a record 7 times?",
+    "question_ar": "أي سائق فاز ببطولة العالم في الفورمولا 1 سبع مرات، وهو رقم قياسي؟",
+    "answers_en": ["Fernando Alonso", "Ayrton Senna", "Michael Schumacher", "Jim Clark"],
+    "answers_ar": ["فرناندو ألونسو", "أيرتون سينا", "مايكل شوماخر", "جيم كلارك"],
+    "correct": 2,
+    "difficulty": "easy",
+    "category": "Sports",
+    "possiblyOutdated": true,
+    "note": "Lewis Hamilton equalled Michael Schumacher's seven titles in 2020, so 'record' is now shared and the answer may need updating."
+  }
+]
