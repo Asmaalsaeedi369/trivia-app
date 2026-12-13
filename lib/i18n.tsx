@@ -37,7 +37,20 @@ const en = {
     nextArrow: "→",
     hint: ["Tip: press", "A", "D", "to answer"],
     getReady: "Get ready",
-    shuffling: "Shuffling questions…",
+    loadingLive: "Getting new questions from Open Trivia DB…",
+    errorTab: "No questions yet",
+    errorTitle: "Couldn't get new questions",
+    errorReasons: {
+      offline: "You seem to be offline. Check your connection and try again.",
+      timeout: "Open Trivia DB took too long to answer.",
+      busy: "Open Trivia DB is busy right now. Wait a few seconds and try again.",
+      network: "The game couldn't reach Open Trivia DB.",
+      server: "Open Trivia DB sent an answer the game couldn't use.",
+    },
+    errorBackup: "Try again, or play now with the questions saved in the game.",
+    tryAgain: "Try again",
+    playSaved: "Play saved questions",
+    untranslated: "This question is new and hasn't been translated yet, so it's shown in English.",
     quizComplete: "Quiz complete",
     finalSpoken: (score: number, total: number) => `Final score: ${score} out of ${total}`,
     verdicts: {
@@ -49,7 +62,8 @@ const en = {
     answerLabel: "Answer:",
     recapSpoken: { right: "You got it right", wrong: "You got it wrong", timeout: "Time ran out" },
     playAgain: "Play again",
-    credit: ["Questions from", "Open Trivia DB", ", licensed", "."],
+    creditFrom: { live: "Live questions from", saved: "Saved questions from", none: "Questions from" },
+    credit: ["Open Trivia DB", ", licensed", "."],
 };
 
 export type Strings = typeof en;
@@ -85,7 +99,20 @@ const ar: Strings = {
     nextArrow: "←",
     hint: ["تلميح: اضغط", "1", "4", "للإجابة"],
     getReady: "استعد",
-    shuffling: "جارٍ خلط الأسئلة…",
+    loadingLive: "جارٍ جلب أسئلة جديدة من Open Trivia DB…",
+    errorTab: "لا توجد أسئلة بعد",
+    errorTitle: "تعذّر جلب أسئلة جديدة",
+    errorReasons: {
+      offline: "يبدو أنك غير متصل بالإنترنت. تحقّق من الاتصال وحاول مجدداً.",
+      timeout: "استغرق Open Trivia DB وقتاً طويلاً للرد.",
+      busy: "Open Trivia DB مشغول الآن. انتظر بضع ثوانٍ وحاول مجدداً.",
+      network: "تعذّر على اللعبة الوصول إلى Open Trivia DB.",
+      server: "أرسل Open Trivia DB رداً لا تستطيع اللعبة استخدامه.",
+    },
+    errorBackup: "حاول مجدداً، أو العب الآن بالأسئلة المحفوظة في اللعبة.",
+    tryAgain: "حاول مجدداً",
+    playSaved: "العب بالأسئلة المحفوظة",
+    untranslated: "هذا سؤال جديد لم يُترجم بعد، لذا يظهر بالإنجليزية.",
     quizComplete: "انتهت المسابقة",
     finalSpoken: (score: number, total: number) => `نتيجتك النهائية: ${score} من ${total}`,
     verdicts: {
@@ -97,7 +124,8 @@ const ar: Strings = {
     answerLabel: "الإجابة:",
     recapSpoken: { right: "إجابتك صحيحة", wrong: "إجابتك خاطئة", timeout: "انتهى الوقت" },
     playAgain: "العب مجدداً",
-    credit: ["الأسئلة من", "Open Trivia DB", "، بترخيص", "."],
+    creditFrom: { live: "أسئلة مباشرة من", saved: "أسئلة محفوظة من", none: "الأسئلة من" },
+    credit: ["Open Trivia DB", "، بترخيص", "."],
 };
 
 const STRINGS: Record<Lang, Strings> = { en, ar };

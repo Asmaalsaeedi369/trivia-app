@@ -1,8 +1,8 @@
-/** The words of a question in one language. */
+/** The words of a question in one language (text and answers missing = not translated yet). */
 export type QuestionText = {
-  text: string;
+  text?: string;
   /** Same order as the English answers. */
-  answers: string[];
+  answers?: string[];
   topic?: string;
   fact?: string;
 };
@@ -20,17 +20,21 @@ export type Question = {
   fact?: string;
   /** Arabic version. */
   ar?: QuestionText;
+  /** Set by localize(): Arabic was chosen but this question has no translation yet. */
+  untranslated?: boolean;
 };
 
 /** The question in the chosen language (falls back to English). */
 export function localize(q: Question, lang: "en" | "ar"): Question {
   if (lang !== "ar" || !q.ar) return q;
+  const translated = Boolean(q.ar.text && q.ar.answers?.length === q.answers.length);
   return {
     ...q,
-    text: q.ar.text,
-    answers: q.ar.answers,
+    text: translated ? q.ar.text! : q.text,
+    answers: translated ? q.ar.answers! : q.answers,
     topic: q.ar.topic ?? q.topic,
-    fact: q.ar.fact ?? q.fact,
+    fact: translated ? (q.ar.fact ?? q.fact) : q.fact,
+    untranslated: !translated,
   };
 }
 

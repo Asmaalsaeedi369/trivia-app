@@ -1,7 +1,8 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { localize, pickRandom, type Question } from "@/data/questions";
+import { fetchLiveRound, LiveQuestionsError, questionKey, type LiveErrorKind } from "@/data/live";
 import { OPENTDB_CREDIT } from "@/data/credit";
 import { useCountdown } from "@/hooks/useCountdown";
 import { LangProvider, initialLang, saveLang, stringsFor, type Lang } from "@/lib/i18n";
@@ -10,10 +11,14 @@ import { ScoreBoard } from "./ScoreBoard";
 import { ResultScreen } from "./ResultScreen";
 import { ProgressSteps, type StepResult } from "./ProgressSteps";
 import { LanguageSwitch } from "./LanguageSwitch";
+import { LoadingPanel } from "./LoadingPanel";
+import { ErrorPanel } from "./ErrorPanel";
 
 type Props = {
-  /** All questions to choose from (each in English, most with Arabic too). */
+  /** The saved questions: the backup if the live call fails, and the Arabic translations. */
   pool: Question[];
+  /** English text of questions never to show (wrong or disputed answers). */
+  blocked?: string[];
   /** How many questions each game uses. */
   roundSize?: number;
   /** Seconds per question. */
@@ -22,8 +27,14 @@ type Props = {
   timeoutPause?: number;
 };
 
+/** Where the current round came from, or what's happening instead. */
+type Status =
+  | { kind: "loading" }
+  | { kind: "error"; reason: LiveErrorKind }
+  | { kind: "ready"; source: "live" | "saved" };
+
 /** Holds the game state and picks which component to show. */
-export function Quiz({ pool, roundSize = 5, timeLimit = 15, timeoutPause = 2500 }: Props) {
+export function Quiz({ pool, blocked = [], roundSize = 5, timeLimit = 15, timeoutPause = 2500 }: Props) {
   const total = Math.min(roundSize, pool.length);
 
   // ── Language: English by default; ?lang=ar or the last choice on this device wins ──
@@ -37,9 +48,11 @@ export function Quiz({ pool, roundSize = 5, timeLimit = 15, timeoutPause = 2500 
   }
   const t = stringsFor(lang);
 
-  // Picked after the page loads (not on the server), so every game is random.
+  // ── Game state ──
+  const [status, setStatus] = useState<Status>({ kind: "loading" });
+  const [request, setRequest] = useState(0); // bump to ask Open Trivia DB for a new round
   const [round, setRound] = useState<Question[] | null>(null);
-  const [game, setGame] = useState(0); // bumps on Play again so the timer restarts
+  const [game, setGame] = useState(0); // bumps for every new round so the timer restarts
   const [current, setCurrent] = useState(0);
   const [selected, setSelected] = useState<number | null>(null);
   const [timedOut, setTimedOut] = useState(false);
@@ -47,21 +60,68 @@ export function Quiz({ pool, roundSize = 5, timeLimit = 15, timeoutPause = 2500 
   const [fiftyAvailable, setFiftyAvailable] = useState(true);
   const [results, setResults] = useState<StepResult[]>(() => Array(total).fill(null));
 
-  useEffect(() => {
-    setRound(pickRandom(pool, total));
-  }, [pool, total]);
+  const resetPlay = useCallback(() => {
+    setCurrent(0);
+    setSelected(null);
+    setTimedOut(false);
+    setRemoved([]);
+    setFiftyAvailable(true);
+    setResults(Array(total).fill(null));
+  }, [total]);
 
+  const startRound = useCallback(
+    (questions: Question[], source: "live" | "saved") => {
+      setRound(questions);
+      setGame((g) => g + 1);
+      resetPlay();
+      setStatus({ kind: "ready", source });
+    },
+    [resetPlay]
+  );
+
+  // ── Live questions: a new call to Open Trivia DB at the start of every game ──
+  const known = useMemo(() => new Map(pool.map((q) => [questionKey(q.text), q])), [pool]);
+  const blockedKeys = useMemo(() => new Set(blocked.map(questionKey)), [blocked]);
+
+  useEffect(() => {
+    const controller = new AbortController();
+    // Start on the next tick, so React's double start in development sends one call, not two.
+    const id = window.setTimeout(() => {
+      fetchLiveRound({ count: total, known, blocked: blockedKeys, signal: controller.signal })
+        .then((questions) => startRound(questions, "live"))
+        .catch((err) => {
+          if (controller.signal.aborted) return;
+          setStatus({ kind: "error", reason: err instanceof LiveQuestionsError ? err.kind : "network" });
+        });
+    }, 0);
+    return () => {
+      window.clearTimeout(id);
+      controller.abort();
+    };
+  }, [request, total, known, blockedKeys, startRound]);
+
+  function fetchNewRound() {
+    resetPlay();
+    setStatus({ kind: "loading" });
+    setRequest((r) => r + 1);
+  }
+
+  function playSaved() {
+    startRound(pickRandom(pool, total), "saved");
+  }
+
+  const ready = status.kind === "ready" && round != null;
   const score = results.filter((r) => r === "right").length;
-  const finished = current >= total;
+  const finished = ready && current >= total;
   const answered = selected != null || timedOut;
-  const question = round && !finished ? round[current] : null;
+  const question = ready && !finished ? round[current] : null;
 
   const record = useCallback(
     (result: StepResult) => setResults((rs) => rs.map((r, i) => (i === current ? result : r))),
     [current]
   );
 
-  // ── Timer ──
+  // ── Timer (only runs while a question is on screen) ──
   const msLeft = useCountdown(timeLimit, question != null && !answered, `${game}-${current}`, () => {
     if (selected != null) return; // answered in the same instant
     setTimedOut(true);
@@ -82,18 +142,21 @@ export function Quiz({ pool, roundSize = 5, timeLimit = 15, timeoutPause = 2500 
     return () => window.clearTimeout(id);
   }, [timedOut, next, timeoutPause]);
 
-  // ── Focus: after Next / Play again / 50/50, put focus on the first answer still in play ──
+  // ── Focus: when a question appears (new round, Next, 50/50), put focus on the first answer in play ──
   const sectionRef = useRef<HTMLElement>(null);
   const focusFirstAnswer = () =>
     sectionRef.current?.querySelector<HTMLButtonElement>(".answer:not(:disabled)")?.focus();
-  const isFirstRender = useRef(true);
+  const isFirstQuestion = useRef(true);
+  const questionOnScreen = question != null;
   useEffect(() => {
-    if (isFirstRender.current) {
-      isFirstRender.current = false;
+    if (!questionOnScreen) return;
+    // Leave the very first question alone, so the page doesn't jump on load.
+    if (isFirstQuestion.current) {
+      isFirstQuestion.current = false;
       return;
     }
-    if (current < total) focusFirstAnswer();
-  }, [current, total]);
+    focusFirstAnswer();
+  }, [current, game, questionOnScreen]);
 
   // ── Actions ──
   const answer = useCallback(
@@ -114,21 +177,11 @@ export function Quiz({ pool, roundSize = 5, timeLimit = 15, timeoutPause = 2500 
     requestAnimationFrame(focusFirstAnswer);
   }
 
-  function playAgain() {
-    setRound(pickRandom(pool, total));
-    setGame((g) => g + 1);
-    setCurrent(0);
-    setSelected(null);
-    setTimedOut(false);
-    setRemoved([]);
-    setFiftyAvailable(true);
-    setResults(Array(total).fill(null));
-  }
-
   // The same questions, shown in the chosen language. Switching mid-game keeps
   // your place, answers and timer: only the words change.
   const shown = round?.map((q) => localize(q, lang)) ?? null;
-  const [creditBefore, creditName, creditMid, creditEnd] = t.credit;
+  const [creditName, creditMid, creditEnd] = t.credit;
+  const creditFrom = t.creditFrom[status.kind === "ready" ? status.source : "none"];
 
   return (
     <LangProvider lang={lang}>
@@ -149,45 +202,44 @@ export function Quiz({ pool, roundSize = 5, timeLimit = 15, timeoutPause = 2500 
             </p>
             <h1 className="hero-title">{t.title}</h1>
             <p className="hero-sub">{t.subtitle(total, timeLimit)}</p>
-            <ProgressSteps results={results} current={finished ? -1 : current} />
+            <ProgressSteps results={results} current={question ? current : -1} />
           </div>
         </header>
 
         <main ref={sectionRef} className="stage" aria-live="polite">
-          {!round || !shown ? (
-            <article className="panel panel--loading" aria-busy="true">
-              <p className="panel-tab">{t.getReady}</p>
-              <p className="loading-text">{t.shuffling}</p>
-            </article>
-          ) : finished ? (
+          {status.kind === "loading" ? (
+            <LoadingPanel />
+          ) : status.kind === "error" ? (
+            <ErrorPanel reason={status.reason} onRetry={fetchNewRound} onPlaySaved={playSaved} />
+          ) : !shown ? null : finished ? (
             <ResultScreen
               score={score}
               total={total}
               questions={shown}
               results={results}
-              onPlayAgain={playAgain}
+              onPlayAgain={fetchNewRound}
             />
           ) : (
             <QuestionCard
-              key={`${current}-${round[current].text}`}
+              key={`${game}-${current}`}
               question={shown[current]}
-            number={current + 1}
-            total={total}
-            selected={selected}
-            timedOut={timedOut}
-            msLeft={msLeft}
-            timeLimit={timeLimit}
-            removed={removed}
-            fiftyAvailable={fiftyAvailable}
-            onAnswer={answer}
-            onFifty={applyFifty}
+              number={current + 1}
+              total={total}
+              selected={selected}
+              timedOut={timedOut}
+              msLeft={msLeft}
+              timeLimit={timeLimit}
+              removed={removed}
+              fiftyAvailable={fiftyAvailable}
+              onAnswer={answer}
+              onFifty={applyFifty}
               onNext={next}
             />
           )}
         </main>
 
         <footer className="credit">
-          {creditBefore}{" "}
+          {creditFrom}{" "}
           <a href={OPENTDB_CREDIT.url} target="_blank" rel="noopener noreferrer" lang="en" dir="ltr">
             {creditName}
           </a>

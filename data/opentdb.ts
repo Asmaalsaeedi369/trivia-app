@@ -1,10 +1,12 @@
 import type { Question } from "./questions";
+import { LEVEL } from "./live";
 import saved from "./opentdb-science-ar.json";
 
 /**
  * Science & Nature questions from Open Trivia DB (opentdb.com), CC BY-SA 4.0,
- * with Arabic translations. Downloaded once and stored in
- * opentdb-science-ar.json — the game never calls the API.
+ * with Arabic translations, saved in opentdb-science-ar.json by the Trivia
+ * Translator. The game gets fresh questions from the API each time; this saved
+ * set is the backup and the source of the Arabic translations.
  */
 
 type Saved = {
@@ -23,15 +25,14 @@ const EXCLUDE = new Set([
   "What organelle aids in synthesis of DNA in cells?",
 ]);
 
-const LEVEL = {
-  easy: ["Easy", "سهل"],
-  medium: ["Medium", "متوسط"],
-  hard: ["Hard", "صعب"],
-} as const;
+// Flagged entries have disputed/wrong answers or wordplay that doesn't work.
+const isBlocked = (q: Saved["questions"][number]) => Boolean(q.translationNote) || EXCLUDE.has(q.en.text);
+
+/** English text of every question never to show, even if the API sends it. */
+export const opentdbBlocked: string[] = (saved as Saved).questions.filter(isBlocked).map((q) => q.en.text);
 
 export const opentdbScience: Question[] = (saved as Saved).questions
-  // Flagged entries have disputed/wrong answers or wordplay that doesn't work.
-  .filter((q) => !q.translationNote && !EXCLUDE.has(q.en.text))
+  .filter((q) => !isBlocked(q))
   .map((q) => ({
     text: q.en.text,
     answers: q.en.answers,

@@ -1,9 +1,9 @@
 import { Quiz } from "@/components/Quiz";
-import { opentdbScience } from "@/data/opentdb";
+import { opentdbBlocked, opentdbScience } from "@/data/opentdb";
 
-// Every question comes from Open Trivia DB, fetched and translated into Arabic
-// by the Trivia Translator and saved in data/opentdb-science-ar.json.
-// The game reads that file; it never calls an API while you play.
+// Every game asks Open Trivia DB for new questions (from the player's browser).
+// The saved, translated set in data/opentdb-science-ar.json is passed along as
+// the backup and as the source of the Arabic translations.
 export default function Home() {
-  return <Quiz pool={opentdbScience} roundSize={5} timeLimit={15} />;
+  return <Quiz pool={opentdbScience} blocked={opentdbBlocked} roundSize={5} timeLimit={15} />;
 }

@@ -37,7 +37,9 @@ export function AnswerButton({ label, letter, shortcut, state = "idle", onSelect
       <span className="answer-badge" aria-hidden="true">
         {MARKS[state] ?? letter}
       </span>
-      <span className="answer-label">{label}</span>
+      <span className="answer-label" dir="auto">
+        {label}
+      </span>
       {spoken && <span className="visually-hidden">{spoken}</span>}
     </button>
   );

@@ -118,8 +118,12 @@ export function QuestionCard({
           <span className="topic-icon">{question.icon}</span>
           <figcaption className="topic-label">{question.topic}</figcaption>
         </figure>
-        <h2 className="question">{question.text}</h2>
+        <h2 className="question" dir="auto">
+          {question.text}
+        </h2>
       </div>
+
+      {question.untranslated && <p className="untranslated-note">{t.untranslated}</p>}
 
       <div className="answers">
         {question.answers.map((label, i) => (

@@ -449,7 +449,42 @@ h1, h2, .display { font-family: var(--font-display), var(--font-body), system-ui
 .feedback-fact strong { font-weight: 800; color: var(--muted); }
 .feedback-moving { margin-top: 6px !important; font-weight: 800; font-size: 0.85rem; }
 
-.panel--loading { min-height: 220px; display: grid; place-items: center; }
+.panel--loading { min-height: 220px; display: grid; place-items: center; align-content: center; gap: 14px; }
+.spinner {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 5px solid var(--violet-100, #ede9fe);
+  border-top-color: var(--violet-600, #7c3aed);
+  animation: spin 0.9s linear infinite;
+}
+
+/* Couldn't get questions: reason, Try again, play the saved set */
+.panel--error { text-align: center; }
+.error-icon { margin: 10px 0 0; font-size: 2.4rem; line-height: 1; }
+.error-title { margin: 8px 0 6px; font-size: 1.5rem; color: var(--violet-950); }
+.error-reason { margin: 0 0 4px; font-weight: 700; color: var(--ink); }
+.error-backup { margin: 0 0 18px; color: var(--muted); font-weight: 600; }
+.error-actions { display: grid; gap: 10px; }
+.btn--secondary {
+  background: #fff;
+  color: var(--violet-700);
+  border: 2px solid var(--violet-200, #ddd6fe);
+  box-shadow: 0 4px 0 var(--violet-200, #ddd6fe);
+}
+.btn--secondary:hover { background: var(--violet-50, #f5f3ff); transform: translateY(-1px); }
+.btn--secondary:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--violet-200, #ddd6fe); }
+
+/* A new question from the server with no Arabic yet */
+.untranslated-note {
+  margin: -4px 0 14px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: var(--violet-50, #f5f3ff);
+  color: var(--muted);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
 .loading-text { margin: 0; color: var(--muted); font-weight: 700; animation: pulse 1.2s ease-in-out infinite; }
 
 /* ───────────── Buttons ───────────── */
@@ -620,6 +655,7 @@ kbd {
 @keyframes shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
 @keyframes ring  { from { stroke-dasharray: 0 400; } }
 @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.55; } }
+@keyframes spin  { to { transform: rotate(360deg); } }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
