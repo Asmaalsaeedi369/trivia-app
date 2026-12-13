@@ -79,8 +79,15 @@ It asks for a few extra, then keeps 5:
   translation. A question the file doesn't have yet is shown in English, with a short
   note in Arabic mode.
 - **Blocked questions:** the ones flagged as wrong or disputed are skipped.
+- **No repeats:** the game gets an Open Trivia DB session token and keeps it on the device.
+  The server never sends the same question twice to one token, so a player sees all 250
+  before any comes back. When they've all been used, the token is reset; if it expired
+  (6 hours unused), the game gets a new one. If no token can be had, the game plays on
+  without one.
 - **Rate limit:** Open Trivia DB allows one call every 5 seconds from each address, so a
-  quick Try again waits for that before calling.
+  quick Try again waits for that before calling. Other tabs or people on the same network
+  share that limit, so a "too many calls" answer is retried twice before the busy screen
+  shows.
 - **Errors:** no connection, no answer within 8 seconds, server busy, or a bad answer
   each show the error screen with their own message, plus **Try again** and
   **Play saved questions**.

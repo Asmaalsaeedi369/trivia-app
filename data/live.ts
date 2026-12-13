@@ -6,6 +6,8 @@ import { pickRandom, type Question } from "./questions";
  *
  * Questions that are also in our saved file come back with their Arabic
  * translation; new ones the file doesn't have yet are English only.
+ * A session token stops the server repeating questions to this device until
+ * it has sent them all.
  */
 
 export const OPENTDB_API = "https://opentdb.com/api.php";
@@ -69,26 +71,17 @@ type Options = {
   timeoutMs?: number;
 };
 
-export async function fetchLiveRound({ count, known, blocked, signal, timeoutMs = 8000 }: Options): Promise<Question[]> {
-  if (typeof navigator !== "undefined" && navigator.onLine === false) throw new LiveQuestionsError("offline");
-
-  // Wait out the server's 5-second limit (e.g. Try again pressed quickly).
-  await wait(lastCallAt + MIN_GAP_MS - Date.now(), signal);
-
-  // Ask for a few extra, in case some are blocked.
-  const url = `${OPENTDB_API}?amount=${count + 5}&category=${SCIENCE_AND_NATURE}&type=multiple&encode=url3986`;
+/** GETs JSON with a time limit, turning every failure into a LiveQuestionsError. */
+async function getJson<T>(url: string, signal: AbortSignal, timeoutMs: number): Promise<T> {
   const timeout = new AbortController();
   const timer = setTimeout(() => timeout.abort(), timeoutMs);
   const stop = () => timeout.abort();
   signal.addEventListener("abort", stop);
-
-  let data: ApiResponse;
   try {
-    lastCallAt = Date.now();
     const res = await fetch(url, { signal: timeout.signal, cache: "no-store" });
     if (res.status === 429) throw new LiveQuestionsError("busy");
     if (!res.ok) throw new LiveQuestionsError("server");
-    data = (await res.json()) as ApiResponse;
+    return (await res.json()) as T;
   } catch (err) {
     if (signal.aborted) throw err; // cancelled on purpose: not an error to show
     if (err instanceof LiveQuestionsError) throw err;
@@ -98,6 +91,108 @@ export async function fetchLiveRound({ count, known, blocked, signal, timeoutMs 
   } finally {
     clearTimeout(timer);
     signal.removeEventListener("abort", stop);
+  }
+}
+
+// ── Session token: the server never sends the same question twice to one token ──
+// Kept on the device so it lasts across visits. It expires after 6 hours unused.
+const TOKEN_URL = "https://opentdb.com/api_token.php";
+const TOKEN_KEY = "trivia-opentdb-token";
+
+function readToken(): string | null {
+  try {
+    return window.localStorage.getItem(TOKEN_KEY);
+  } catch {
+    return null;
+  }
+}
+function storeToken(token: string | null) {
+  try {
+    if (token) window.localStorage.setItem(TOKEN_KEY, token);
+    else window.localStorage.removeItem(TOKEN_KEY);
+  } catch {
+    // Storage blocked: the token just lasts for this visit.
+  }
+}
+let memoryToken: string | null = null;
+
+/** The device's token, or a new one. Null if the server won't give one (play on without). */
+async function getToken(signal: AbortSignal): Promise<string | null> {
+  const existing = memoryToken ?? readToken();
+  if (existing) return (memoryToken = existing);
+  try {
+    const res = await getJson<{ response_code: number; token?: string }>(`${TOKEN_URL}?command=request`, signal, 5000);
+    if (res.response_code !== 0 || !res.token) return null;
+    storeToken((memoryToken = res.token));
+    return res.token;
+  } catch (err) {
+    if (signal.aborted) throw err;
+    return null; // no token: questions can repeat, but the game still works
+  }
+}
+
+/** Every question was used: start the token over. Returns it, or null if that failed. */
+async function resetToken(token: string, signal: AbortSignal): Promise<string | null> {
+  try {
+    const res = await getJson<{ response_code: number }>(
+      `${TOKEN_URL}?command=reset&token=${encodeURIComponent(token)}`,
+      signal,
+      5000
+    );
+    if (res.response_code === 0) return token;
+  } catch (err) {
+    if (signal.aborted) throw err;
+  }
+  forgetToken();
+  return null;
+}
+
+function forgetToken() {
+  memoryToken = null;
+  storeToken(null);
+}
+
+export async function fetchLiveRound({ count, known, blocked, signal, timeoutMs = 8000 }: Options): Promise<Question[]> {
+  if (typeof navigator !== "undefined" && navigator.onLine === false) throw new LiveQuestionsError("offline");
+
+  let token = await getToken(signal);
+
+  const askOnce = async () => {
+    // Wait out the server's 5-second limit (e.g. Try again pressed quickly).
+    await wait(lastCallAt + MIN_GAP_MS - Date.now(), signal);
+    lastCallAt = Date.now();
+    // Ask for a few extra, in case some are blocked.
+    const url =
+      `${OPENTDB_API}?amount=${count + 5}&category=${SCIENCE_AND_NATURE}&type=multiple&encode=url3986` +
+      (token ? `&token=${encodeURIComponent(token)}` : "");
+    return getJson<ApiResponse>(url, signal, timeoutMs);
+  };
+
+  // Other tabs or people on the same network share the 5-second limit, so
+  // "too many calls" is retried twice (after the wait) before it's shown.
+  const askForQuestions = async () => {
+    for (let attempt = 1; ; attempt++) {
+      try {
+        const data = await askOnce();
+        if (data.response_code !== 5 || attempt === 3) return data;
+      } catch (err) {
+        if (!(err instanceof LiveQuestionsError && err.kind === "busy") || attempt === 3) throw err;
+      }
+    }
+  };
+
+  let data = await askForQuestions();
+
+  // 3 = token unknown or expired: get a new one and ask again.
+  if (token && data.response_code === 3) {
+    forgetToken();
+    token = await getToken(signal);
+    data = await askForQuestions();
+  }
+  // 4 = this token has seen every question (1 = not enough left): start it over.
+  else if (token && (data.response_code === 4 || data.response_code === 1)) {
+    token = await resetToken(token, signal);
+    data = await askForQuestions();
   }
 
   // 0 = OK, 5 = too many calls; anything else is a problem on their side.
