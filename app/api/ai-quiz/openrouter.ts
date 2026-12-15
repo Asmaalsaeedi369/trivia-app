@@ -56,7 +56,7 @@ export async function askModel(messages: Message[], timeoutMs: number): Promise<
         Authorization: `Bearer ${key}`,
         "Content-Type": "application/json",
         // Optional OpenRouter app labels.
-        "X-Title": "Trivia AI mode",
+        "X-Title": "AI Trivia",
       },
       body: JSON.stringify({
         // OpenRouter tries these in order, moving on if one is busy or failing.

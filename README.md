@@ -1,4 +1,4 @@
-# Trivia · Science & Nature
+# AI Trivia
 
 A trivia quiz built with **Next.js** (App Router, React, TypeScript).
 Every game starts by getting 5 new Science & Nature questions live from the

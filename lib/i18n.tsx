@@ -9,7 +9,7 @@ export const LANGS: Lang[] = ["en", "ar"];
 const en = {
     dir: "ltr",
     category: "Science & Nature",
-    title: "Trivia",
+    title: "AI Trivia",
     subtitle: (n: number, s: number) => `${n} random questions · ${s} seconds each · one 50/50`,
     languageLabel: "Language",
     scoreLabel: "Score",
@@ -99,7 +99,7 @@ export type Strings = typeof en;
 const ar: Strings = {
     dir: "rtl",
     category: "العلوم والطبيعة",
-    title: "تريفيا",
+    title: "تريفيا AI",
     subtitle: (n: number, s: number) => `${n} أسئلة عشوائية · ${s} ثانية لكل سؤال · مساعدة 50/50 واحدة`,
     languageLabel: "اللغة",
     scoreLabel: "النقاط",

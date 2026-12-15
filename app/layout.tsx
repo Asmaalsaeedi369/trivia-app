@@ -15,8 +15,8 @@ const displayAr = Baloo_Bhaijaan_2({
 const bodyAr = Cairo({ subsets: ["arabic"], variable: "--font-body-ar", display: "swap", preload: false });
 
 export const metadata: Metadata = {
-  title: "Trivia · Science & Nature",
-  description: "A 5-question Science & Nature trivia quiz, in English and Arabic",
+  title: "AI Trivia",
+  description: "A 5-question trivia quiz: live Science & Nature questions, or an AI quiz on any topic you type. In English and Arabic.",
 };
 
 export const viewport: Viewport = { themeColor: "#5b21b6" };
