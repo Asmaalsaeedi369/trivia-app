@@ -1,15 +1,26 @@
-import { useI18n } from "@/lib/i18n";
+type Props = {
+  /** Gold tab text, e.g. "Get ready". */
+  tab: string;
+  /** The main line, e.g. "Writing your questions…". */
+  message: string;
+  /** Optional smaller line under it. */
+  note?: string;
+};
 
-/** Shown while a new round is being fetched from Open Trivia DB. */
-export function LoadingPanel() {
-  const { t } = useI18n();
+/** Shown while questions are on their way (live from Open Trivia DB, or written by AI). */
+export function LoadingPanel({ tab, message, note }: Props) {
   return (
     <article className="panel panel--loading" aria-busy="true">
-      <p className="panel-tab">{t.getReady}</p>
+      <p className="panel-tab">{tab}</p>
       <span className="spinner" aria-hidden="true" />
       <p className="loading-text" role="status">
-        {t.loadingLive}
+        {message}
       </p>
+      {note && (
+        <p className="loading-note" dir="auto">
+          {note}
+        </p>
+      )}
     </article>
   );
 }

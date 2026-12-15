@@ -3,6 +3,8 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { localize, pickRandom, type Question } from "@/data/questions";
 import { fetchLiveRound, LiveQuestionsError, questionKey, type LiveErrorKind } from "@/data/live";
+import { AiQuizError, fetchAiRound } from "@/data/ai";
+import type { AiErrorKind } from "@/lib/ai/types";
 import { OPENTDB_CREDIT } from "@/data/credit";
 import { useCountdown } from "@/hooks/useCountdown";
 import { LangProvider, initialLang, saveLang, stringsFor, type Lang } from "@/lib/i18n";
@@ -13,6 +15,8 @@ import { ProgressSteps, type StepResult } from "./ProgressSteps";
 import { LanguageSwitch } from "./LanguageSwitch";
 import { LoadingPanel } from "./LoadingPanel";
 import { ErrorPanel } from "./ErrorPanel";
+import { TopicPanel } from "./TopicPanel";
+import { ModeSwitch, type Mode } from "./ModeSwitch";
 
 type Props = {
   /** The saved questions: the backup if the live call fails, and the Arabic translations. */
@@ -27,11 +31,14 @@ type Props = {
   timeoutPause?: number;
 };
 
-/** Where the current round came from, or what's happening instead. */
+/** What's on screen instead of (or before) a question. */
 type Status =
-  | { kind: "loading" }
-  | { kind: "error"; reason: LiveErrorKind }
-  | { kind: "ready"; source: "live" | "saved" };
+  | { kind: "loading" } // live: fetching from Open Trivia DB
+  | { kind: "error"; reason: LiveErrorKind } // live: that failed
+  | { kind: "topic" } // AI: type a topic
+  | { kind: "writing"; topic: string } // AI: the model is writing
+  | { kind: "aiError"; reason: AiErrorKind; status: number | null } // AI: that failed
+  | { kind: "ready"; source: "live" | "saved" | "ai" };
 
 /** Holds the game state and picks which component to show. */
 export function Quiz({ pool, blocked = [], roundSize = 5, timeLimit = 15, timeoutPause = 2500 }: Props) {
@@ -49,6 +56,7 @@ export function Quiz({ pool, blocked = [], roundSize = 5, timeLimit = 15, timeou
   const t = stringsFor(lang);
 
   // ── Game state ──
+  const [mode, setMode] = useState<Mode>("live");
   const [status, setStatus] = useState<Status>({ kind: "loading" });
   const [request, setRequest] = useState(0); // bump to ask Open Trivia DB for a new round
   const [round, setRound] = useState<Question[] | null>(null);
@@ -60,6 +68,13 @@ export function Quiz({ pool, blocked = [], roundSize = 5, timeLimit = 15, timeou
   const [fiftyAvailable, setFiftyAvailable] = useState(true);
   const [results, setResults] = useState<StepResult[]>(() => Array(total).fill(null));
 
+  // AI mode
+  const [topicInput, setTopicInput] = useState("");
+  const [aiTopic, setAiTopic] = useState<string | null>(null);
+  const [aiModel, setAiModel] = useState("");
+  const aiCall = useRef<AbortController | null>(null);
+  useEffect(() => () => aiCall.current?.abort(), []);
+
   const resetPlay = useCallback(() => {
     setCurrent(0);
     setSelected(null);
@@ -70,7 +85,7 @@ export function Quiz({ pool, blocked = [], roundSize = 5, timeLimit = 15, timeou
   }, [total]);
 
   const startRound = useCallback(
-    (questions: Question[], source: "live" | "saved") => {
+    (questions: Question[], source: "live" | "saved" | "ai") => {
       setRound(questions);
       setGame((g) => g + 1);
       resetPlay();
@@ -79,11 +94,12 @@ export function Quiz({ pool, blocked = [], roundSize = 5, timeLimit = 15, timeou
     [resetPlay]
   );
 
-  // ── Live questions: a new call to Open Trivia DB at the start of every game ──
+  // ── Live questions: a new call to Open Trivia DB at the start of every live game ──
   const known = useMemo(() => new Map(pool.map((q) => [questionKey(q.text), q])), [pool]);
   const blockedKeys = useMemo(() => new Set(blocked.map(questionKey)), [blocked]);
 
   useEffect(() => {
+    if (mode !== "live") return;
     const controller = new AbortController();
     // Start on the next tick, so React's double start in development sends one call, not two.
     const id = window.setTimeout(() => {
@@ -98,7 +114,7 @@ export function Quiz({ pool, blocked = [], roundSize = 5, timeLimit = 15, timeou
       window.clearTimeout(id);
       controller.abort();
     };
-  }, [request, total, known, blockedKeys, startRound]);
+  }, [mode, request, total, known, blockedKeys, startRound]);
 
   function fetchNewRound() {
     resetPlay();
@@ -108,6 +124,47 @@ export function Quiz({ pool, blocked = [], roundSize = 5, timeLimit = 15, timeou
 
   function playSaved() {
     startRound(pickRandom(pool, total), "saved");
+  }
+
+  // ── AI mode: the player's topic → our server → OpenRouter → 5 questions ──
+  function quizMe(topic: string) {
+    aiCall.current?.abort();
+    const controller = new AbortController();
+    aiCall.current = controller;
+    setAiTopic(topic);
+    resetPlay();
+    setStatus({ kind: "writing", topic });
+    fetchAiRound(topic, lang, controller.signal)
+      .then(({ questions, model }) => {
+        if (controller.signal.aborted) return;
+        setAiModel(model);
+        startRound(questions, "ai");
+      })
+      .catch((err) => {
+        if (controller.signal.aborted) return;
+        const e = err instanceof AiQuizError ? err : new AiQuizError("network", null);
+        setStatus({ kind: "aiError", reason: e.kind, status: e.status });
+      });
+  }
+
+  function chooseTopic() {
+    aiCall.current?.abort();
+    resetPlay();
+    setStatus({ kind: "topic" });
+  }
+
+  function changeMode(next: Mode) {
+    aiCall.current?.abort();
+    setMode(next);
+    resetPlay();
+    setRound(null);
+    // Live: the effect above fetches a round as soon as the mode changes.
+    setStatus(next === "live" ? { kind: "loading" } : { kind: "topic" });
+  }
+
+  function playAgain() {
+    if (status.kind === "ready" && status.source === "ai") chooseTopic();
+    else fetchNewRound();
   }
 
   const ready = status.kind === "ready" && round != null;
@@ -181,7 +238,61 @@ export function Quiz({ pool, blocked = [], roundSize = 5, timeLimit = 15, timeou
   // your place, answers and timer: only the words change.
   const shown = round?.map((q) => localize(q, lang)) ?? null;
   const [creditName, creditMid, creditEnd] = t.credit;
-  const creditFrom = t.creditFrom[status.kind === "ready" ? status.source : "none"];
+  const creditFrom = t.creditFrom[status.kind === "ready" && status.source !== "ai" ? status.source : "none"];
+  const showAiTopic = mode === "ai" && aiTopic && (status.kind === "writing" || status.kind === "ready" || status.kind === "aiError");
+
+  function stage() {
+    switch (status.kind) {
+      case "loading":
+        return <LoadingPanel tab={t.getReady} message={t.loadingLive} />;
+      case "error":
+        return (
+          <ErrorPanel
+            tab={t.errorTab}
+            title={t.errorTitle}
+            reason={t.errorReasons[status.reason]}
+            hint={t.errorBackup}
+            onRetry={fetchNewRound}
+            secondary={{ label: t.playSaved, onClick: playSaved }}
+          />
+        );
+      case "topic":
+        return <TopicPanel value={topicInput} onChange={setTopicInput} onSubmit={quizMe} />;
+      case "writing":
+        return <LoadingPanel tab={t.topicTab} message={t.writing} note={t.writingNote(status.topic)} />;
+      case "aiError":
+        return (
+          <ErrorPanel
+            tab={t.aiErrorTab}
+            title={t.aiErrorTitle}
+            reason={t.aiErrors[status.reason]}
+            status={status.status}
+            onRetry={() => (aiTopic ? quizMe(aiTopic) : chooseTopic())}
+            secondary={{ label: t.changeTopic, onClick: chooseTopic }}
+          />
+        );
+    }
+    if (!shown) return null;
+    if (finished)
+      return <ResultScreen score={score} total={total} questions={shown} results={results} onPlayAgain={playAgain} />;
+    return (
+      <QuestionCard
+        key={`${game}-${current}`}
+        question={shown[current]}
+        number={current + 1}
+        total={total}
+        selected={selected}
+        timedOut={timedOut}
+        msLeft={msLeft}
+        timeLimit={timeLimit}
+        removed={removed}
+        fiftyAvailable={fiftyAvailable}
+        onAnswer={answer}
+        onFifty={applyFifty}
+        onNext={next}
+      />
+    );
+  }
 
   return (
     <LangProvider lang={lang}>
@@ -198,56 +309,43 @@ export function Quiz({ pool, blocked = [], roundSize = 5, timeLimit = 15, timeou
               <LanguageSwitch onChange={changeLang} />
             </div>
             <p className="category-pill">
-              <span aria-hidden="true">🔬</span> {t.category}
+              {showAiTopic ? (
+                <>
+                  <span aria-hidden="true">✨</span> <bdi>{aiTopic}</bdi>
+                </>
+              ) : (
+                <>
+                  <span aria-hidden="true">{mode === "ai" ? "✨" : "🔬"}</span> {mode === "ai" ? t.modeAi : t.category}
+                </>
+              )}
             </p>
             <h1 className="hero-title">{t.title}</h1>
             <p className="hero-sub">{t.subtitle(total, timeLimit)}</p>
+            <ModeSwitch mode={mode} onChange={changeMode} />
             <ProgressSteps results={results} current={question ? current : -1} />
           </div>
         </header>
 
         <main ref={sectionRef} className="stage" aria-live="polite">
-          {status.kind === "loading" ? (
-            <LoadingPanel />
-          ) : status.kind === "error" ? (
-            <ErrorPanel reason={status.reason} onRetry={fetchNewRound} onPlaySaved={playSaved} />
-          ) : !shown ? null : finished ? (
-            <ResultScreen
-              score={score}
-              total={total}
-              questions={shown}
-              results={results}
-              onPlayAgain={fetchNewRound}
-            />
-          ) : (
-            <QuestionCard
-              key={`${game}-${current}`}
-              question={shown[current]}
-              number={current + 1}
-              total={total}
-              selected={selected}
-              timedOut={timedOut}
-              msLeft={msLeft}
-              timeLimit={timeLimit}
-              removed={removed}
-              fiftyAvailable={fiftyAvailable}
-              onAnswer={answer}
-              onFifty={applyFifty}
-              onNext={next}
-            />
-          )}
+          {stage()}
         </main>
 
         <footer className="credit">
-          {creditFrom}{" "}
-          <a href={OPENTDB_CREDIT.url} target="_blank" rel="noopener noreferrer" lang="en" dir="ltr">
-            {creditName}
-          </a>
-          {creditMid}{" "}
-          <a href={OPENTDB_CREDIT.licenseUrl} target="_blank" rel="noopener noreferrer" lang="en" dir="ltr">
-            {OPENTDB_CREDIT.license}
-          </a>
-          {creditEnd}
+          {mode === "ai" ? (
+            t.aiCredit(status.kind === "ready" ? aiModel : "")
+          ) : (
+            <>
+              {creditFrom}{" "}
+              <a href={OPENTDB_CREDIT.url} target="_blank" rel="noopener noreferrer" lang="en" dir="ltr">
+                {creditName}
+              </a>
+              {creditMid}{" "}
+              <a href={OPENTDB_CREDIT.licenseUrl} target="_blank" rel="noopener noreferrer" lang="en" dir="ltr">
+                {OPENTDB_CREDIT.license}
+              </a>
+              {creditEnd}
+            </>
+          )}
         </footer>
       </div>
     </LangProvider>
