@@ -1,4 +1,5 @@
-import { AI_QUESTION_COUNT, TOPIC_MAX, type AiQuizFailure, type AiQuizSuccess, type RawAiQuestion } from "@/lib/ai/types";
+import { TOPIC_MAX, type AiQuizFailure, type AiQuizSuccess } from "@/lib/ai/types";
+import { parseQuizReply } from "@/lib/ai/parse";
 import { buildMessages } from "./prompt";
 import { AiError, askModel } from "./openrouter";
 
@@ -17,11 +18,18 @@ export async function POST(request: Request) {
   const lang = body?.lang === "ar" ? "ar" : "en";
   if (!topic || topic.length > TOPIC_MAX) return fail(new AiError("bad-topic", 400));
 
+  const started = Date.now();
+  const messages = buildMessages(topic, lang);
   try {
-    const { text, model } = await askModel(buildMessages(topic, lang), 50_000);
-    const questions = readReply(text);
-    if (!questions) throw new AiError("unreadable", 422);
-    return Response.json({ questions, model } satisfies AiQuizSuccess);
+    for (let attempt = 1; ; attempt++) {
+      const timeLeft = 55_000 - (Date.now() - started);
+      const { text, model } = await askModel(messages, Math.min(50_000, timeLeft));
+      const questions = parseQuizReply(text);
+      if (questions) return Response.json({ questions, model } satisfies AiQuizSuccess);
+      console.warn(`AI quiz reply unreadable (attempt ${attempt}, ${model}):`, text.slice(0, 300));
+      // One more try if the first reply couldn't be read and there's time for it.
+      if (attempt >= 2 || Date.now() - started > 25_000) throw new AiError("unreadable", 422);
+    }
   } catch (err) {
     if (err instanceof AiError) return fail(err);
     console.error("AI quiz route failed", err);
@@ -31,15 +39,4 @@ export async function POST(request: Request) {
 
 function fail(err: AiError) {
   return Response.json({ error: err.kind, status: err.status } satisfies AiQuizFailure, { status: err.status });
-}
-
-/** Clean JSON only, for now. */
-function readReply(text: string): RawAiQuestion[] | null {
-  try {
-    const data = JSON.parse(text) as { results?: RawAiQuestion[] };
-    const items = data.results ?? [];
-    return items.length >= AI_QUESTION_COUNT ? items.slice(0, AI_QUESTION_COUNT) : null;
-  } catch {
-    return null;
-  }
 }
