@@ -7,6 +7,9 @@ translated set as the backup. You get 15 seconds per question and one 50/50 life
 instant right/wrong feedback, an always-visible score, and a final score with
 **Play again**.
 
+There is also an **AI mode**: type any topic, tap **Quiz me**, and an AI writes 5 new
+questions about it.
+
 **▶ Play it live: https://trivia-app-six-delta.vercel.app**
 
 ## Screenshots
@@ -32,6 +35,13 @@ npm run dev
 
 Then open http://localhost:3000.
 
+**AI mode needs an OpenRouter key.** Copy `.env.example` to `.env.local` and paste your
+key after `OPENROUTER_API_KEY=` (get one at https://openrouter.ai/keys). `.env.local` is
+listed in `.gitignore`, so it is never pushed to GitHub. Restart `npm run dev` after
+changing it. For the live site, add `OPENROUTER_API_KEY` (and optionally
+`OPENROUTER_MODEL`) in Vercel under **Project → Settings → Environment Variables**, then
+redeploy. Without a key, AI mode shows its error screen and the live questions still work.
+
 For a production build: `npm run build`, then `npm start`.
 
 ## How to play
@@ -51,6 +61,51 @@ For a production build: `npm run build`, then `npm start`.
 - Tap an answer, or press **A–D** / **1–4** (in Arabic the badges read أ ب ج د and
   1–4 works). Press **Enter** for the next question.
 
+## AI mode
+
+Tap **AI mode** under the title, type any topic (up to 80 characters) and tap **Quiz me**.
+
+1. **The browser** sends the topic and the game's language to this app's own server
+   route, `POST /api/ai-quiz` (`app/api/ai-quiz/route.ts`). The browser never sees the key.
+2. **The server** adds the hidden instructions (`app/api/ai-quiz/prompt.ts`) and sends
+   both to OpenRouter with the key from `.env.local` (`app/api/ai-quiz/openrouter.ts`).
+   It uses the `:free` model in `OPENROUTER_MODEL` (default `google/gemma-4-31b-it:free`).
+   When that model is busy, OpenRouter moves on to two other free models
+   (`nvidia/nemotron-3.5-super-vl:free`, then `z-ai/glm-5.3:free`).
+3. **The reply** is read by `lib/ai/parse.ts`, even when it isn't clean JSON (see
+   "Messy replies" below). If it still can't be read, the server asks the model once
+   more, if there's time.
+4. **Back in the browser** (`data/ai.ts`), the right answer of each question is placed so
+   that every run of four questions uses A, B, C and D once each, and the same letter
+   never comes twice in a row. Then the normal game runs: timer, 50/50, score, results.
+
+**The hidden instructions, in simple words:** "You write quiz questions. The player
+gives a topic; write exactly 5 questions about it. Each has one right answer and three
+believable wrong answers, all different. Only use facts you're sure of; mix easy and
+harder; keep them short. If the topic is odd, very local or personal, don't refuse and
+don't ask anything back: write about the closest general subject you know. Write in
+English (or Arabic, if the game is in Arabic). Reply with JSON only, in this shape:
+`{"results":[{"question","correct_answer","incorrect_answers":[3]}]}`." That is the same
+shape Open Trivia DB uses for the live questions.
+
+**Three faces:**
+
+- **Loading:** "Writing your questions…", with the topic and a note that free models can
+  take up to a minute.
+- **Error:** a friendly message, **Try again**, **Change topic**, and the status code in
+  small text: 400 bad topic, 401/403 key refused, 402 needs credit, 429 busy or daily
+  free limit reached, 422 unreadable reply, 500 key missing, 502/503 AI service problem,
+  504 too slow, or "no status code" when no answer came back.
+- **Messy reply:** `parseQuizReply()` copes with code fences, words around the JSON,
+  `<think>` blocks, trailing commas, curly quotes, missing commas, other field names, an
+  answer given as a letter, number or text next to a list of options, "A) " labels, and
+  a reply cut off partway. It never throws: it returns 5 good questions or nothing, and
+  nothing shows the error face.
+
+**Limits of free models:** OpenRouter's free models are shared, so they are sometimes
+busy, and free accounts get a limited number of requests per day. AI can also state
+wrong facts confidently, so the game says so on the topic screen and in the footer.
+
 ## How it was built
 
 | Level | What it added |
@@ -66,6 +121,8 @@ For a production build: `npm run build`, then `npm start`.
 | Arabic | English / العربية switch, Arabic questions and interface, right-to-left layout |
 | Open Trivia DB only | Hand-written questions removed; every question now comes from Open Trivia DB |
 | Live questions | A live API call at the start of every game, with loading, error and Try again screens; the saved set is the backup |
+| No repeats | An Open Trivia DB session token, so a player sees every question before any comes back |
+| AI mode | Type any topic and an AI (a free OpenRouter model) writes 5 questions; loading, error and messy-reply handling; the key stays in `.env.local` |
 
 ## Where the questions come from
 
@@ -132,6 +189,10 @@ app/
   layout.tsx          page shell (<html>, <body>, title, fonts) and global styles
   page.tsx            the home page: renders <Quiz> with the question pool
   globals.css         all styling
+  api/ai-quiz/
+    route.ts          POST /api/ai-quiz: topic in, 5 AI questions out (server only)
+    prompt.ts         the hidden instructions sent to the model
+    openrouter.ts     the OpenRouter call; reads the key from the environment
 components/
   Quiz.tsx            game state; picks which component to show
   QuestionCard.tsx
@@ -144,11 +205,18 @@ components/
   LoadingPanel.tsx
   ErrorPanel.tsx
   LanguageSwitch.tsx
+  ModeSwitch.tsx
+  TopicPanel.tsx
+lib/
+  i18n.tsx            every on-screen word in English and Arabic
+  ai/types.ts         what the AI route and the browser agree on
+  ai/parse.ts         reads the model's reply, even when it's messy
 hooks/
   useCountdown.ts     the per-question countdown
 data/
   questions.ts        the Question type, localize() and pickRandom()
   live.ts             the live Open Trivia DB call (fetchLiveRound) and its errors
+  ai.ts               AI mode in the browser: calls /api/ai-quiz, places the right answers
   opentdb.ts          turns the saved Open Trivia DB file into game questions
   opentdb-science-ar.json  250 saved Open Trivia DB questions, English + Arabic
 ```
@@ -165,8 +233,10 @@ data/
 | `ScoreBoard` | `components/ScoreBoard.tsx` | Star + score pill, e.g. `3 / 5`; the number pops when it changes | `Quiz`, pinned to the top corner so it stays visible while scrolling |
 | `ProgressSteps` | `components/ProgressSteps.tsx` | One segment per question: current (white), right (✓ green), wrong (✗ red), time-out (⏱ amber) | `Quiz`, in the hero |
 | `ResultScreen` | `components/ResultScreen.tsx` | Animated score ring, badge and verdict, a recap of every question (✓ / ✗ / ⏱) with the right answer, and **Play again** | `Quiz`, after the last question |
-| `LoadingPanel` | `components/LoadingPanel.tsx` | Spinner and "Getting new questions from Open Trivia DB…" | `Quiz`, while a live call is running |
-| `ErrorPanel` | `components/ErrorPanel.tsx` | Why the questions couldn't be fetched, **Try again**, and **Play saved questions** | `Quiz`, when a live call fails |
+| `LoadingPanel` | `components/LoadingPanel.tsx` | Spinner and a message: "Getting new questions from Open Trivia DB…" or "Writing your questions…" | `Quiz`, while a live call or the AI is working |
+| `ErrorPanel` | `components/ErrorPanel.tsx` | Why the questions couldn't be got, **Try again**, a second way out (**Play saved questions** or **Change topic**) and, for AI mode, the status code in small text | `Quiz`, when a live call or the AI fails |
+| `ModeSwitch` | `components/ModeSwitch.tsx` | Live questions / AI mode toggle | `Quiz`, in the hero |
+| `TopicPanel` | `components/TopicPanel.tsx` | AI mode's topic box and **Quiz me** button | `Quiz`, in AI mode before each quiz |
 | `LanguageSwitch` | `components/LanguageSwitch.tsx` | English / العربية toggle | `Quiz`, in the hero |
 
 | Hook | File | What it does | Used in |
